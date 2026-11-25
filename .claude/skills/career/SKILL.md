@@ -71,12 +71,14 @@ enrolment domain" (it is three domains), naming SquareTrade's parent.
      focus: [/* tags in the posting's priority order */],
      bullets: { iu: 8, squaretrade: 2 }, projects: 3,
      skills: ['architecture', 'backend', 'platform', 'agentic'],
-     overrides: { 'iu-kafka': { cv: '… their vocabulary …' } },
+     overrides: { 'iu-integration': { cv: '… their vocabulary …' } },
      contact: { email: '…', phone: '…' },   // private renders only
    };
    ```
 3. Only rephrase through `overrides` — never invent a fact the fact base does
    not hold. A new true fact goes into `facts.ts` (and the dossier) first.
+   Override keys must match a highlight or project id in `facts.ts`; unknown
+   keys are ignored silently.
 4. `bun run resume acme` → `out/resume/acme.pdf`. Check the PNG.
 5. Archive the target file and the PDF in the brain under the application note.
 
