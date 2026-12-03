@@ -18,6 +18,7 @@ check: ## Frozen install, oxfmt --check, oxlint --type-aware, astro check + buil
 	bun install --frozen-lockfile
 	bun run format:check
 	bun run lint
+	bun run typecheck:infra
 	bun run build
 
 deploy: ## Deploy is CI-only; push to master triggers it
@@ -31,8 +32,8 @@ version: ## Print the deployed commit sha (read from the live footer's build-com
 	test -n "$$sha" || { echo "no build commit found on https://jkrumm.com/" >&2; exit 1; }; \
 	git rev-parse --verify --quiet "$$sha^{commit}" || echo "$$sha"
 
-logs: ## Show the last 200 lines of production logs, then exit (no follow)
-	ssh vps 'docker logs --tail 200 "$$(docker ps -qf label=com.docker.compose.service=jkrumm-com | head -1)"'
+logs: ## Static assets run no code, so production has no logs
+	@echo "no logs: jkrumm.com is Workers static assets (no request-time code); see the Deploy workflow runs"
 
 diagrams: ## Copy the agent-platform diagram from its dotfiles source into public/diagrams
 	cp $(DIAGRAMS_SRC)/agent-platform.html public/diagrams/agent-platform.html

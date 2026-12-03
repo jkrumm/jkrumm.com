@@ -40,6 +40,7 @@ bun run preview  # serve the production build
 ## Structure
 
 ```
+infra/                      # Alchemy stack: Cloudflare Workers (docs/alchemy.md)
 src/
   consts.ts                 # identity + SEO source of truth
   data/                     # typed content (edit these, not the layout)

@@ -1,11 +1,12 @@
 name: Deploy
 
-# jkrumm.com → VPS via RollHook, then purge the hostname from Cloudflare's edge.
+# jkrumm.com → Cloudflare Workers through Alchemy (infra/alchemy.run.ts).
 #
-# Auth: GitHub OIDC → RollHook exchanges for short-lived registry creds. RollHook
-# authorizes by the rollhook.allowed_repos label on the running container
-# (vps/apps/jkrumm-com/compose.yml). The only secret is the Cloudflare token —
-# Zone:Read + Cache Purge, nothing else. Edge-cache pattern: vps/docs/edge-cache.md.
+#   push to master, daily schedule  → stage `prod`
+#   pull request                    → stage `pr-<n>`, URL posted as a comment
+#   pull request closed             → that stage is destroyed
+#
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (docs/alchemy.md).
 #
 # Daily schedule: the homepage GitHub heatmap is fetched at build time, so a
 # rebuild is the only way it moves. GitHub pauses schedules after 60 days with
@@ -14,32 +15,99 @@ name: Deploy
 on:
   push:
     branches: [master]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
 
+# One run per stage at a time: a deploy and the destroy of the same preview
+# must never overlap.
 concurrency:
-  group: deploy
+  group: deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'prod' }}
   cancel-in-progress: false
+
+env:
+  STAGE: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'prod' }}
+  DO_NOT_TRACK: '1'
 
 jobs:
   deploy:
-    name: Deploy jkrumm-com
+    name: Check and deploy
+    if: github.event.action != 'closed' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      # A fork's pull request gets no secrets: it is checked, not deployed.
+      DEPLOY: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           # Full history: articles' last-modified dates are `git log` per file.
           fetch-depth: 0
-      - uses: jkrumm/rollhook-action@v1
+      - uses: oven-sh/setup-bun@v2
         with:
-          url: https://rollhook.jkrumm.com
-          image_name: jkrumm-com
-          cloudflare_purge_hosts: jkrumm.com
-          cloudflare_api_token: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          bun-version-file: package.json
+      - run: make check
+      - name: Deploy
+        if: env.DEPLOY == 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # --force: Alchemy skips the build when no tracked file changed, which
+        # would turn the daily rebuild into a no-op.
+        run: |
+          bun run alchemy deploy infra/alchemy.run.ts --stage "$STAGE" --yes --force 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+      - name: Comment the preview URL
+        if: github.event_name == 'pull_request' && env.DEPLOY == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | tail -1)
+          test -n "$url"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Preview: $url (commit ${SHA:0:7}). Destroyed when this pull request closes."
+
+  destroy-preview:
+    name: Destroy preview
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Destroy the preview stage
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [[ "$STAGE" =~ ^pr-[0-9]+$ ]] || { echo "refusing to destroy stage '$STAGE'" >&2; exit 1; }
+          bun run alchemy destroy infra/alchemy.run.ts --stage "$STAGE" --yes
+      - name: Update the preview comment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Preview destroyed."

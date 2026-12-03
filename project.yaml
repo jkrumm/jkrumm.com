@@ -2,10 +2,10 @@
 apiVersion: factory/v2
 name: jkrumm.com
 deploy:
-  mode: make # a push to master deploys via CI (RollHook); `make version` reads the live build commit, `make verify` probes the site
+  mode: make # a push to master deploys via CI (Alchemy to Cloudflare Workers); `make version` reads the live build commit, `make verify` probes the site
   targets:
-    - { name: vps, host: vps, verify: make verify }
-  hold: 10m # CI build + rolling swap takes a few minutes
+    - { name: cloudflare, verify: make verify }
+  hold: 10m # the CI check and deploy take a few minutes
 ship:
   - { via: push }
 signals:

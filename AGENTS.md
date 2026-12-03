@@ -12,6 +12,9 @@ live here.
   Contact form's fetch submit to email-gateway) and
   `src/scripts/analytics.ts` (measurement — Umami events, see Analytics below).
   **No UI framework** (no React/Vue) — don't introduce one.
+- **Alchemy v2** deploys to Cloudflare Workers static assets (no adapter, no
+  SSR). `infra/` is its own workspace package; `alchemy`, `effect` and friends
+  are pinned exactly there. Wiring and gotchas: `docs/alchemy.md`.
 - **Bun** — package manager + runtime.
 - **Motion** (`motion.dev`) — the only client dependency. Vanilla
   `animate`/`inView`/`scroll` from `motion` (never `motion/react`).
@@ -26,11 +29,11 @@ live here.
 
 ## Validate
 
-- `bun run build` = `astro check` + `astro build` — the exact local validation CI
-  runs (the Dockerfile's `RUN bun run build`). Must stay green (0 errors/warnings)
-  on any source change.
-- `make check` = frozen install, `oxfmt --check` (`bun run format:check`),
-  `oxlint --type-aware` (`bun run lint`), then `bun run build`. `bun run format`
+- `bun run build` = `astro check` + `astro build`. Must stay green (0
+  errors/warnings) on any source change.
+- `make check` = what CI runs: frozen install, `oxfmt --check`
+  (`bun run format:check`), `oxlint --type-aware` (`bun run lint`), the infra
+  typecheck (`bun run typecheck:infra`), then `bun run build`. `bun run format`
   fixes formatting. There is no test step in this repo. Bun is pinned via
   `packageManager`.
 - Don't run `bun run dev` for the user — they validate running apps manually.
@@ -38,29 +41,27 @@ live here.
 
 ## Deploy
 
-- Push to `master` deploys. `.github/workflows/deploy.yml` builds the image and
-  ships it to the VPS via RollHook (zero-downtime rolling swap), then purges the
-  `jkrumm.com` hostname from Cloudflare's edge. There is no local deploy step —
-  `make deploy` only prints `deployed by CI on push`.
+- Push to `master` deploys. `.github/workflows/deploy.yml` runs `make check`,
+  then `alchemy deploy --stage prod` (`infra/alchemy.run.ts`). There is no local
+  deploy step — `make deploy` only prints `deployed by CI on push`.
+- A pull request deploys stage `pr-<n>` to a workers.dev preview (URL in a PR
+  comment), destroyed when it closes.
 - A daily 04:17 UTC scheduled run rebuilds the site so the homepage GitHub
   heatmap (fetched at build time) moves.
-- The VPS app lives at `vps/apps/jkrumm-com`; its compose service is
-  `jkrumm-com` (RollHook-managed nginx container, no secrets in the compose).
+- Response headers and caching: `public/_headers`. DNS is not managed by CI.
 
 ## Verify & Monitor
 
 - Health URL: `https://jkrumm.com/` — `make verify` curls it and exits non-zero
   when the site is not live and healthy.
-- `project.yaml` (factory manifest): `deploy.mode make`, one target (`vps`,
-  `verify: make verify`), 10m hold. `make version` prints the deployed commit
-  sha, read from the live footer's build-commit link (the site has no other
-  version surface) — so it reports the last *built* commit, which the daily
-  scheduled rebuild also moves.
-- Uptime Kuma monitor: none — no jkrumm.com site monitor is declared in the homelab's
-  `uptime-kuma/monitors.yaml`.
-- OTel `service.name`: `none` — the site is a static nginx container with no
-  OpenTelemetry instrumentation; the compose file sets no `OTEL_*` variables and
-  the repo carries no OTel SDK.
+- `project.yaml` (factory manifest): `deploy.mode make`, one target
+  (`cloudflare`, `verify: make verify`), 10m hold. `make version` prints the
+  deployed commit sha, read from the live footer's build-commit link (the site has
+  no other version surface) — so it reports the last *built* commit, which the
+  daily scheduled rebuild also moves.
+- Uptime Kuma monitor: none declared for jkrumm.com.
+- Logs and OTel `service.name`: `none` — static assets run no code at request
+  time.
 
 ## Gotchas
 

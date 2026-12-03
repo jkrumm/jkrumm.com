@@ -1,10 +1,11 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
+  // `infra/` is the Alchemy workspace, checked by its own tsconfig.
   // `scripts/` is Bun-runtime tooling (Bun globals, top-level await, no DOM lib)
   // that never ships. Type-checking it against the site's Astro config only
   // produces noise — it is run by Bun, which type-strips it directly.
-  "exclude": ["dist", "dist-print", "out", "design_handoff_portfolio", "scripts"],
+  "exclude": ["dist", "dist-print", "out", "design_handoff_portfolio", "scripts", "infra"],
   "compilerOptions": {
     "strict": true,
     "paths": {

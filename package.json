@@ -2,6 +2,9 @@
   "name": "jkrumm-com",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "infra"
+  ],
   "type": "module",
   "scripts": {
     "dev": "bash scripts/dev.sh",
@@ -15,6 +18,8 @@
     "resume": "bun scripts/resume.ts",
     "linkedin": "bun scripts/linkedin.ts",
     "lint": "oxlint -c .oxlintrc.json --type-aware .",
+    "typecheck:infra": "tsc --noEmit -p infra/tsconfig.json",
+    "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check ."
   },
