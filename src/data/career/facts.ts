@@ -347,11 +347,11 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['Go', 'TypeScript', 'Docker Compose'],
     text: {
-      cv: 'Zero-downtime rolling deploys for Docker Compose via webhook or GitHub Action — ships this site.',
+      cv: 'Zero-downtime rolling deploys for Docker Compose via webhook or GitHub Action.',
       web: 'Zero-downtime rolling deployments for Docker Compose, triggered by webhook.',
     },
     details:
-      'Push an image, call the webhook or the GitHub Action, and RollHook rolls the Compose service one container at a time behind health checks — no dropped requests. It deploys this site.',
+      'Push an image, call the webhook or the GitHub Action, and RollHook rolls the Compose service one container at a time behind health checks — no dropped requests.',
     tags: ['platform'],
     rank: 2,
   },
