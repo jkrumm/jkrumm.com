@@ -38,8 +38,11 @@ bun run alchemy deploy infra/alchemy.run.ts --stage prod --force
 3. **GitHub secrets.** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 4. **Domain.** A Custom Domain cannot take a hostname that still has a DNS record. Deploy to
    workers.dev first and check it, then for each hostname: record the existing DNS record exactly,
-   delete it, attach the Custom Domain, verify. This needs a DNS-capable token once, by hand. Later
-   deploys only see that the domain is attached and write no DNS.
+   delete it, attach the Custom Domain
+   (`PUT /accounts/{account_id}/workers/domains`), verify. Only the delete needs a DNS-capable token,
+   once, by hand; the attach works with the deploy token. Do both in one script that re-creates the
+   record when the attach fails. Cloudflare then shows a read-only `AAAA 100::` record per hostname.
+   Later deploys only see that the domain is attached and write no DNS.
 
 **Rollback of a domain cut:** remove the Custom Domain from the Worker and re-create the recorded
 DNS record.
@@ -57,6 +60,7 @@ DNS record.
 | Alchemy's build writes `dist/client` and `dist/server`, not the flat `dist/` of `astro build` | Nothing to do: never point another step at `dist/` after a deploy |
 | `notFoundHandling: '404-page'` serves an empty body without a `404.html` | `public/404.html` |
 | Default HTML handling adds trailing slashes, against `trailingSlash: 'never'` | `htmlHandling: 'drop-trailing-slash'`. Redirects are 307, and `/x.html` redirects to `/x` |
+| A Custom Domain cannot be previewed in the stack before the cut | Deploy `prod` once from a throwaway copy of the stack without `domain` and with `workersDev: true`, verify, then run `plan` on the real one |
 | A new workers.dev hostname answers a plain-text 404 for some paths for about a minute | Wait and retry before debugging |
 | `domain.redirects` writes a zone redirect rule, which needs ruleset permission on every deploy | A second, five-line Worker owns www |
 | Zone Cache Rules do not apply to Worker static assets, and there is nothing to purge | Cache headers live in `public/_headers`; no purge step |
