@@ -51,8 +51,8 @@ DNS record.
 
 | Surprise | Fix |
 |-|-|
-| The newest beta was blocked by the package manager's release-age cooldown | Pin the newest release past the cooldown that still deploys (`2.0.0-beta.87`, `effect` 4.1.7; beta.88 does not, next row); never bypass it |
-| `2.0.0-beta.88` (all three alchemy packages) fails the Astro Worker build on deploy: `Rolldown failed to resolve import "^@distilled:user-entry:@alchemy.run/frontend-frameworks/astro/entrypoints/server"`; `make check` stays green because it never runs the deploy bundle | Stay on `2.0.0-beta.87` until a later beta is verified with a preview deploy (a PR deploys stage `pr-<n>`); do not bump the alchemy packages on a patch-bump sweep |
+| The newest beta was blocked by the package manager's release-age cooldown | Pin the newest release past the cooldown, `effect` 4.1.7; never bypass it |
+| `2.0.0-beta.88` fails the Astro Worker build on deploy: `Rolldown failed to resolve import "^@distilled:user-entry:@alchemy.run/frontend-frameworks/astro/entrypoints/server"`. The bundler resolves that entry from the repo root, and `infra/` is a separate workspace package, so the root never saw `@alchemy.run/frontend-frameworks`; `make check` stays green because it never runs the deploy bundle | Keep `@alchemy.run/frontend-frameworks` (same exact version as `infra/`) in the root `devDependencies` so it resolves from the root. beta.88 also writes state store v9, which beta.87 refuses ("newer than this Alchemy's v8"), so there is no going back to beta.87 |
 | `Cloudflare.Website.Astro` falls back to `output: 'server'` | Set `astro: { output: 'static' }` |
 | It prerenders in workerd by default; this build runs `git` through `child_process` | `prerenderEnvironment: 'node'` |
 | The build runs in the CLI's working directory, and `git log` paths are relative to it | Run `alchemy` from the repo root with the stack file as an argument |
