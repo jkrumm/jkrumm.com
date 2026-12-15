@@ -26,11 +26,11 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.7",
     "@astrojs/mdx": "8.1.3",
-    "@astrojs/rss": "4.0.19",
+    "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.4",
     "@observablehq/plot": "0.6.19",
     "astro": "7.4.8",
-    "astro-expressive-code": "0.44.3",
+    "astro-expressive-code": "0.44.4",
     "linkedom": "0.18.15",
     "motion": "14.9.0"
   },
@@ -38,7 +38,7 @@
     "@astrojs/check": "0.9.12",
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "oxlint-tsgolint": "7.0.2009",
     "simple-icons": "16.37.0",
     "typescript": "6.0.3"
   },
