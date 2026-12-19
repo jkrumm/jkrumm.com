@@ -33,7 +33,7 @@ live here.
   errors/warnings) on any source change.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
   (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), the infra
-  typecheck (`bun run typecheck:infra`, `bun check`), then `bun run build`. `bun run format`
+  typecheck (`bun run typecheck:infra`), then `bun run build`. `bun run format`
   fixes formatting. There is no test step in this repo. Bun is pinned via
   `packageManager`.
 - Don't run `bun run dev` for the user — they validate running apps manually.
