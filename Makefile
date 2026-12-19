@@ -6,9 +6,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check deploy verify version logs diagrams
-
-DIAGRAMS_SRC ?= $(HOME)/SourceRoot/dotfiles/docs/archive/diagrams
+.PHONY: help check deploy verify version logs
 
 help: ## List available targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | \
@@ -34,6 +32,3 @@ version: ## Print the deployed commit sha (read from the live footer's build-com
 
 logs: ## Static assets run no code, so production has no logs
 	@echo "no logs: jkrumm.com is Workers static assets (no request-time code); see the Deploy workflow runs"
-
-diagrams: ## Copy the agent-platform diagram from its dotfiles source into public/diagrams
-	cp $(DIAGRAMS_SRC)/agent-platform.html public/diagrams/agent-platform.html

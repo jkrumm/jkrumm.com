@@ -301,13 +301,13 @@ export const projects: Project[] = [
     name: 'Agent factory',
     href: 'https://jkrumm.com/guide/personal-stack',
     year: '2026',
-    stack: ['Claude Code', 'MCP', 'Bun', 'Python'],
+    stack: ['Claude Code', 'Bun', 'TypeScript', 'Postgres'],
     text: {
       cv: 'Self-hosted lights-out loop: agents triage, fix, review, deploy and verify; a 24/7 assistant; STT/TTS.',
       web: 'My agentic engineering setup. Issues go in, verified fixes come out — triaged, implemented, reviewed, deployed and checked by agents, with a human gate where the risk is.',
     },
     details:
-      'Warden is the control plane: it turns a signal — a failing check, an error spike, a new issue — into an investigation, a verdict, an implementation, a review and a merge, then verifies the fix in production. Around it: Hermes, a 24/7 assistant in Slack; agent-gateway, which offloads checks, reviews and implementation to cheaper models; gateways for research, speech, email and image generation; and model choice from daily benchmarks, not habit. It runs on a Mac mini, a homelab and a VPS.',
+      'A plan goes in; agents build, ship and verify it, and a person is asked only where one must decide. Each Issue is owned by an interactive Claude Code session that carries it from root cause to live and verified. Around it: Hermes, a 24/7 assistant in Slack, and gateways for research, speech, email and image generation. It runs on a Mac mini, a homelab and a VPS.',
     tags: ['agentic', 'platform', 'architecture'],
     rank: 1,
   },
@@ -316,13 +316,13 @@ export const projects: Project[] = [
     name: 'BasaltUI',
     href: 'https://github.com/jkrumm/basalt-ui',
     year: '2026',
-    stack: ['React', 'Mantine', 'visx'],
+    stack: ['React', 'Base UI', 'Tailwind'],
     text: {
       cv: 'React design system on npm, built for agents to compose — charts, app shell, agent chat. 8k downloads a year.',
       web: 'A React design system optimised for agents — themed charts, app shell and a streaming agent chat.',
     },
     details:
-      'Mantine v9 plus visx: themed charts, an app shell, data tables, forms and a streaming agent chat — each module documented so an agent composes it right on the first try. On npm with about 8k downloads a year, and the design system behind my own dashboards.',
+      'Base UI primitives on Tailwind 4: themed charts, an app shell, data tables, forms and a streaming agent chat — each module documented so an agent composes it right on the first try. On npm with about 8k downloads a year, and the design system behind my own dashboards.',
     tags: ['frontend', 'agentic'],
     rank: 1,
   },
@@ -336,7 +336,7 @@ export const projects: Project[] = [
       cv: 'Real-time planning poker for agile teams — 10k users and 170k estimates, free and without signup.',
     },
     details:
-      "Everyone estimates at once, hidden until the reveal, so the first number can't anchor the room. Real-time rooms over WebSocket, no accounts, no setup — 10k users and 170k estimates since 2023.",
+      'A free planning poker app: open a room, share the link, estimate together, no account. Real-time rooms over WebSocket, hidden until the reveal, no setup — 10k users and 170k estimates since 2023.',
     tags: ['frontend', 'backend'],
     rank: 1,
   },
