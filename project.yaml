@@ -14,4 +14,4 @@ signals:
     since: 2026-11-07T06:30:00Z # cut-over: only issues the owner opens after this come in
 hygiene:
   pages:
-    - { glob: "src/data/career/facts.ts" } # product facts: claims about this repo's code, judged by the weekly pass
+    - { glob: 'src/data/career/facts.ts' } # product facts: claims about this repo's code, judged by the weekly pass
