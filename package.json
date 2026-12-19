@@ -17,11 +17,11 @@
     "activity": "bun scripts/activity.ts",
     "resume": "bun scripts/resume.ts",
     "linkedin": "bun scripts/linkedin.ts",
-    "lint": "oxlint -c .oxlintrc.json --type-aware .",
-    "typecheck:infra": "tsc --noEmit -p infra/tsconfig.json",
+    "lint": "bun lint --no-script --type-aware .",
+    "typecheck:infra": "bun check --no-script -p infra/tsconfig.json",
     "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
-    "format": "oxfmt --write .",
-    "format:check": "oxfmt --check ."
+    "format": "bun fmt --no-script .",
+    "format:check": "bun fmt --no-script --check ."
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.7",
@@ -37,15 +37,12 @@
   "devDependencies": {
     "@alchemy.run/frontend-frameworks": "2.0.0-beta.88",
     "@astrojs/check": "0.9.12",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
-    "oxlint-tsgolint": "7.0.2009",
     "simple-icons": "16.37.0",
     "typescript": "6.0.3"
   },
   "overrides": {
     "@emnapi/runtime": "1.11.3"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "comment": "Astro 7 needs Node >=22.12; this machine's default is Node 20, so every Astro command is pinned to Bun's runtime (node-compat 24) via `bun --bun <bin>`. Referencing the bin path directly avoids recursing into the `astro` script."
 }
