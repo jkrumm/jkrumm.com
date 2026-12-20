@@ -39,6 +39,13 @@ const wipBypass = `(function () {
   apply();
   document.addEventListener('astro:after-swap', apply);
 })();`;
+const sourceMirror = import.meta.env.DEV ? `
+for (const e of document.querySelectorAll('[data-astro-source-file]')) {
+  const f = e.getAttribute('data-astro-source-file'), i = f.indexOf('/src/')
+  e.setAttribute('data-src-file', i < 0 ? f : f.slice(i + 1))
+  e.setAttribute('data-src-loc', e.getAttribute('data-astro-source-loc'))
+}
+` : '';
 ---
 
 <!doctype html>
@@ -127,5 +134,7 @@ const wipBypass = `(function () {
     <script>
       import '../scripts/analytics.ts';
     </script>
+    {import.meta.env.DEV && <script is:inline data-astro-rerun set:html={sourceMirror} />}
+    {import.meta.env.DEV && <script is:inline data-astro-rerun src="/marks/toolbar.js" data-repo="jkrumm.com"></script>}
   </body>
 </html>

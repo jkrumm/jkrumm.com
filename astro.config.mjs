@@ -84,6 +84,8 @@ export default defineConfig({
       //   *.mini.jkrumm.com    → over the tailnet (leading dot matches any sub)
       // See dotfiles scripts/caddy-tailnet.sh.
       allowedHosts: ['jkrumm.test', '.mini.jkrumm.com'],
+      // Dev only: same-origin path to the factory's marks listener (dev toolbar).
+      proxy: { '/marks': 'http://127.0.0.1:7796' },
     },
   },
 
