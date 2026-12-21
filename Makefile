@@ -12,11 +12,12 @@ help: ## List available targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | \
 		awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
 
-check: ## Frozen install, bun fmt --check, bun lint --type-aware, bun check (infra), astro check + build
+check: ## Frozen install, bun fmt --check, bun lint --type-aware, bun check (infra), bun test, astro check + build
 	bun install --frozen-lockfile
 	bun run format:check
 	bun run lint
 	bun run typecheck:infra
+	bun run test
 	bun run build
 
 deploy: ## Deploy is CI-only; push to master triggers it

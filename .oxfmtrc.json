@@ -14,6 +14,7 @@
     "bun.lock",
     "*.md",
     "*.mdx",
-    "src/content/**"
+    "src/content/**",
+    "src/data/registry/**"
   ]
 }

@@ -21,6 +21,7 @@
     "typecheck:infra": "bun check --no-script -p infra/tsconfig.json",
     "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
     "format": "bun fmt --no-script .",
+    "test": "bun test scripts/registry.test.ts",
     "format:check": "bun fmt --no-script --check ."
   },
   "dependencies": {

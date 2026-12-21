@@ -33,8 +33,10 @@ live here.
   errors/warnings) on any source change.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
   (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), the infra
-  typecheck (`bun run typecheck:infra`), then `bun run build`. `bun run format`
-  fixes formatting. There is no test step in this repo. Bun is pinned via
+  typecheck (`bun run typecheck:infra`), `bun run test` (`bun test
+  scripts/registry.test.ts`), then `bun run build`. `bun run format` fixes
+  formatting. The only test is the registry's; `scripts/` is excluded from
+  `tsconfig.json`, so `astro check` never sees `bun:test`. Bun is pinned via
   `packageManager`.
 - Don't run `bun run dev` for the user — they validate running apps manually.
 - Local HTTPS dev host: `https://jkrumm.test` (Caddy → `localhost:7728`).
@@ -62,6 +64,21 @@ live here.
 - Uptime Kuma monitor: none declared for jkrumm.com.
 - Logs and OTel `service.name`: `none` — static assets run no code at request
   time.
+
+## Generated registry
+
+`src/data/registry/projects.schema.json` (the output of `factory about schema`) and
+`projects.json` (the project list) are written by the presence job daily; nobody
+edits them, and the formatter skips the directory so a job-written file cannot turn
+`make check` red. Until the job has run, `projects.json` is a two-entry fixture.
+`schema.ts` is a strict zod following the schema file key by key (it exports
+`Project`); `read.ts` parses the file with it (a bad entry throws) and exports
+`projects`, `byId(id)` and `groups()`, importing nothing from `astro:content` so
+scripts under Bun can use it. The `projects` collection in `src/content.config.ts`
+loads the same file with the same zod, so an entry the schema refuses fails
+`bun run build` and names its id. `scripts/registry.test.ts` holds the zod and
+`z.fromJSONSchema` of the schema file to the same verdicts: when the schema file
+changes shape, the zod follows.
 
 ## Gotchas
 
