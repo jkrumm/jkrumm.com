@@ -5,6 +5,7 @@ import WipGate from '@/components/chrome/WipGate.astro';
 import BaseHead from '@/components/seo/BaseHead.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { SITE } from '@/consts';
+import type { Project } from '@/data/registry/schema';
 import '@/styles/global.css';
 
 interface Props {
@@ -15,10 +16,12 @@ interface Props {
   /** Open Graph type for this page. */
   ogType?: 'website' | 'profile' | 'article';
   /** Which JSON-LD graph to emit, if any. */
-  jsonLd?: 'home' | 'page';
+  jsonLd?: 'home' | 'page' | 'project';
+  /** The registry entry, for `jsonLd="project"`. */
+  project?: Project;
 }
 
-const { title = SITE.title, description = SITE.description, ogType = 'website', jsonLd } =
+const { title = SITE.title, description = SITE.description, ogType = 'website', jsonLd, project } =
   Astro.props;
 
 // WIP gate bypass (see WipGate.astro): `?preview` stores the flag, `?preview=off`
@@ -113,7 +116,7 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
     <Font cssVariable="--font-sans" preload />
 
     <BaseHead title={title} description={description} ogType={ogType} />
-    {jsonLd && <JsonLd type={jsonLd} />}
+    {jsonLd && <JsonLd type={jsonLd} project={project} />}
 
     <ClientRouter />
 

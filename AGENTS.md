@@ -65,6 +65,15 @@ live here.
 - Logs and OTel `service.name`: `none` — static assets run no code at request
   time.
 
+## Routes from the registry
+
+`src/pages/projects/[id].astro` is one page per registry entry (the home page is the
+index; there is no `/projects` listing). `src/pages/projects.json.ts` serves the
+registry unchanged so `presence-sync --verify` compares it entry for entry.
+`src/pages/llms.txt.ts` is built from the record and the page list only; the site has
+no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
+(`JsonLd.astro`, `jsonLd="project"`) from the entry's own fields and nothing else.
+
 ## Generated registry
 
 `src/data/registry/projects.schema.json` (the output of `factory about schema`) and

@@ -1,12 +1,15 @@
 ---
 import { AUTHOR, LOCATION, SITE, SOCIAL } from '@/consts';
+import type { Project } from '@/data/registry/schema';
 
 interface Props {
   /** Which schema.org graph to emit for this page. */
-  type: 'home' | 'page';
+  type: 'home' | 'page' | 'project';
+  /** The registry entry a `project` page describes. */
+  project?: Project;
 }
 
-const { type } = Astro.props;
+const { type, project } = Astro.props;
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -48,6 +51,17 @@ if (type === 'home') {
     description: SITE.description,
     mainEntity: { '@id': '#person' },
     isPartOf: { '@id': '#website' },
+  });
+}
+
+if (type === 'project' && project) {
+  graph.push({
+    '@type': 'SoftwareSourceCode',
+    name: project.title,
+    description: project.line,
+    ...(project.repo && { codeRepository: project.repo }),
+    ...(project.site && { url: project.site }),
+    ...(project.licence && { license: project.licence }),
   });
 }
 

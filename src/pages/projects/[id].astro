@@ -1,0 +1,254 @@
+---
+/**
+ * One page per entry of the project registry (the `projects` collection). The
+ * home page is the index; there is no /projects listing. "Built with" and
+ * "used by" link to sibling pages, so an id the registry does not show has no
+ * page to link to and is left out.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Sidebar from '@/components/chrome/Sidebar.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteNavItems } from '@/data/profile';
+
+type Project = CollectionEntry<'projects'>['data'];
+interface ProjectLink {
+  href: string;
+  title: string;
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  const known = new Map(entries.map((entry) => [entry.id, entry.data]));
+
+  const links = (ids: string[]): ProjectLink[] =>
+    ids.flatMap((id) => {
+      const project = known.get(id);
+      return project ? [{ href: `/projects/${id}`, title: project.title }] : [];
+    });
+
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: {
+      project: entry.data,
+      uses: links(entry.data.uses),
+      usedBy: links(entry.data.usedBy),
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  uses: ProjectLink[];
+  usedBy: ProjectLink[];
+}
+
+const { project, uses, usedBy } = Astro.props;
+
+const packageHref = ({ registry, name }: Project['packages'][number]) => {
+  if (registry === 'npm') return `https://www.npmjs.com/package/${name}`;
+  if (registry === 'brew') return `https://formulae.brew.sh/formula/${name.split('/').at(-1)}`;
+  return `https://${name}`;
+};
+
+const links = [
+  project.site && { label: 'Site', href: project.site },
+  project.repo && { label: 'Repository', href: project.repo },
+  project.docs && { label: 'Docs', href: project.docs },
+].filter((link) => !!link);
+
+const figures = project.figures.filter((figure) => figure.text !== null);
+const meta = [project.state, project.licence, project.release && `release ${project.release}`].filter(
+  (item) => !!item,
+);
+---
+
+<BaseLayout
+  title={`${project.title} — Johannes Krumm`}
+  description={project.line}
+  jsonLd="project"
+  project={project}
+>
+  <div class="shell project-shell">
+    <Sidebar sections={siteNavItems} bio={false} />
+
+    <main class="stack">
+      <header class="head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/" class="u">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#projects" class="u">Projects</a>
+        </nav>
+        <h1 class="head__title">{project.title}</h1>
+        <p class="head__line">{project.line}</p>
+        <p class="head__meta mono">{meta.join(' · ')}</p>
+      </header>
+
+      <p class="text">{project.text}</p>
+
+      {
+        project.facts.length > 0 && (
+          <section class="block" aria-labelledby="facts">
+            <h2 id="facts" class="label mono">Facts</h2>
+            <ul class="list">
+              {project.facts.map((fact) => (
+                <li>{fact}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        figures.length > 0 && (
+          <section class="block" aria-labelledby="figures">
+            <h2 id="figures" class="label mono">Numbers</h2>
+            <ul class="list">
+              {figures.map((figure) => (
+                <li>
+                  <span class="mono">{figure.text}</span> {figure.label}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        uses.length > 0 && (
+          <section class="block" aria-labelledby="uses">
+            <h2 id="uses" class="label mono">Built with</h2>
+            <ul class="list">
+              {uses.map((link) => (
+                <li>
+                  <a href={link.href} class="u">
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        usedBy.length > 0 && (
+          <section class="block" aria-labelledby="used-by">
+            <h2 id="used-by" class="label mono">Used by</h2>
+            <ul class="list">
+              {usedBy.map((link) => (
+                <li>
+                  <a href={link.href} class="u">
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        (links.length > 0 || project.packages.length > 0) && (
+          <section class="block" aria-labelledby="links">
+            <h2 id="links" class="label mono">Links</h2>
+            <ul class="list">
+              {links.map((link) => (
+                <li>
+                  <a href={link.href} class="u" target="_blank" rel="noopener">
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+              {project.packages.map((pkg) => (
+                <li>
+                  <a href={packageHref(pkg)} class="u mono" target="_blank" rel="noopener">
+                    {pkg.registry}: {pkg.name} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .project-shell {
+    padding-block: 64px var(--space-section);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-group);
+    align-content: start;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-block);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--faint);
+  }
+
+  .head__title {
+    font-family: var(--display);
+    font-size: var(--text-xl);
+    font-weight: var(--w-strong);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .head__line {
+    font-size: var(--text-md);
+    font-weight: var(--w-med);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .head__meta {
+    font-size: var(--text-sm);
+    color: var(--faint);
+  }
+
+  .text {
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-row);
+  }
+
+  .label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-row);
+    list-style: none;
+    font-size: var(--text-md);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .project-shell {
+      padding-block: 40px var(--space-section);
+    }
+  }
+</style>
