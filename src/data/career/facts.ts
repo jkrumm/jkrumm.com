@@ -38,7 +38,8 @@ export const pillars: Pillar[] = [
     id: 'leadership',
     label: 'Technical leadership',
     text: {
-      cv: 'Tech lead of one of five teams on a university ERP: owns three domains, sets the bar, mentored 10+ engineers.',
+      cv: 'Leads one of five ERP teams, owns three domains, mentored 10+ engineers.',
+      web: 'I lead one of five ERP teams with three domains, and have mentored more than ten engineers.',
     },
     tags: ['leadership', 'domain'],
   },
@@ -46,7 +47,8 @@ export const pillars: Pillar[] = [
     id: 'architecture',
     label: 'Software architecture',
     text: {
-      cv: 'Domain-driven services on Kafka that stayed changeable through five years of shifting ministry rules.',
+      cv: 'Domain-driven Kafka services, still changeable after five years of new rules.',
+      web: 'I build event-driven, domain-driven services on Kafka that have stayed changeable through five years of new ministry rules.',
     },
     tags: ['architecture', 'backend'],
   },
@@ -54,7 +56,8 @@ export const pillars: Pillar[] = [
     id: 'agentic',
     label: 'Agentic engineering',
     text: {
-      cv: 'Agents that triage production bugs and propose fixes at work; a lights-out agent factory at home.',
+      cv: 'A bug agent in production at work, a software factory of his own at home.',
+      web: 'At work, my agent triages production bugs. At home, agents in my software factory build, ship and verify about 200 changes a day.',
     },
     tags: ['agentic'],
   },
@@ -66,46 +69,46 @@ export const principles: Principle[] = [
     id: 'simple',
     lead: 'Simple, never a shortcut',
     text: {
-      cv: 'The stable, simple solution that holds at scale — a shortcut is deferred cost.',
-      web: "I look for the stable, simple solution that still holds at scale. A shortcut isn't simple — it's deferred cost.",
+      cv: 'The stable, simple solution that still holds at scale; a shortcut costs later.',
+      web: 'I look for the stable, simple solution that still holds at scale, because a shortcut costs later.',
     },
   },
   {
     id: 'challenge',
     lead: 'Challenge and teach',
     text: {
-      cv: 'Pushes engineers to their best work; strong opinions, open to the better argument.',
-      web: 'I push engineers to their best work — in pairing, review and refinement. Strong opinions, but the better argument wins.',
+      cv: 'Pushes engineers to their best work; strong opinions, changed for a better argument.',
+      web: 'I push engineers to their best work in pairing and review. I hold strong opinions and change them for a better argument.',
     },
   },
   {
     id: 'speed',
     lead: 'Fast and careful',
     text: {
-      cv: 'Speed from safety nets — monitoring, alerting, automated triage — not skipped steps.',
-      web: 'Speed comes from safety nets, not from skipped steps: monitoring, alerting and automated triage catch what moves fast.',
+      cv: 'Fast because monitoring, alerts and automatic triage catch what breaks; no step is skipped.',
+      web: 'I work fast because monitoring, alerts and automatic triage catch what breaks. I skip no step.',
     },
   },
   {
     id: 'loop',
     lead: 'Agents close the loop',
     text: {
-      cv: 'Triage, fix, review, deploy, verify by agents — a human gate where the risk is.',
-      web: 'At home, agents triage an issue, fix it, review it, deploy it and verify it. At work, they triage and classify bugs, then wait for a human before the fix. The gate sits where the risk is.',
+      cv: 'At home, agents triage, fix, review, deploy and verify alone; at work a human signs off.',
+      web: 'At home, agents triage, fix, review, deploy and verify on their own. At work, a human signs off the fix.',
     },
   },
 ]
 
 /** Personality, one line. */
 export const outside: Copy = {
-  cv: 'Powerlifting, hiking, skiing and surfing — and long walks with the dog.',
-  web: 'Powerlifting, hiking, skiing, surfing — and long walks with my dog.',
+  cv: 'Powerlifting, hiking, skiing, surfing, and long walks with the dog.',
+  web: 'Powerlifting, hiking, skiing, surfing, and long walks with my dog.',
 }
 
 /** One line under the "Building in public" label. */
 export const buildingInPublic: Copy = {
-  cv: '26,000+ commits across 45+ repositories in the last twelve months — products, infrastructure and agent tooling.',
-  web: 'Over 26,000 commits across 45+ repositories in the last twelve months — products, infrastructure and the agent tooling I work with every day.',
+  cv: '26,000+ commits in 45+ repositories in the last twelve months: products, infrastructure, agent tooling.',
+  web: 'More than 26,000 commits in over 45 repositories in the last twelve months, across products, infrastructure and agent tooling.',
 }
 
 export const roles: Role[] = [
@@ -121,15 +124,17 @@ export const roles: Role[] = [
     ],
     context: {
       cv: "In-house student ERP of Germany's largest university (~150k students), five teams: NestJS, Kafka, MySQL, Vue, AWS.",
+      web: "Germany's largest university, about 150,000 students, runs on a student ERP that five teams build in-house with NestJS, Kafka, MySQL, Vue and AWS. I lead one of them.",
       linkedin:
         "IU runs Germany's largest university (~150k students) on an in-house student ERP built by five teams: NestJS services on Kafka and MySQL, Vue micro-frontends, AWS. I lead one of those teams; we own three domains and five services.",
     },
     highlights: [
       {
         id: 'iu-ownership',
-        lead: 'Domain owner',
+        lead: 'Core enrolment backend',
         text: {
-          cv: 'Tech lead of one of five teams; owner of and go-to person for 3 domains and 5 services.',
+          cv: 'Technical owner of 3 domains and 5 services; a third of the core backend’s commits.',
+          web: 'For five years I have been the technical owner of three domains and five services, and the first person asked about them. A third of all commits in the core enrolment backend are mine.',
           linkedin:
             'Tech lead of one of the five teams and technical owner of three domains and five services — the person people ask first how they work and why, with the deepest understanding of the business behind them.',
         },
@@ -138,9 +143,10 @@ export const roles: Role[] = [
       },
       {
         id: 'iu-regulatory',
-        lead: 'Ministry rules',
+        lead: 'Ministry rule changes',
         text: {
-          cv: 'Guided ministry-driven rule changes into business processes, then into domain models.',
+          cv: 'Turns ministry rule changes into reshaped business processes and the domains that run them.',
+          web: 'When the ministry changes the rules for enrolment and matriculation, I work them out with product managers and architects, reshape the business process and build the domain that runs it.',
           linkedin:
             'Technical guide when the ministry changed the rules for enrolment and matriculation: worked them out with product managers and architects over several rounds, improved the business processes around them and built the domain that runs them.',
         },
@@ -151,16 +157,18 @@ export const roles: Role[] = [
         id: 'iu-lifecycle',
         lead: 'Student lifecycle',
         text: {
-          cv: 'Leave of absence, programme change, cancellation and their interplay, modelled in DDD.',
+          cv: 'Leave, programme change, cancellation and contract change, modelled in DDD with domain events.',
+          web: 'Leave of absence, programme change, cancellation and contract change can hit one student at once. I modelled how they interact, in domain-driven design with explicit domain events.',
         },
         tags: ['domain', 'architecture', 'backend'],
         rank: 1,
       },
       {
         id: 'iu-integration',
-        lead: 'Integration',
+        lead: 'Kafka and integrations',
         text: {
-          cv: 'Kafka + transactional outbox; SharePoint via his DAM service, Salesforce via the CRM bridge.',
+          cv: 'Kafka with an outbox; built the SharePoint service, much of the Salesforce bridge.',
+          web: 'Our services talk over Kafka with a transactional outbox and idempotent handlers. I built the SharePoint document service from scratch and large parts of the Salesforce bridge.',
           linkedin:
             'Event-driven integration on Kafka with a transactional outbox and idempotent handlers; SharePoint through a DAM service I built, Salesforce through the CRM bridge.',
         },
@@ -169,18 +177,20 @@ export const roles: Role[] = [
       },
       {
         id: 'iu-quality',
-        lead: 'NestJS foundation',
+        lead: 'Rules in the linter',
         text: {
-          cv: 'Custom decorators, interceptors, guards; an ESLint plugin encoding domain rules; 300+ specs.',
+          cv: 'Own ESLint plugin for domain rules, 300+ spec files; Node 20 to 24, NestJS 9 to 11 in one change.',
+          web: 'My own ESLint plugin enforces the domain’s rules, next to more than 300 spec files. I moved the core service from Node 20 to 24 and NestJS 9 to 11 in one change.',
         },
         tags: ['backend', 'quality'],
         rank: 2,
       },
       {
         id: 'iu-improvement',
-        lead: 'Continuous improvement',
+        lead: 'Monitoring and CI',
         text: {
-          cv: 'Node 24, NestJS 11, Datadog monitoring, faster local dev — many small iterations.',
+          cv: 'Datadog monitoring, runtime upgrades, faster local development, three CI migrations.',
+          web: 'I keep Datadog monitoring, runtimes and local development in shape across our services, through three CI migrations so far.',
         },
         tags: ['platform', 'quality'],
         rank: 2,
@@ -189,7 +199,8 @@ export const roles: Role[] = [
         id: 'iu-mentoring',
         lead: 'Mentoring',
         text: {
-          cv: 'Onboarded 10+ engineers and taught them DDD, NestJS and Kafka — in pairing, review, refinement.',
+          cv: 'Onboarded 10+ engineers; taught them DDD, NestJS and Kafka in pairing, review and refinement.',
+          web: 'I have onboarded more than ten engineers and taught them domain-driven design, NestJS and Kafka in pairing, review and refinement.',
           linkedin:
             'Onboarded more than ten engineers and taught them DDD, NestJS and Kafka — in pairing, in code review and in refinement.',
         },
@@ -198,9 +209,10 @@ export const roles: Role[] = [
       },
       {
         id: 'iu-agent',
-        lead: 'Bug-triage agent',
+        lead: 'Production bug agent',
         text: {
-          cv: 'Watches Datadog, classifies bugs, drafts root causes, opens fix MRs after human sign-off.',
+          cv: 'Turns Datadog bugs into root-cause analyses and, after human sign-off, fix merge requests.',
+          web: 'I built and run an agent that groups the production bugs Datadog reports, writes the root-cause analysis and, after a human signs off, opens the merge request with the fix. The team steers it from Teams.',
           linkedin:
             'Built and run an agent that watches our core service in Datadog, classifies and groups production bugs, drafts root-cause analyses against the real codebase and — once a human signs off — opens the fix merge request. The team steers it from Teams threads.',
         },
@@ -209,9 +221,10 @@ export const roles: Role[] = [
       },
       {
         id: 'iu-ai-workflow',
-        lead: 'Agentic setup',
+        lead: 'Agents for the team',
         text: {
-          cv: "Spec-driven Claude Code; 7 MCP servers give the team's agents Datadog, Kafka, DB and Jira.",
+          cv: 'Introduced spec-driven Claude Code and seven MCP servers, such as Datadog and Jira.',
+          web: 'I introduced spec-driven development with Claude Code and a workbench of seven MCP servers, including Datadog, Kafka and Jira, so agents debug with the same access as engineers.',
           linkedin:
             "Built the team's agentic engineering setup: spec-driven Claude Code development and an MCP workbench of seven servers — Datadog, Kafka, the database, Jira, Confluence and more — so agents debug and work on issues with the same monitoring and infrastructure access we have.",
         },
@@ -220,9 +233,10 @@ export const roles: Role[] = [
       },
       {
         id: 'iu-frontend',
-        lead: 'Micro-frontends',
+        lead: 'Vue micro-frontends',
         text: {
-          cv: 'Vue micro-frontends for booking and the academic profile: leave-of-absence flows, programme-change checks, the original statistics view.',
+          cv: 'Vue micro-frontends for booking and academic profile; built the first statistics view end to end.',
+          web: 'I built Vue micro-frontends for booking and the academic profile, and the first statistics view end to end.',
         },
         tags: ['frontend'],
         rank: 3,
@@ -239,6 +253,7 @@ export const roles: Role[] = [
     positions: [{ title: 'Full-Stack Data Engineer', since: '2018-10' }],
     context: {
       cv: 'Device protection plans sold through retailers. ETL ingestion and analytics: Spring Boot, Informatica, Python, PostgreSQL.',
+      web: 'Protection plans for devices, sold through retailers. I built data ingestion and analytics with Spring Boot, Informatica, Python and PostgreSQL: new retail partners, merchant access, and the device data behind pricing.',
     },
     highlights: [
       {
@@ -278,7 +293,8 @@ export const roles: Role[] = [
     end: '2018-09',
     positions: [{ title: 'Web Developer, part-time', since: '2015-08' }],
     context: {
-      cv: 'Web agencies, alongside studies — TYPO3 and PHP sites for clients including dm, SWM and Deloitte.',
+      cv: 'Web agencies, alongside studies: TYPO3 and PHP sites for clients including dm, SWM and Deloitte.',
+      web: 'Where I started to program for money, beside school and university: TYPO3 and PHP websites for clients including dm, SWM and Deloitte.',
     },
     highlights: [],
   },
@@ -292,7 +308,11 @@ export const education: Education[] = [
     location: 'Munich',
     start: '2015',
     end: '2020',
-    note: 'Thesis project: a Bitcoin payment service validating transactions before block confirmation.',
+    note: {
+      cv: 'Thesis: a Bitcoin payment system in Java that accepts a payment before the first block confirms it.',
+      web: 'For my thesis I built a Bitcoin payment system in Java and Spring Boot. It follows the blockchain, manages a wallet and accepts a payment before the first block confirms it, so nobody waits at the till.',
+    },
+    href: 'https://github.com/jkrumm/btc-payment-system',
   },
 ]
 
@@ -320,7 +340,7 @@ export const projects: Project[] = [
   registered('software-factory', {
     year: '2026',
     stack: ['Claude Code', 'Bun', 'Postgres'],
-    cv: 'Self-hosted lights-out loop: a person plans and decides; agents triage, fix, review, deploy and verify.',
+    cv: 'A person plans and decides; agents build, review, deploy and verify about 200 changes a day.',
     tags: ['agentic', 'platform', 'architecture'],
     rank: 1,
   }),
@@ -381,9 +401,11 @@ export const skills: SkillGroup[] = [
     items: [
       'TypeScript',
       'Python',
+      'Java',
       'Bun',
       'Node.js',
       'NestJS',
+      'Elysia',
       'Kafka',
       'PostgreSQL',
       'MySQL',
@@ -398,12 +420,10 @@ export const skills: SkillGroup[] = [
       'Claude Code',
       'Codex',
       'OpenCode',
-      'Pi',
       'Hermes Agent',
       'MCP',
       'Agent orchestration',
       'Model routing',
-      'STT / TTS',
     ],
     tags: ['agentic'],
   },
@@ -425,7 +445,7 @@ export const skills: SkillGroup[] = [
   {
     id: 'frontend',
     label: 'Frontend',
-    items: ['React', 'Astro', 'Vue', 'TanStack', 'Mantine', 'D3 / visx', 'Micro-frontends'],
+    items: ['React', 'Astro', 'Vue', 'TanStack', 'Tailwind', 'D3', 'Micro-frontends'],
     tags: ['frontend'],
   },
 ]

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 480 440" width="480" height="440" role="img" aria-label="Three machines and one network: And back again"><style>svg{--bg:#f2f2f5;--panel:#fafafd;--panel-hover:color-mix(in srgb, #262629 5%, transparent);--divider:color-mix(in srgb, #262629 12%, transparent);--ring:color-mix(in srgb, #262629 10%, transparent);--ink:#262629;--ink-2:#404043;--muted:#525255;--faint:#737376;--accent:#0084d1;--accent-glow:color-mix(in srgb, var(--accent) 16%, transparent);--accent-fill:#0077bd;--on-accent:#ffffff;--status-success:#2f7a4f;--status-warning:#b5750f;--status-error:#b53f3f;--chart-1:#0084d1;--chart-2:#908983;--chart-3:#a8763f;--chart-4:#5a8c6e;--bg:#27272a;--panel:#2b2b2e;--panel-hover:color-mix(in srgb, #ffffff 7%, transparent);--divider:color-mix(in srgb, #ffffff 12%, transparent);--ring:color-mix(in srgb, #ffffff 9%, transparent);--ink:#e5e5e9;--ink-2:#dddde1;--muted:#d4d4d8;--faint:#a1a1a4;--accent:#8ec5ff;--accent-glow:color-mix(in srgb, var(--accent) 22%, transparent);--status-success:#56c07a;--status-warning:#e0a83a;--status-error:#e06c6c;--chart-1:#8ec5ff;--chart-2:#a8a29e;--chart-3:#d8a25f;--chart-4:#7fb894;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+/* How a diagram looks: Story.astro on the page, scripts/diagrams.ts in the exported files. */
+.diagram text {
+  font-family: var(--sans);
+}
+
+.diagram .label {
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+
+.diagram .sub {
+  font-size: 12.5px;
+  fill: var(--muted);
+}
+
+.diagram .node:not(.zone) text {
+  text-anchor: middle;
+}
+
+.diagram rect {
+  fill: var(--bg);
+  stroke: var(--divider);
+}
+
+.diagram .zone rect {
+  fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  stroke: var(--divider);
+}
+
+.diagram .accent rect {
+  fill: var(--accent-fill);
+  stroke: none;
+}
+
+.diagram .accent text {
+  fill: var(--on-accent);
+}
+
+.diagram .good rect {
+  fill: color-mix(in srgb, var(--status-success) 18%, var(--bg));
+  stroke: color-mix(in srgb, var(--status-success) 60%, transparent);
+}
+
+.diagram .edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.diagram .head {
+  fill: var(--faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .edge {
+    animation: diagram-flow 900ms linear infinite;
+  }
+
+  @keyframes diagram-flow {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+}
+</style><rect class="ground" width="480" height="440" rx="14" style="fill:var(--panel);stroke:none"/><defs><marker id="setup-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M1 1L9 5L1 9z"/></marker></defs><g class="node zone" data-node="tail" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="12"/><text class="label" x="14" y="24">Tailscale</text><text class="sub" x="14" y="42">the private network</text></g><g class="node zone" data-node="mac" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="12"/><text class="label" x="14" y="24">MacBook</text><text class="sub" x="14" y="42">only a screen</text></g><g class="node zone" data-node="mini" transform="translate(14 24)" opacity="1"><rect width="206" height="214" rx="12"/><text class="label" x="14" y="24">Mac mini</text><text class="sub" x="14" y="42">always on</text></g><g class="node zone" data-node="vps" transform="translate(256 132)" opacity="1"><rect width="210" height="284" rx="12"/><text class="label" x="14" y="24">VPS</text><text class="sub" x="14" y="42">production</text></g><path class="edge" data-edge="mac>mini" d="M0 0C0 10.5 117 10.5 117 21" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="phone>mini" d="M0 0C0 10.5 117 10.5 117 21" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="mini>vps" d="M220 185C236.5 185 236.5 185 253 185" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="mac>core" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="core>agents" d="M0 0C14.5 0 14.5 116 29 116" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="factory>agents" d="M117 164C117 155.5 117 155.5 117 147" opacity="1" marker-end="url(#setup-head)"/><path class="edge" data-edge="factory>postgres" d="M32 192C17.5 192 17.5 0 3 0" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="mini>github" d="M220 62C247.5 62 247.5 62 275 62" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="github>hosted" d="M398 34C398 63.5 398 63.5 398 93" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="github>runner" d="M366 90C366 150.5 191 150.5 191 211" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="hosted>rollhook" d="M395 90C395 139.5 395 139.5 395 189" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="runner>rollhook" d="M266 230C268.5 230 268.5 230 271 230" opacity="0" marker-end="url(#setup-head)"/><path class="edge" data-edge="rollhook>products" d="M361 246C361 254.5 361 254.5 361 263" opacity="1" marker-end="url(#setup-head)"/><path class="edge" data-edge="products>traces" d="M361 320C361 328.5 361 328.5 361 337" opacity="1" marker-end="url(#setup-head)"/><path class="edge" data-edge="agents>github" d="M202 116C238.5 116 238.5 62 275 62" opacity="1" marker-end="url(#setup-head)"/><path class="edge" data-edge="github>rollhook" d="M363 90C363 139.5 363 139.5 363 189" opacity="1" marker-end="url(#setup-head)"/><path class="edge" data-edge="traces>factory" d="M274 367C239.5 367 239.5 192 205 192" opacity="1" marker-end="url(#setup-head)"/><g class="node box" data-node="phone" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="5">iPhone</text><text class="sub" x="0" y="14"></text></g><g class="node box" data-node="core" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">herdr-core</text><text class="sub" x="0" y="14">keeps terminals alive</text></g><g class="node accent" data-node="factory" transform="translate(32 164)" opacity="1"><rect width="170" height="56" rx="8"/><text class="label" x="85" y="25">Software Factory</text><text class="sub" x="85" y="42">queue, landing, checks</text></g><g class="node box" data-node="agents" transform="translate(32 88)" opacity="1"><rect width="170" height="56" rx="8"/><text class="label" x="85" y="25">Agents</text><text class="sub" x="85" y="42">one branch each</text></g><g class="node box" data-node="postgres" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Postgres</text><text class="sub" x="0" y="14">one, native</text></g><g class="node box" data-node="caddy" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Caddy</text><text class="sub" x="0" y="14">an address per app</text></g><g class="node box" data-node="jobs" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Scheduled jobs</text><text class="sub" x="0" y="14">on the list, or deleted</text></g><g class="node box" data-node="github" transform="translate(278 34)" opacity="1"><rect width="176" height="56" rx="8"/><text class="label" x="88" y="25">GitHub</text><text class="sub" x="88" y="42">every repository</text></g><g class="node box" data-node="hosted" transform="translate(342 34)" opacity="0"><rect width="124" height="56" rx="8"/><text class="label" x="62" y="25">Hosted runners</text><text class="sub" x="62" y="42">public repos</text></g><g class="node box" data-node="runner" transform="translate(116 214)" opacity="0"><rect width="150" height="56" rx="8"/><text class="label" x="75" y="25">Own runners</text><text class="sub" x="75" y="42">private repos</text></g><g class="node box" data-node="rollhook" transform="translate(274 192)" opacity="1"><rect width="174" height="54" rx="8"/><text class="label" x="87" y="24">RollHook</text><text class="sub" x="87" y="41">rolls containers</text></g><g class="node good" data-node="products" transform="translate(274 266)" opacity="1"><rect width="174" height="54" rx="8"/><text class="label" x="87" y="24">Products</text><text class="sub" x="87" y="41">what users open</text></g><g class="node box" data-node="traces" transform="translate(274 340)" opacity="1"><rect width="174" height="54" rx="8"/><text class="label" x="87" y="24">Telemetry</text><text class="sub" x="87" y="41">logs, traces, alerts</text></g></svg>

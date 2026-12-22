@@ -1,10 +1,9 @@
 import { animate, inView } from 'motion'
 
 /**
- * Behavior layer for the site. Four things only:
+ * Behavior layer for the site. Three things only:
  *   - scroll reveals (Motion `inView`, once per element)
  *   - scroll-spy → `aria-current` on the sidebar nav links
- *   - the project rows' "More" button on touch
  *   - the Contact form's fetch submit (progressive over its `mailto:` action)
  *
  * The page uses DOCUMENT scroll — there is no inner scroll container, so every
@@ -26,25 +25,8 @@ let teardown: Cleanup[] = []
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// ---- Project rows: "More" opens the card on touch ---------------------------
-// Only touch shows the button; with a pointer the card is pure CSS.
-function initProjectCards(): void {
-  const onClick = (event: MouseEvent): void => {
-    if (!(event.target instanceof Element)) return
-    const button = event.target.closest<HTMLButtonElement>('[data-more]')
-    const row = button?.closest<HTMLElement>('[data-project]')
-    if (!button || !row) return
-    const open = row.toggleAttribute('data-open')
-    button.setAttribute('aria-expanded', String(open))
-    button.textContent = open ? 'Less' : 'More'
-  }
-  document.addEventListener('click', onClick)
-  teardown.push(() => document.removeEventListener('click', onClick))
-}
-
 function init(): void {
   initContactForm()
-  initProjectCards()
 
   // ---- Reveals (Motion, viewport-rooted) -----------------------------------
   // Each element reveals once and stays put. Replay-on-re-entry was tried and

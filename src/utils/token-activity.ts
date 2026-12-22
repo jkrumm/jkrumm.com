@@ -1,11 +1,11 @@
 /**
- * AI token consumption data for the Activity section's "Tokens" view —
+ * AI token consumption data for the home page's "Tokens per day" chart —
  * sourced from the Argo API's daily timeseries (`/api/usage/timeseries`,
- * `metric=tokens`, `groupBy=model_norm`). Unlike `github-activity.ts`, this
+ * `metric=tokens`, `groupBy=model_norm`). This
  * is a **build-script-only** fetch: it requires `ARGO_TOKEN` (a bearer
  * secret), so the site build never calls it — `scripts/activity.ts` refreshes
  * the committed snapshot (`src/data/token-activity.json`) and
- * `Activity.astro` reads that snapshot directly.
+ * `Factory.astro` reads that snapshot directly.
  *
  * `tokens` per day = input + output + cache writes + reasoning, deliberately
  * WITHOUT cache reads (they re-count the same context on every turn) — that

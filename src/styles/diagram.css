@@ -1,0 +1,66 @@
+/* How a diagram looks: Story.astro on the page, scripts/diagrams.ts in the exported files. */
+.diagram text {
+  font-family: var(--sans);
+}
+
+.diagram .label {
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+
+.diagram .sub {
+  font-size: 12.5px;
+  fill: var(--muted);
+}
+
+.diagram .node:not(.zone) text {
+  text-anchor: middle;
+}
+
+.diagram rect {
+  fill: var(--bg);
+  stroke: var(--divider);
+}
+
+.diagram .zone rect {
+  fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  stroke: var(--divider);
+}
+
+.diagram .accent rect {
+  fill: var(--accent-fill);
+  stroke: none;
+}
+
+.diagram .accent text {
+  fill: var(--on-accent);
+}
+
+.diagram .good rect {
+  fill: color-mix(in srgb, var(--status-success) 18%, var(--bg));
+  stroke: color-mix(in srgb, var(--status-success) 60%, transparent);
+}
+
+.diagram .edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.diagram .head {
+  fill: var(--faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .edge {
+    animation: diagram-flow 900ms linear infinite;
+  }
+
+  @keyframes diagram-flow {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+}

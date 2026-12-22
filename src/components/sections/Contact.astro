@@ -20,6 +20,7 @@ const mailto = `mailto:${identity.email}`;
 ---
 
 <Section id="contact" label="Contact">
+  <div class="split">
   <p class="lede reveal">
     Best reached on <a class="u ext" href={SOCIAL.linkedin} target="_blank" rel="me noopener"
       >LinkedIn</a
@@ -49,7 +50,7 @@ const mailto = `mailto:${identity.email}`;
 
     <label class="field">
       <span class="label">Message</span>
-      <textarea name="message" rows="3" required maxlength="5000"></textarea>
+      <textarea name="message" rows="2" required maxlength="5000"></textarea>
     </label>
 
     <div class="trap" aria-hidden="true">
@@ -67,9 +68,23 @@ const mailto = `mailto:${identity.email}`;
       Or write directly: <a class="u" href={mailto}>{identity.email}</a>
     </p>
   </form>
+  </div>
 </Section>
 
 <style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-group) 44px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .lede {
     font-size: var(--text-md);
     color: var(--ink-2);

@@ -11,6 +11,7 @@ import Figure from './Figure.astro'
 import Kbd from './Kbd.astro'
 import PullQuote from './PullQuote.astro'
 import Steps from './Steps.astro'
+import Story from './Story.astro'
 import Table from './Table.astro'
 
 export const components = {
@@ -21,5 +22,6 @@ export const components = {
   Figure,
   PullQuote,
   Steps,
+  Story,
   Kbd,
 }

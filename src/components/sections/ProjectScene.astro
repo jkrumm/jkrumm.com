@@ -1,0 +1,433 @@
+---
+/**
+ * One small moving picture per project, at the top of its panel: what the thing
+ * does, without words. Drawn by hand on a 340 × 150 canvas in the site's own
+ * colours; it moves only while its panel is the open one (`[data-active]`) and
+ * not at all under reduced motion, where the last frame is the picture.
+ *
+ * A project without a picture here has a panel that starts with its text.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const cards = ['5', '8', '5', '5', '3'];
+const loop = ['Plan', 'Build', 'Review', 'Ship', 'Check'];
+const tools = ['research', 'review', 'traces', 'briefing', 'podcast', 'prose'];
+const notes = [
+  [58, 38], [120, 92], [170, 40], [226, 96], [282, 46], [66, 116], [288, 118],
+] as const;
+const links = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [3, 6], [2, 4]] as const;
+const wave = [10, 22, 38, 54, 30, 62, 44, 70, 36, 58, 26, 46, 18, 34, 12];
+const checks = ['typecheck', 'lint', 'traces', 'tests'];
+---
+
+{
+  id === 'free-planning-poker' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {cards.map((value, i) => (
+        <g transform={`translate(${43 + i * 54} 42)`}>
+          <g class="flip" style={`--i:${i}`}>
+            <rect class="face" width="42" height="60" rx="7" />
+            <text class="big" x="21" y="37" text-anchor="middle">{value}</text>
+          </g>
+          <rect class="back" style={`--i:${i}`} width="42" height="60" rx="7" />
+        </g>
+      ))}
+      <text class="late" x="170" y="128" text-anchor="middle">average 5.2</text>
+    </svg>
+  )
+}
+{
+  id === 'ntfy-mac' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {[['Deploy finished', 'web is live'], ['Backup done', '14 GB in 3 minutes']].map(([title, sub], i) => (
+        <g class="slide" style={`--i:${i}`}>
+          <rect class="face" x="62" y={22 + i * 58} width="216" height="48" rx="11" />
+          <rect class="accent" x="74" y={34 + i * 58} width="24" height="24" rx="6" />
+          <text class="name" x="110" y={43 + i * 58}>{title}</text>
+          <text class="small" x="110" y={59 + i * 58}>{sub}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === 'rollhook' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <rect class="face" x="24" y="56" width="72" height="38" rx="8" />
+      <text class="name" x="60" y="79" text-anchor="middle">traffic</text>
+      <path class="line old" d="M96 75C150 75 150 40 204 40" />
+      <path class="line accent-line new" d="M96 75C150 75 150 110 204 110" />
+      <g class="leave">
+        <rect class="face" x="204" y="20" width="112" height="40" rx="8" />
+        <text class="name" x="218" y="44">v1.4</text>
+        <circle class="ok" cx="298" cy="40" r="4" />
+      </g>
+      <g class="arrive">
+        <rect class="face" x="204" y="90" width="112" height="40" rx="8" />
+        <text class="name" x="218" y="114">v1.5</text>
+        <circle class="ok pulse" cx="298" cy="110" r="4" />
+      </g>
+    </svg>
+  )
+}
+{
+  id === 'shutterflow' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => {
+        const keep = [1, 4, 6, 11].includes(i);
+        return (
+          <g class={keep ? 'keep' : 'cull'} style={`--i:${i}`}>
+            <rect class="face" x={46 + (i % 6) * 42} y={30 + Math.floor(i / 6) * 48} width="36" height="40" rx="5" />
+            <path class="hill" d={`M${50 + (i % 6) * 42} ${63 + Math.floor(i / 6) * 48}l9 -${8 + (i % 4) * 3}l7 7l5 -5l7 9z`} />
+            {keep && <circle class="accent" cx={76 + (i % 6) * 42} cy={36 + Math.floor(i / 6) * 48} r="3.5" />}
+          </g>
+        );
+      })}
+    </svg>
+  )
+}
+{
+  id === 'iris' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {wave.map((height, i) => (
+        <rect class="accent bar" style={`--i:${i}`} x={50 + i * 16.5} y={56 - height / 2} width="6" height={height} rx="3" />
+      ))}
+      <text class="name type" x="50" y="122">Remind me to call the workshop at nine.</text>
+    </svg>
+  )
+}
+{
+  id === 'software-factory' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <path class="line" d="M42 58H298" />
+      <path class="line dashed" d="M298 58C298 134 42 134 42 74" />
+      {loop.map((step, i) => (
+        <g>
+          <circle class="node" cx={42 + i * 64} cy="58" r="13" />
+          <circle class="fill" style={`--i:${i}`} cx={42 + i * 64} cy="58" r="5" />
+          <text class="small" x={42 + i * 64} y="32" text-anchor="middle">{step}</text>
+        </g>
+      ))}
+      {[0, 1, 2].map((i) => (
+        <circle class="accent run" style={`--i:${i}`} r="4" />
+      ))}
+      <text class="small" x="170" y="136" text-anchor="middle">what breaks comes back as work</text>
+    </svg>
+  )
+}
+{
+  id === 'agent-workflows' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <rect class="face" x="24" y="58" width="76" height="34" rx="8" />
+      <text class="name mono" x="62" y="80" text-anchor="middle">agw</text>
+      {tools.map((tool, i) => (
+        <g>
+          <path class="line" d={`M100 75C150 75 150 ${17 + i * 23} 200 ${17 + i * 23}`} />
+          <path class="line accent-line send" style={`--i:${i}`} pathLength="1" d={`M100 75C150 75 150 ${17 + i * 23} 200 ${17 + i * 23}`} />
+          <text class="name" x="210" y={21 + i * 23}>{tool}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === 'basalt-ui' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <rect class="face" x="50" y="16" width="240" height="118" rx="9" />
+      {[0, 1, 2, 3].map((i) => (
+        <rect class="soft" x="62" y={32 + i * 14} width={i === 0 ? 34 : 28 - i * 3} height="5" rx="2.5" />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <g class="rise" style={`--i:${i}`}>
+          <rect class="tile" x={112 + i * 57} y="28" width="51" height="28" rx="5" />
+          <rect class="soft" x={119 + i * 57} y="35" width="18" height="4" rx="2" />
+          <rect class="strong" x={119 + i * 57} y="44" width={26 - i * 5} height="6" rx="2" />
+        </g>
+      ))}
+      <rect class="tile rise" style="--i:3" x="112" y="62" width="165" height="60" rx="5" />
+      <path class="line accent-line trace" pathLength="1" d="M120 110L142 100L164 104L186 88L208 93L230 76L252 80L269 70" />
+    </svg>
+  )
+}
+{
+  id === 'basalt-ui-draw' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <path class="line ink trace" style="--i:0" pathLength="1" d="M52 47C80 43 112 45 134 46C137 62 135 80 135 96C108 99 78 97 53 97C50 80 52 62 52 47" />
+      <path class="line ink trace" style="--i:1" pathLength="1" d="M137 71C160 69 180 74 203 71M194 64L204 71L195 79" />
+      <path class="line accent-line trace" style="--i:2" pathLength="1" d="M247 42C276 40 291 55 290 72C289 91 270 102 246 101C221 100 207 88 207 71C208 54 224 43 249 42" />
+      <text class="name late" x="94" y="76" text-anchor="middle">file</text>
+      <text class="name late" x="249" y="76" text-anchor="middle">canvas</text>
+      <text class="small late" x="170" y="130" text-anchor="middle">drawn by you or by an agent</text>
+    </svg>
+  )
+}
+{
+  id === 'basalt-ui-obsidian' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {links.map(([from, to], i) => (
+        <path class="line send" style={`--i:${i}`} pathLength="1" d={`M${notes[from][0]} ${notes[from][1]}L${notes[to][0]} ${notes[to][1]}`} />
+      ))}
+      {notes.map(([x, y], i) => (
+        <circle class={`dot ${i === 2 ? 'accent' : 'node'}`} style={`--i:${i}`} cx={x} cy={y} r={i === 2 ? 11 : 6 + (i % 3) * 1.5} />
+      ))}
+    </svg>
+  )
+}
+{
+  id === 'basalt-server' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      <rect class="face" x="50" y="16" width="240" height="118" rx="9" />
+      <text class="name mono" x="66" y="40">$ make check</text>
+      {checks.map((check, i) => (
+        <g class="rise" style={`--i:${i + 1}`}>
+          <path class="line good" d={`M67 ${57 + i * 18}l4 4l7 -8`} />
+          <text class="small mono" x="88" y={62 + i * 18}>{check}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+<style>
+  .scene {
+    width: 100%;
+    height: auto;
+    --step: calc(var(--i, 0) * 90ms);
+  }
+
+  text {
+    font-family: var(--sans);
+    fill: var(--ink-2);
+  }
+
+  .mono {
+    font-family: var(--mono);
+  }
+
+  .big {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .name {
+    font-size: 12px;
+    fill: var(--ink);
+  }
+
+  .small,
+  .late {
+    font-size: 11px;
+    fill: var(--faint);
+  }
+
+  .late.name {
+    font-size: 12px;
+    fill: var(--ink);
+  }
+
+  .face {
+    fill: var(--bg);
+    stroke: var(--divider);
+  }
+
+  .back {
+    fill: var(--accent-fill);
+  }
+
+  .tile {
+    fill: var(--panel);
+    stroke: var(--divider);
+  }
+
+  .soft {
+    fill: var(--divider);
+  }
+
+  .strong {
+    fill: var(--ink-2);
+  }
+
+  .hill {
+    fill: var(--faint);
+    opacity: 0.55;
+  }
+
+  .accent {
+    fill: var(--accent);
+  }
+
+  .node {
+    fill: var(--bg);
+    stroke: var(--faint);
+    stroke-width: 1.5;
+  }
+
+  .fill,
+  .ok {
+    fill: var(--status-success);
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--divider);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .line.ink {
+    stroke: var(--ink-2);
+  }
+
+  .line.good {
+    stroke: var(--status-success);
+  }
+
+  .accent-line {
+    stroke: var(--accent);
+  }
+
+  .dashed {
+    stroke-dasharray: 3 5;
+  }
+
+  .cull {
+    opacity: 0.28;
+  }
+
+  .run {
+    offset-path: path('M42 58H298C298 134 42 134 42 74Z');
+  }
+
+  /* At rest a picture shows its last frame: this is what reduced motion sees. */
+  .back,
+  .leave,
+  .old {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-active]) .back {
+      animation: turn-away 420ms calc(500ms + var(--step)) ease-in both;
+    }
+
+    :global([data-active]) .flip {
+      transform-origin: 21px 30px;
+      animation: turn-in 420ms calc(500ms + var(--step)) ease-out both;
+    }
+
+    :global([data-active]) .late {
+      animation: appear 400ms 1500ms ease both;
+    }
+
+    :global([data-active]) .slide {
+      animation: slide 520ms calc(150ms + var(--i) * 650ms) var(--ease-reveal) both;
+    }
+
+    :global([data-active]) .leave,
+    :global([data-active]) .old {
+      animation: vanish 500ms 1700ms ease both;
+    }
+
+    :global([data-active]) .arrive {
+      animation: slide 520ms 300ms var(--ease-reveal) both;
+    }
+
+    :global([data-active]) .new {
+      stroke-dasharray: 160;
+      animation: send-line 600ms 1300ms ease both;
+    }
+
+    :global([data-active]) .cull {
+      animation: cull 500ms calc(500ms + var(--step)) ease both;
+    }
+
+    :global([data-active]) .bar {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: speak 900ms calc(var(--i) * -130ms) ease-in-out infinite alternate;
+    }
+
+    :global([data-active]) .type {
+      animation: type 1800ms 500ms steps(38) both;
+    }
+
+    :global([data-active]) .run {
+      animation: run 7s calc(var(--i) * -2.33s) linear infinite;
+    }
+
+    :global([data-active]) .send,
+    :global([data-active]) .trace {
+      stroke-dasharray: 1;
+      animation: trace 700ms calc(200ms + var(--i, 2) * 180ms) ease both;
+    }
+
+    :global([data-active]) .rise {
+      animation: rise 420ms calc(150ms + var(--i) * 160ms) var(--ease-reveal) both;
+    }
+
+    :global([data-active]) .dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop 380ms calc(var(--i) * 110ms) var(--ease-reveal) both;
+    }
+  }
+
+  @keyframes turn-away {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes turn-in {
+    from { transform: scaleX(0.1); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes vanish {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes slide {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes send-line {
+    from { stroke-dashoffset: 160; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes cull {
+    from { opacity: 1; }
+    to { opacity: 0.28; }
+  }
+  @keyframes speak {
+    from { transform: scaleY(0.35); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes run {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+  @keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: none; }
+  }
+</style>

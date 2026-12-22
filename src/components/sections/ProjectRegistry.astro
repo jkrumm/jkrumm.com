@@ -1,11 +1,8 @@
 ---
 /**
  * The home page's projects, read from the registry: Products, then the Stack
- * they stand on.
- *
- * Products keep the hero row and the two-column grid. The Stack is one column,
- * because its order is the message: the factory on top, then what it runs on
- * (`STACK` in read.ts). A project's children stand indented under it.
+ * they stand on, in the record's order (`ordered` in read.ts). A project's
+ * children stand indented under it. Rows left, the open project's panel right.
  *
  * /resume does not use this: its list is `Projects.astro`, cut to a target.
  */
@@ -14,102 +11,71 @@ import ProjectRow from '@/components/sections/ProjectRow.astro';
 import { groups } from '@/data/registry/read';
 
 const { products, stack } = groups();
+const lists = [
+  { label: 'Products', nodes: products },
+  { label: 'Stack', nodes: stack },
+];
+const first = products[0]?.project.id;
 ---
 
 <Section id="projects" label="Projects">
-  <div class="group">
-    <h3 class="group-label reveal">Products</h3>
-    <ul class="grid">
-      {
-        products.map(({ project, children }, i) => (
-          <li class:list={['reveal', { wide: i === 0 }]} data-delay={i * 60}>
-            <ProjectRow project={project} size={i === 0 ? 'lead' : 'row'} right={i > 0 && i % 2 === 0} />
-            {children.length > 0 && (
-              <ul class="children">
-                {children.map((child) => (
-                  <li>
-                    <ProjectRow project={child} size="child" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-
-  <div class="group">
-    <h3 class="group-label reveal">Stack</h3>
-    <ul class="column">
-      {
-        stack.map(({ project, children }, i) => (
-          <li class="reveal" data-delay={i * 60}>
-            <ProjectRow project={project} size="lead" />
-            {children.length > 0 && (
-              <ul class="children">
-                {children.map((child) => (
-                  <li>
-                    <ProjectRow project={child} size="child" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ul>
+  <div class="projects" data-projects>
+    {
+      lists.map(({ label, nodes }) => (
+        <div class="group">
+          <h3 class="group-label">{label}</h3>
+          <ul>
+            {nodes.map(({ project, children }) => (
+              <li>
+                <ProjectRow project={project} active={project.id === first} />
+                {children.length > 0 && (
+                  <ul>
+                    {children.map((child) => (
+                      <li>
+                        <ProjectRow project={child} child />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </Section>
 
 <style>
   ul {
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .projects {
+    --panel-w: 360px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
 
   .group {
     display: flex;
     flex-direction: column;
-    gap: var(--space-row);
-  }
-
-  .group + .group {
-    margin-top: var(--space-block);
+    gap: 4px;
   }
 
   .group-label {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--faint);
   }
 
-  /* The plate's padding is part of the visual gap (see the spacing ladder). */
-  .grid,
-  .column {
-    --plate-y: 10px;
-    display: grid;
-    row-gap: calc(var(--space-group) - 2 * var(--plate-y));
-  }
-
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-block);
-  }
-
-  .grid > .wide {
-    grid-column: 1 / -1;
-  }
-
-  .children {
-    --plate-y: 6px;
-    display: grid;
-    gap: calc(var(--space-block) - 2 * var(--plate-y));
-    margin-top: var(--space-row);
-    padding-left: var(--space-block);
-  }
-
-  @media (max-width: 700px) {
-    .grid {
-      grid-template-columns: 1fr;
+  @media (min-width: 1081px) and (hover: hover) {
+    .group {
+      margin-right: calc(var(--panel-w) + 44px);
     }
   }
 </style>

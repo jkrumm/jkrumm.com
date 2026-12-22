@@ -1,11 +1,7 @@
 ---
 /**
- * Writing — blog posts and guides in one year-grouped list.
- *
- * The year row carries one of the site's TWO permitted hairlines: a `flex: 1`
- * 1px rule beside the year label. It earns its keep because it is what makes
- * the list scannable at a glance. The rows themselves have none — a right
- * aligned tabular date plus 8px gaps already reads as a table.
+ * Writing: guides in their reading order, articles newest first, each with its one-line
+ * description so the list says what is in it. Two columns with room for them.
  */
 import { getCollection } from 'astro:content';
 import Section from '@/components/primitives/Section.astro';
@@ -15,48 +11,35 @@ const isPublished = (entry: { data: { status: string } }) =>
 
 const [blog, guide] = await Promise.all([getCollection('blog'), getCollection('guide')]);
 
-const entries = [
-  ...blog.filter(isPublished).map((e) => ({ ...e, base: 'blog' as const })),
-  ...guide.filter(isPublished).map((e) => ({ ...e, base: 'guide' as const })),
-]
-  .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
-  .slice(0, 6);
+const newest = <T extends { data: { publishedDate: Date; updatedDate?: Date } }>(a: T, b: T) =>
+  (b.data.updatedDate ?? b.data.publishedDate).valueOf() -
+  (a.data.updatedDate ?? a.data.publishedDate).valueOf();
 
-/** Newest year first, entries already sorted within each. */
-const byYear = entries.reduce<Map<number, typeof entries>>((acc, entry) => {
-  const year = entry.data.publishedDate.getUTCFullYear();
-  acc.set(year, [...(acc.get(year) ?? []), entry]);
-  return acc;
-}, new Map());
+const columns = [
+  { label: 'Guides', base: 'guide', entries: guide.filter(isPublished).sort((a, b) => a.data.order - b.data.order).slice(0, 4) },
+  { label: 'Articles', base: 'blog', entries: blog.filter(isPublished).sort(newest).slice(0, 4) },
+].filter((column) => column.entries.length > 0);
 
-/** `07 Jul` — a numeric `07/07` is ambiguous across locales and reads as noise. */
-const dayMonth = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  timeZone: 'UTC',
-});
+const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Section id="writing" label="Writing" actionLabel="All writing →" actionHref="/blog">
-  <div class="groups">
+  <div class="columns">
     {
-      [...byYear].map(([year, items], groupIndex) => (
-        <div class="group reveal" data-delay={groupIndex * 60}>
-          <div class="year-row">
-            <span class="year mono">{year}</span>
-            <i class="rule" aria-hidden="true" />
-          </div>
+      columns.map(({ label, base, entries }) => (
+        <div class="column reveal">
+          <h3 class="kind">{label}</h3>
           <ul>
-            {items.map((entry) => (
+            {entries.map((entry) => (
               <li>
-                <a class="row plate" href={`/${entry.base}/${entry.id}`}>
-                  <span class="title">{entry.data.title}</span>
-                  <time
-                    class="date"
-                    datetime={entry.data.publishedDate.toISOString().slice(0, 10)}
-                  >
-                    {dayMonth.format(entry.data.publishedDate)}
-                  </time>
+                <a class="row" href={`/${base}/${entry.id}`}>
+                  <span class="head">
+                    <span class="title">{entry.data.title}</span>
+                    <time datetime={entry.data.publishedDate.toISOString().slice(0, 10)}>
+                      {when.format(entry.data.updatedDate ?? entry.data.publishedDate)}
+                    </time>
+                  </span>
+                  <span class="about">{entry.data.description}</span>
                 </a>
               </li>
             ))}
@@ -68,66 +51,70 @@ const dayMonth = new Intl.DateTimeFormat('en-GB', {
 </Section>
 
 <style>
-  .groups {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px 44px;
+  }
+
+  .column {
     display: flex;
     flex-direction: column;
-    gap: var(--space-group);
+    gap: 4px;
+    min-width: 0;
   }
 
-  /* The year row is a label, and the first title's plate padding adds to this
-     gap — 8 + 4 lands on the label step without overshooting it. */
-  .group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-row);
-  }
-
-  .year-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .year {
+  .kind {
     font-size: var(--text-xs);
     color: var(--faint);
   }
 
-  /* Permitted hairline 1 of 2. */
-  .rule {
-    height: 1px;
-    flex: 1;
-    background: var(--divider);
-  }
-
   ul {
-    --plate-y: 4px;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--space-row) - 2 * var(--plate-y));
+    gap: 2px;
   }
 
   .row {
     display: flex;
+    flex-direction: column;
+    margin-inline: -12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: background var(--dur-hover) ease;
+  }
+
+  .head {
+    display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    min-height: 32px;
-    padding-block: var(--plate-y);
   }
 
   .title {
     font-family: var(--display);
-    font-size: var(--text-md);
     font-weight: var(--w-med);
-    color: var(--ink);
     line-height: 1.4;
+    color: var(--ink);
   }
 
-  .date {
-    font-size: var(--text-sm);
+  time {
+    font-size: var(--text-xs);
     color: var(--faint);
     white-space: nowrap;
+  }
+
+  .about {
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  @media (hover: hover) {
+    .row:hover {
+      background: var(--panel-hover);
+    }
   }
 </style>

@@ -1,103 +1,110 @@
 ---
 /**
- * One project of the home page's list. The title links to the project's own
- * page and its hit area covers the whole row; site, code and docs sit above it
- * as links of their own.
+ * One project of the home page's list: a dense row (name, what it is, one fact
+ * on the right) and its panel (picture, text, facts, links).
  *
- * The `.card` holds what the row has no room for: text, facts, figures, what
- * the project is built with. With a pointer it floats on hover and on keyboard
- * focus (CSS only, never shifts layout). On touch the "More" button opens it in
- * the flow (`data-open`, set by portfolio.ts).
+ * With room beside the list the panel opens there, level with the row, while
+ * the rows around it stay readable: src/scripts/home.ts marks the row
+ * `data-active` on hover and focus and sets `--y` on the list. Without room, or
+ * on touch, the same panel opens under the row by its button.
  */
 import { byId, type Project } from '@/data/registry/read';
+import ProjectScene from '@/components/sections/ProjectScene.astro';
 
 interface Props {
   project: Project;
-  /** lead: a full-width row with a larger title. child: a quiet row under its parent. */
-  size?: 'lead' | 'row' | 'child';
-  /** The right-hand grid column anchors its card to the right edge. */
-  right?: boolean;
+  child?: boolean;
+  active?: boolean;
 }
 
-const { project, size = 'row', right = false } = Astro.props;
+const { project, child = false, active = false } = Astro.props;
 
-const Name = size === 'child' ? 'h5' : 'h4';
-const cardId = `card-${project.id}`;
+const Name = child ? 'h5' : 'h4';
+const panelId = `panel-${project.id}`;
 const version = project.release ? `v${project.release.replace(/^v/, '')}` : null;
 const figures = project.figures.flatMap((f) => (f.text ? [`${f.text} ${f.label}`] : []));
 /** One thing on the right: the state unless live, else the numbers, else the version. */
 const meta = project.state !== 'live' ? project.state : figures.length > 0 ? figures.join(' · ') : version;
-/** The card adds the numbers the row's right side does not already show. */
-const numbers = [figures.join(' · '), version].filter((n) => n && n !== meta);
 const links = [
   { label: 'Site', href: project.site },
   { label: 'Code', href: project.repo },
   { label: 'Docs', href: project.docs },
 ].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
-const builtWith = project.uses.flatMap((id) => byId(id)?.title ?? []);
+const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
 ---
 
-<div class:list={['row', 'plate', size, { right }]} data-project data-track-hover={project.id}>
-  <div class="head">
-    <Name class="name"><a href={`/projects/${project.id}`}>{project.title}</a></Name>
-    {meta && <span class="meta mono">{meta}</span>}
+<div class:list={['row', { child }]} data-project={project.id} data-track-hover={project.id} data-active={active || undefined}>
+  <div class="cell">
+    <div class="head">
+      <Name class="name"><a href={`/projects/${project.id}`} aria-describedby={panelId}>{project.title}</a></Name>
+      {meta && <span class="meta mono">{meta}</span>}
+    </div>
+    <p class="line">{project.line}</p>
+    <button type="button" class="more" aria-expanded="false" aria-controls={panelId} aria-label={`Details on ${project.title}`} data-more>
+      <span aria-hidden="true">+</span>
+    </button>
   </div>
-  <p class="line">{project.line}</p>
-  <p class="links">
-    {
-      links.map((link) => (
-        <a class="ext" href={link.href} target="_blank" rel="noopener" aria-label={`${project.title}: ${link.label}`}>
-          {link.label}
-        </a>
-      ))
-    }
-    <button type="button" class="more" aria-expanded="false" aria-controls={cardId} data-more>More</button>
-  </p>
 
-  <div class="card" id={cardId}>
-    <p>{project.text}</p>
-    <ul class="facts">
-      {project.facts.slice(0, 3).map((fact) => <li>{fact}</li>)}
-    </ul>
-    {numbers.length > 0 && <p class="data mono">{numbers.join(' · ')}</p>}
-    {builtWith.length > 0 && <p class="data">Built with {builtWith.join(' and ')}</p>}
+  <div class="panel" id={panelId}>
+    <ProjectScene id={project.id} />
+    <div class="words">
+      <p class="panel-name" aria-hidden="true">{project.title}</p>
+      <p>{project.text}</p>
+      <ul class="facts">
+        {project.facts.slice(0, 3).map((fact) => <li>{fact}</li>)}
+      </ul>
+      <p class="links">
+        {
+          links.map((link) => (
+            <a class="ext u" href={link.href} target="_blank" rel="noopener" aria-label={`${project.title}: ${link.label}`}>
+              {link.label}
+            </a>
+          ))
+        }
+        <a class="u" href={`/projects/${project.id}`} aria-label={`${project.title}: all details`}>All details</a>
+      </p>
+      {
+        builtWith.length > 0 && (
+          <p class="built">Built with {builtWith.map((p) => p.title).join(' and ')}</p>
+        )
+      }
+    </div>
   </div>
 </div>
 
 <style>
-  .row {
+  .cell {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding-block: var(--plate-y);
+    margin-inline: -12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: background var(--dur-hover) ease;
+  }
+
+  .child .cell {
+    margin-left: 6px;
   }
 
   .head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    flex-wrap: wrap;
-    column-gap: 16px;
+    gap: 16px;
   }
 
   .name {
     font-family: var(--display);
     font-size: var(--text-md);
     font-weight: var(--w-med);
+    line-height: 1.4;
     color: var(--ink);
-  }
-
-  .lead .name {
-    font-size: var(--text-lg);
   }
 
   .child .name {
     font-size: var(--text-sm);
-    color: var(--ink-2);
   }
 
-  /* The title's link is the row's: its hit area fills the plate. */
+  /* The title's link is the row's: its hit area fills the cell. */
   .name a::after {
     content: '';
     position: absolute;
@@ -105,124 +112,144 @@ const builtWith = project.uses.flatMap((id) => byId(id)?.title ?? []);
   }
 
   .meta {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--faint);
     white-space: nowrap;
   }
 
   .line {
-    font-size: var(--text-md);
-    line-height: 1.55;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .more {
+    display: none;
+  }
+
+  .words {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px 18px;
+    font-size: var(--text-sm);
+    line-height: 1.5;
     color: var(--ink-2);
   }
 
-  .child .line {
-    font-size: var(--text-sm);
+  .panel-name {
+    font-family: var(--display);
+    font-size: var(--text-lg);
+    font-weight: var(--w-strong);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .facts {
+    display: grid;
+    gap: 5px;
+    list-style: none;
     color: var(--muted);
   }
 
   .links {
     display: flex;
-    gap: 16px;
-    font-size: var(--text-xs);
-    color: var(--faint);
-    margin-top: 1px;
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 
-  .links a,
-  .more {
-    position: relative;
-    z-index: 1;
-  }
-
-  .more {
-    display: none;
-    padding: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-row);
-    font-size: var(--text-sm);
-    line-height: 1.55;
-    color: var(--ink-2);
-  }
-
-  .facts {
-    display: grid;
-    gap: 4px;
-    list-style: none;
-    color: var(--muted);
-  }
-
-  .data {
+  .built {
     font-size: var(--text-xs);
     color: var(--faint);
   }
 
-  @media (hover: hover) {
-    .links a:hover {
-      color: var(--ink-2);
+  .panel {
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: var(--shadow-ring);
+    overflow: hidden;
+  }
+
+  .panel :global(svg) {
+    background: var(--panel-hover);
+  }
+
+  /* ── Room beside the list: every panel stands in the right column, one shows. */
+  @media (min-width: 1081px) and (hover: hover) {
+    .row[data-active] .cell {
+      background: var(--panel-hover);
     }
 
-    .card {
+    .panel {
       position: absolute;
-      top: 100%;
-      left: 0;
-      z-index: 20;
-      margin-top: var(--space-row);
-      width: min(400px, 90vw);
-      padding: var(--space-block);
-      border-radius: 12px;
-      background: var(--panel);
-      box-shadow: var(--shadow-ring);
+      top: 0;
+      right: 0;
+      width: var(--panel-w);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-4px);
-      pointer-events: none;
+      transform: translate(-8px, var(--y, 0px));
       transition:
-        opacity 180ms var(--ease-reveal),
-        transform 180ms var(--ease-reveal),
-        visibility 180ms;
-      transition-delay: 60ms;
+        opacity 160ms ease,
+        transform 320ms var(--ease-reveal),
+        visibility 160ms;
     }
 
-    .right .card {
-      left: auto;
-      right: 0;
-    }
-
-    .row:hover .card,
-    .row:has(:focus-visible) .card {
+    .row[data-active] .panel {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
-      transition-delay: 200ms;
+      transform: translate(0, var(--y, 0px));
     }
   }
 
-  @media (hover: none) {
+  /* ── No room, or touch: the button opens the panel under the row. */
+  @media (max-width: 1080px), (hover: none) {
+    .cell {
+      padding-right: 44px;
+    }
+
     .more {
-      display: inline;
+      display: grid;
+      place-items: center;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      z-index: 1;
+      padding: 0;
+      background: none;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: var(--text-lg);
+      cursor: pointer;
     }
 
-    .card {
+    .more span {
+      transition: transform 200ms var(--ease-reveal);
+    }
+
+    .more[aria-expanded='true'] span {
+      transform: rotate(45deg);
+    }
+
+    .panel {
       display: none;
-      margin-top: var(--space-row);
+      margin-block: 6px 14px;
     }
 
-    .row[data-open] .card {
-      display: flex;
+    .row[data-open] .panel {
+      display: block;
+    }
+
+    .panel-name {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card {
+    .panel,
+    .more span {
       transition: none;
     }
   }

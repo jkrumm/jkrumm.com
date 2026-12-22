@@ -69,7 +69,8 @@ export interface Education {
   location: string
   start: string
   end: string
-  note?: string
+  note?: Copy
+  href?: string
 }
 
 export interface Project {

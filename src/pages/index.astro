@@ -2,26 +2,30 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/chrome/Sidebar.astro';
 import SiteFooter from '@/components/chrome/SiteFooter.astro';
+import Factory from '@/components/sections/Factory.astro';
 import ProjectRegistry from '@/components/sections/ProjectRegistry.astro';
+import Writing from '@/components/sections/Writing.astro';
 import Experience from '@/components/sections/Experience.astro';
 import Skills from '@/components/sections/Skills.astro';
-import Activity from '@/components/sections/Activity.astro';
-import Writing from '@/components/sections/Writing.astro';
 import Contact from '@/components/sections/Contact.astro';
 import { SITE } from '@/consts';
 ---
 
 <BaseLayout title={SITE.title} ogType="profile" jsonLd="home">
-  <div class="shell">
+  <div class="shell overview">
     <Sidebar />
     <main class="stack">
+      <Factory />
       <ProjectRegistry />
-      <Experience />
-      <Skills />
-      <Activity />
       <Writing />
+      <Experience brief />
+      <Skills />
       <Contact />
     </main>
     <SiteFooter />
   </div>
 </BaseLayout>
+
+<script>
+  import '../scripts/home.ts';
+</script>

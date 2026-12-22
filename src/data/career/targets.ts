@@ -10,8 +10,8 @@ export const targets: Target[] = [
     label: 'Tech Lead — architecture, leadership, agentic engineering',
     headline: 'Tech Lead · Software Architecture · Agentic Engineering',
     summary: {
-      cv: "Tech lead on the in-house student ERP of Germany's largest university: technical owner of three domains and five services, from the ministry rule to the domain model. Leads by building, teaching and challenging; builds agents that triage production bugs and prepare the fix. Strong opinions, open to the better argument, no shortcuts.",
-      web: "I lead one of five teams building the in-house student ERP of Germany's largest university. We own three domains and five services, and I'm the one people ask how they work and why — from the ministry rule to the business process to the domain model. Alongside, I build agents that triage production bugs and prepare the fix.",
+      cv: "Tech lead on the student ERP of Germany's largest university: owner of three domains and five services, from the ministry's rule to the domain model. Built the agent that triages production bugs and prepares the fix. On the side, alone: a fully autonomous software factory that ships about 200 changes a day.",
+      web: "I lead one of five teams that build the student ERP of IU International University, Germany's largest university with about 150,000 students. At work I also built the agent that triages production bugs and prepares the fix for a human to sign off. On my own I build a fully autonomous software factory that ships about 200 changes a day.",
     },
     focus: [
       'architecture',

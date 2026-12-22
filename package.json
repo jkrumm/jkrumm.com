@@ -15,13 +15,15 @@
     "astro": "bun --bun node_modules/.bin/astro",
     "shots": "bun scripts/shots.ts",
     "activity": "bun scripts/activity.ts",
+    "figures": "bun scripts/figures.ts",
+    "diagrams": "bun scripts/diagrams.ts",
     "resume": "bun scripts/resume.ts",
     "linkedin": "bun scripts/linkedin.ts",
     "lint": "bun lint --no-script --type-aware .",
     "typecheck:infra": "bun check --no-script -p infra/tsconfig.json",
     "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
     "format": "bun fmt --no-script .",
-    "test": "bun test scripts/registry.test.ts",
+    "test": "bun test scripts && bun scripts/diagrams.ts --check",
     "format:check": "bun fmt --no-script --check ."
   },
   "dependencies": {

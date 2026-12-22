@@ -172,7 +172,7 @@ const title = `${identity.name} — Résumé`;
                     {item.institution} · {formatSpan({ start: item.start, end: item.end })}
                   </span>
                 </h3>
-                {item.note && <p class="context">{item.note}</p>}
+                {item.note && <p class="context">{pick(item.note, 'cv')}</p>}
               </li>
             ))
           }

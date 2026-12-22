@@ -1,0 +1,153 @@
+---
+/**
+ * A diagram that moves with the text: the picture stays, the steps scroll past,
+ * and the picture turns into the next scene as its step arrives.
+ *
+ *   <Story id="setup" />
+ *
+ * The scenes live in `src/diagrams/`. Without JavaScript the picture is the
+ * first scene and the steps are a readable list. Reduced motion cuts from scene
+ * to scene instead of travelling.
+ */
+import { stories } from '@/diagrams';
+import { markup, WIDTH } from '@/diagrams/story';
+import '@/styles/diagram.css';
+
+interface Props {
+  id: string;
+}
+
+const story = stories[Astro.props.id];
+if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams`);
+---
+
+<section class="story" data-story={story.id} aria-label={story.title}>
+  <div class="stage">
+    <svg viewBox={`0 0 ${WIDTH} ${story.height}`} role="img" aria-label={story.title} class="diagram" set:html={markup(story, 0)} />
+  </div>
+  <ol class="steps">
+    {
+      story.scenes.map((scene, i) => (
+        <li data-step data-here={i === 0 || undefined}>
+          <span class="number mono">{i + 1}</span>
+          <p class="title">{scene.title}</p>
+          <p>{scene.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  import '../../scripts/story.ts';
+</script>
+
+<style>
+  .story {
+    --out: clamp(0px, calc((100vw - 1044px) / 2), 220px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(210px, 1fr);
+    gap: 40px;
+    width: calc(100% + var(--out));
+    margin-block: var(--space-group);
+  }
+
+  .stage {
+    position: sticky;
+    top: max(24px, calc(50vh - 270px));
+    align-self: start;
+  }
+
+  .diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--shadow-ring);
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 74vh;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--ink-2);
+    opacity: 0.32;
+    transition: opacity 250ms ease;
+  }
+
+  /* The first and last step stand level with the picture, without a gap before or after. */
+  .steps li:first-child {
+    min-height: 540px;
+  }
+
+  .steps li:last-child {
+    min-height: 540px;
+  }
+
+  .steps li[data-here] {
+    opacity: 1;
+  }
+
+  .steps li::before {
+    content: none;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .number {
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+
+  .title {
+    font-family: var(--display);
+    font-size: var(--text-lg);
+    font-weight: var(--w-strong);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  @media (max-width: 800px) {
+    .story {
+      display: block;
+      width: 100%;
+    }
+
+    .stage {
+      top: 0;
+      z-index: 2;
+      margin-inline: calc(-1 * var(--page-inset));
+      padding: 10px var(--page-inset) 12px;
+      background: var(--bg);
+    }
+
+    .steps li,
+    .steps li:first-child,
+    .steps li:last-child {
+      min-height: 46vh;
+      justify-content: start;
+      padding-top: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steps li {
+      transition: none;
+    }
+  }
+</style>

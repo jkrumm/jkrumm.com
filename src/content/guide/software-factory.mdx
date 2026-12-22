@@ -1,0 +1,63 @@
+---
+title: 'The software factory'
+description: 'How a sentence becomes a change that is checked in production, what waits for me on the way, and what I got wrong.'
+order: 2
+status: 'published'
+publishedDate: 2026-12-22
+tags: ['agents', 'software factory']
+---
+
+My software factory is ordinary code that supervises coding agents. The hard part is deciding when to start work, how to land it and when to ask me.
+
+<Story id="factory" />
+
+## What waits for me
+
+Only three kinds of things wait for me:
+
+- A decision: one question, with a default.
+- An approval I set myself.
+- An errand that needs hands, such as a login.
+
+Until 26 November, stalled work asked me for help, and stalls caused 146 of 226 questions in that month. The factory now handles stalls itself, and I step in 2.1 times per 100 changes.
+
+## What the machine allows
+
+Every minute, the factory reads memory, load and disk and sets how many leads may run. The limit drops fast when memory is short, rises one at a time and allows at most two starts in two minutes.
+
+When a subscription is used up, the factory waits. It never falls back to a paid key.
+
+## Landing without collisions
+
+I first tried a merge queue, and with five leads it blocked itself. The same day, I replaced it with one merge window per repository.
+
+CI has to be green before anything lands.
+
+## It repairs itself forward
+
+Changes are never rolled back automatically. A failed check goes back to the lead that made the change, which fixes forward, and the third failure stops that lead for a closer look.
+
+The one exception is the factory's own deploy, which rolls back when its health check fails.
+
+Loops look for waste every 5 minutes and for code problems every 15 minutes, and another runs a weekly retrospective. A loop whose findings are mostly dropped is muted for 14 days.
+
+## What I got wrong
+
+**Fixed limits per account.** In one week they held 63 pieces of work for 43 hours, so I removed them.
+
+**Approval steps everywhere.** An early version had them and merged almost nothing.
+
+**The strongest model on every job.** This was a waste. Most changes now run on the middle model and small ones on the smallest, and a lead that struggles is moved up with a handover.
+
+## Numbers
+
+The factory runs on one Mac mini and Claude Max subscriptions.
+
+| 30 days to 22 December 2026 | |
+|-|-|
+| Changes shipped | 5,826 |
+| Pull requests merged | 3,409 |
+| Passed first check in production | 93% |
+| Agents at once, peak | 33 |
+
+The code is public at [github.com/jkrumm/software-factory](https://github.com/jkrumm/software-factory), and the factory has [its own guide](https://software-factory.jkrumm.com). The machines are described in [my setup](/guide/personal-stack).

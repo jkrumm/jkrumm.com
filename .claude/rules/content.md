@@ -24,12 +24,9 @@ type system in pt (Source Serif 4, `--font-serif`, used nowhere else) — the
 layout invariants in `layout.md` do not apply to it. This repo is public: no
 phone, address or private email in `facts.ts`.
 
-The Activity section's GitHub heatmap falls back to the committed snapshot
-`src/data/github-activity.json` whenever the live build-time fetch fails; the
-section's "Tokens" view (AI token consumption, switched via a CSS-only
-segmented control) reads its own snapshot, `src/data/token-activity.json`,
-which the build never fetches live since it needs a secret — refresh both with
-`ARGO_TOKEN=<argo-api-secret> bun run activity`.
+The home page's own sentences are in `src/data/copy.ts`, the strip above Experience in
+`src/data/timeline.ts`. Its numbers are snapshots and its diagrams are specs: AGENTS.md
+§ Numbers and diagrams.
 
 ## Images / CDN
 

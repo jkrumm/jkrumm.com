@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 480 440" width="480" height="440" role="img" aria-label="From a sentence to a checked deploy: The queue decides when"><style>svg{--bg:#f2f2f5;--panel:#fafafd;--panel-hover:color-mix(in srgb, #262629 5%, transparent);--divider:color-mix(in srgb, #262629 12%, transparent);--ring:color-mix(in srgb, #262629 10%, transparent);--ink:#262629;--ink-2:#404043;--muted:#525255;--faint:#737376;--accent:#0084d1;--accent-glow:color-mix(in srgb, var(--accent) 16%, transparent);--accent-fill:#0077bd;--on-accent:#ffffff;--status-success:#2f7a4f;--status-warning:#b5750f;--status-error:#b53f3f;--chart-1:#0084d1;--chart-2:#908983;--chart-3:#a8763f;--chart-4:#5a8c6e;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+/* How a diagram looks: Story.astro on the page, scripts/diagrams.ts in the exported files. */
+.diagram text {
+  font-family: var(--sans);
+}
+
+.diagram .label {
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+
+.diagram .sub {
+  font-size: 12.5px;
+  fill: var(--muted);
+}
+
+.diagram .node:not(.zone) text {
+  text-anchor: middle;
+}
+
+.diagram rect {
+  fill: var(--bg);
+  stroke: var(--divider);
+}
+
+.diagram .zone rect {
+  fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  stroke: var(--divider);
+}
+
+.diagram .accent rect {
+  fill: var(--accent-fill);
+  stroke: none;
+}
+
+.diagram .accent text {
+  fill: var(--on-accent);
+}
+
+.diagram .good rect {
+  fill: color-mix(in srgb, var(--status-success) 18%, var(--bg));
+  stroke: color-mix(in srgb, var(--status-success) 60%, transparent);
+}
+
+.diagram .edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.diagram .head {
+  fill: var(--faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .edge {
+    animation: diagram-flow 900ms linear infinite;
+  }
+
+  @keyframes diagram-flow {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+}
+</style><rect class="ground" width="480" height="440" rx="14" style="fill:var(--panel);stroke:none"/><defs><marker id="factory-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M1 1L9 5L1 9z"/></marker></defs><g class="node zone" data-node="queue" transform="translate(14 30)" opacity="1"><rect width="452" height="150" rx="12"/><text class="label" x="14" y="24">Queue</text><text class="sub" x="14" y="42">what is ready, in order</text></g><g class="node zone" data-node="leads" transform="translate(14 20)" opacity="0"><rect width="452" height="290" rx="12"/><text class="label" x="14" y="24">Leads</text><text class="sub" x="14" y="42">one agent owns one Issue</text></g><path class="edge" data-edge="you>plan" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="plan>a" d="M0 0C15.5 0 15.5 127 31 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="plan>b" d="M0 0C87.5 0 87.5 127 175 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="plan>c" d="M0 0C159.5 0 159.5 127 319 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="queue>rules" d="M140 180C140 223.5 140 223.5 140 267" opacity="1" marker-end="url(#factory-head)"/><path class="edge" data-edge="rules>room" d="M220 300C238.5 300 238.5 300 257 300" opacity="1" marker-end="url(#factory-head)"/><path class="edge" data-edge="a>small" d="M96 154C96 175.5 96 175.5 96 197" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="b>normal" d="M240 154C240 175.5 240 175.5 240 197" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="c>strong" d="M384 154C384 175.5 384 175.5 384 197" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="small>review" d="M96 260C96 303.5 240 303.5 240 347" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="normal>review" d="M240 260C240 303.5 240 303.5 240 347" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="strong>review" d="M384 260C384 303.5 240 303.5 240 347" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="small>land" d="M34 230C18.5 230 18.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="normal>land" d="M178 230C90.5 230 90.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="strong>land" d="M322 230C162.5 230 162.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="land>ci" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="ci>deploy" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="deploy>watch" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="watch>closed" d="M0 0C1.5 0 1.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="watch>normal" d="M0 0C87.5 0 87.5 230 175 230" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="normal>deploy" d="M178 230C90.5 230 90.5 0 3 0" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="alerts>b" d="M0 0C87.5 0 87.5 127 175 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="selfwatch>b" d="M0 0C87.5 0 87.5 127 175 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="hygiene>b" d="M0 0C87.5 0 87.5 127 175 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="retro>b" d="M0 0C87.5 0 87.5 127 175 127" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="b>queue" d="M240 100C240 141.5 240 141.5 240 183" opacity="0" marker-end="url(#factory-head)"/><path class="edge" data-edge="you>queue" d="M0 0C0 13.5 240 13.5 240 27" opacity="0" marker-end="url(#factory-head)"/><g class="node accent" data-node="you" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Me</text><text class="sub" x="0" y="14">I say what I want</text></g><g class="node box" data-node="plan" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Plan</text><text class="sub" x="0" y="14">one row per change</text></g><g class="node box" data-node="a" transform="translate(34 100)" opacity="1"><rect width="124" height="54" rx="8"/><text class="label" x="62" y="32">Change 1</text><text class="sub" x="62" y="41"></text></g><g class="node box" data-node="b" transform="translate(178 100)" opacity="1"><rect width="124" height="54" rx="8"/><text class="label" x="62" y="32">Change 2</text><text class="sub" x="62" y="41"></text></g><g class="node box" data-node="c" transform="translate(322 100)" opacity="1"><rect width="124" height="54" rx="8"/><text class="label" x="62" y="32">Change 3</text><text class="sub" x="62" y="41"></text></g><g class="node box" data-node="rules" transform="translate(60 270)" opacity="1"><rect width="160" height="60" rx="8"/><text class="label" x="80" y="27">Rules</text><text class="sub" x="80" y="44">order, dates, red builds</text></g><g class="node box" data-node="room" transform="translate(260 270)" opacity="1"><rect width="160" height="60" rx="8"/><text class="label" x="80" y="27">Room</text><text class="sub" x="80" y="44">memory, load, quota</text></g><g class="node box" data-node="small" transform="translate(34 200)" opacity="0"><rect width="124" height="60" rx="8"/><text class="label" x="62" y="27">Haiku</text><text class="sub" x="62" y="44">small and clear</text></g><g class="node box" data-node="normal" transform="translate(178 200)" opacity="0"><rect width="124" height="60" rx="8"/><text class="label" x="62" y="27">Sonnet</text><text class="sub" x="62" y="44">most changes</text></g><g class="node box" data-node="strong" transform="translate(322 200)" opacity="0"><rect width="124" height="60" rx="8"/><text class="label" x="62" y="27">Opus</text><text class="sub" x="62" y="44">hard ones</text></g><g class="node box" data-node="review" transform="translate(160 350)" opacity="0"><rect width="160" height="60" rx="8"/><text class="label" x="80" y="27">Review</text><text class="sub" x="80" y="44">by a fresh agent</text></g><g class="node box" data-node="land" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Merge window</text><text class="sub" x="0" y="14">one lead at a time</text></g><g class="node box" data-node="ci" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">CI</text><text class="sub" x="0" y="14">must be green</text></g><g class="node box" data-node="deploy" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Deploy</text><text class="sub" x="0" y="14">under a lock</text></g><g class="node box" data-node="watch" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Watch</text><text class="sub" x="0" y="14">verify, probes, CI</text></g><g class="node good" data-node="closed" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Closed</text><text class="sub" x="0" y="14">it works</text></g><g class="node box" data-node="alerts" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Alerts</text><text class="sub" x="0" y="14">from production</text></g><g class="node box" data-node="selfwatch" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Self-watch</text><text class="sub" x="0" y="14">every 5 minutes</text></g><g class="node box" data-node="hygiene" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Hygiene</text><text class="sub" x="0" y="14">every 15 minutes</text></g><g class="node box" data-node="retro" transform="translate(0 0)" opacity="0"><rect width="0" height="0" rx="8"/><text class="label" x="0" y="-3">Retro</text><text class="sub" x="0" y="14">every week</text></g></svg>

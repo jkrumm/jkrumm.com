@@ -1,1474 +1,1712 @@
 {
-  "total": 44781,
-  "days": [
+  "generatedAt": "2026-12-22T09:40:54.064Z",
+  "window": {
+    "days": 30,
+    "from": "2026-11-22"
+  },
+  "merged": 3409,
+  "passes": 0.926,
+  "acts": 2.1,
+  "years": [
+    {
+      "year": 2015,
+      "commits": 1
+    },
+    {
+      "year": 2016,
+      "commits": 1
+    },
+    {
+      "year": 2017,
+      "commits": 0
+    },
+    {
+      "year": 2018,
+      "commits": 0
+    },
+    {
+      "year": 2019,
+      "commits": 0
+    },
+    {
+      "year": 2020,
+      "commits": 28
+    },
+    {
+      "year": 2021,
+      "commits": 165
+    },
+    {
+      "year": 2022,
+      "commits": 161
+    },
+    {
+      "year": 2023,
+      "commits": 187
+    },
+    {
+      "year": 2024,
+      "commits": 410
+    },
+    {
+      "year": 2025,
+      "commits": 537
+    },
+    {
+      "year": 2026,
+      "commits": 44771
+    }
+  ],
+  "commits": [
     {
       "date": "2025-12-21",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2025-12-22",
-      "level": 1
+      "commits": 5
     },
     {
       "date": "2025-12-23",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2025-12-24",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2025-12-25",
-      "level": 1
+      "commits": 5
     },
     {
       "date": "2025-12-26",
-      "level": 1
+      "commits": 4
     },
     {
       "date": "2025-12-27",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2025-12-28",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2025-12-29",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2025-12-30",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2025-12-31",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-01-01",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-01-02",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-01-03",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-01-04",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-01-05",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-06",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-01-07",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-08",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-01-09",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-10",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-11",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-12",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-13",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-14",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-15",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-16",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-17",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-18",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-19",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-20",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-01-21",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-01-22",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-01-23",
-      "level": 1
+      "commits": 22
     },
     {
       "date": "2026-01-24",
-      "level": 1
+      "commits": 4
     },
     {
       "date": "2026-01-25",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-26",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-27",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-28",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-29",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-30",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-01-31",
-      "level": 1
+      "commits": 4
     },
     {
       "date": "2026-02-01",
-      "level": 1
+      "commits": 4
     },
     {
       "date": "2026-02-02",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-02-03",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-04",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-05",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-06",
-      "level": 1
+      "commits": 15
     },
     {
       "date": "2026-02-07",
-      "level": 1
+      "commits": 30
     },
     {
       "date": "2026-02-08",
-      "level": 1
+      "commits": 40
     },
     {
       "date": "2026-02-09",
-      "level": 1
+      "commits": 14
     },
     {
       "date": "2026-02-10",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-02-11",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-12",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-02-13",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-14",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-02-15",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-16",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-17",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-18",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-19",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-20",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-21",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-22",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-02-23",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-02-24",
-      "level": 1
+      "commits": 31
     },
     {
       "date": "2026-02-25",
-      "level": 1
+      "commits": 83
     },
     {
       "date": "2026-02-26",
-      "level": 1
+      "commits": 175
     },
     {
       "date": "2026-02-27",
-      "level": 1
+      "commits": 151
     },
     {
       "date": "2026-02-28",
-      "level": 1
+      "commits": 144
     },
     {
       "date": "2026-03-01",
-      "level": 1
+      "commits": 64
     },
     {
       "date": "2026-03-02",
-      "level": 1
+      "commits": 14
     },
     {
       "date": "2026-03-03",
-      "level": 1
+      "commits": 13
     },
     {
       "date": "2026-03-04",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-05",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-06",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-07",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-03-08",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-09",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-10",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-03-11",
-      "level": 1
+      "commits": 19
     },
     {
       "date": "2026-03-12",
-      "level": 1
+      "commits": 15
     },
     {
       "date": "2026-03-13",
-      "level": 1
+      "commits": 9
     },
     {
       "date": "2026-03-14",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-03-15",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-03-16",
-      "level": 1
+      "commits": 31
     },
     {
       "date": "2026-03-17",
-      "level": 1
+      "commits": 96
     },
     {
       "date": "2026-03-18",
-      "level": 1
+      "commits": 70
     },
     {
       "date": "2026-03-19",
-      "level": 1
+      "commits": 73
     },
     {
       "date": "2026-03-20",
-      "level": 1
+      "commits": 80
     },
     {
       "date": "2026-03-21",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-03-22",
-      "level": 1
+      "commits": 103
     },
     {
       "date": "2026-03-23",
-      "level": 1
+      "commits": 57
     },
     {
       "date": "2026-03-24",
-      "level": 1
+      "commits": 72
     },
     {
       "date": "2026-03-25",
-      "level": 1
+      "commits": 51
     },
     {
       "date": "2026-03-26",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-03-27",
-      "level": 1
+      "commits": 11
     },
     {
       "date": "2026-03-28",
-      "level": 1
+      "commits": 10
     },
     {
       "date": "2026-03-29",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-03-30",
-      "level": 1
+      "commits": 22
     },
     {
       "date": "2026-03-31",
-      "level": 1
+      "commits": 5
     },
     {
       "date": "2026-04-01",
-      "level": 1
+      "commits": 42
     },
     {
       "date": "2026-04-02",
-      "level": 1
+      "commits": 38
     },
     {
       "date": "2026-04-03",
-      "level": 1
+      "commits": 23
     },
     {
       "date": "2026-04-04",
-      "level": 1
+      "commits": 32
     },
     {
       "date": "2026-04-05",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-04-06",
-      "level": 1
+      "commits": 9
     },
     {
       "date": "2026-04-07",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-08",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-09",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-04-10",
-      "level": 1
+      "commits": 18
     },
     {
       "date": "2026-04-11",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-12",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-13",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-04-14",
-      "level": 1
+      "commits": 13
     },
     {
       "date": "2026-04-15",
-      "level": 1
+      "commits": 47
     },
     {
       "date": "2026-04-16",
-      "level": 1
+      "commits": 59
     },
     {
       "date": "2026-04-17",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-04-18",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-19",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-20",
-      "level": 1
+      "commits": 14
     },
     {
       "date": "2026-04-21",
-      "level": 1
+      "commits": 46
     },
     {
       "date": "2026-04-22",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-23",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-24",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-25",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-26",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-27",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-04-28",
-      "level": 1
+      "commits": 25
     },
     {
       "date": "2026-04-29",
-      "level": 1
+      "commits": 17
     },
     {
       "date": "2026-04-30",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-05-01",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-02",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-03",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-04",
-      "level": 1
+      "commits": 18
     },
     {
       "date": "2026-05-05",
-      "level": 1
+      "commits": 19
     },
     {
       "date": "2026-05-06",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-05-07",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-05-08",
-      "level": 1
+      "commits": 19
     },
     {
       "date": "2026-05-09",
-      "level": 1
+      "commits": 2
     },
     {
       "date": "2026-05-10",
-      "level": 1
+      "commits": 50
     },
     {
       "date": "2026-05-11",
-      "level": 1
+      "commits": 51
     },
     {
       "date": "2026-05-12",
-      "level": 1
+      "commits": 45
     },
     {
       "date": "2026-05-13",
-      "level": 1
+      "commits": 55
     },
     {
       "date": "2026-05-14",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-05-15",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-16",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-05-17",
-      "level": 1
+      "commits": 67
     },
     {
       "date": "2026-05-18",
-      "level": 1
+      "commits": 35
     },
     {
       "date": "2026-05-19",
-      "level": 1
+      "commits": 22
     },
     {
       "date": "2026-05-20",
-      "level": 1
+      "commits": 42
     },
     {
       "date": "2026-05-21",
-      "level": 1
+      "commits": 26
     },
     {
       "date": "2026-05-22",
-      "level": 1
+      "commits": 23
     },
     {
       "date": "2026-05-23",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-24",
-      "level": 1
+      "commits": 41
     },
     {
       "date": "2026-05-25",
-      "level": 1
+      "commits": 23
     },
     {
       "date": "2026-05-26",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-05-27",
-      "level": 1
+      "commits": 4
     },
     {
       "date": "2026-05-28",
-      "level": 1
+      "commits": 23
     },
     {
       "date": "2026-05-29",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-05-30",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-05-31",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-01",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-06-02",
-      "level": 1
+      "commits": 28
     },
     {
       "date": "2026-06-03",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-04",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-05",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-06",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-07",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-08",
-      "level": 1
+      "commits": 26
     },
     {
       "date": "2026-06-09",
-      "level": 1
+      "commits": 40
     },
     {
       "date": "2026-06-10",
-      "level": 1
+      "commits": 5
     },
     {
       "date": "2026-06-11",
-      "level": 1
+      "commits": 24
     },
     {
       "date": "2026-06-12",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-06-13",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-14",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-15",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-06-16",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-17",
-      "level": 1
+      "commits": 70
     },
     {
       "date": "2026-06-18",
-      "level": 1
+      "commits": 45
     },
     {
       "date": "2026-06-19",
-      "level": 1
+      "commits": 13
     },
     {
       "date": "2026-06-20",
-      "level": 1
+      "commits": 34
     },
     {
       "date": "2026-06-21",
-      "level": 1
+      "commits": 34
     },
     {
       "date": "2026-06-22",
-      "level": 1
+      "commits": 10
     },
     {
       "date": "2026-06-23",
-      "level": 1
+      "commits": 1
     },
     {
       "date": "2026-06-24",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-25",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-26",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-27",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-28",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-06-29",
-      "level": 1
+      "commits": 5
     },
     {
       "date": "2026-06-30",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-07-01",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-07-02",
-      "level": 1
+      "commits": 9
     },
     {
       "date": "2026-07-03",
-      "level": 1
+      "commits": 17
     },
     {
       "date": "2026-07-04",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-07-05",
-      "level": 1
+      "commits": 58
     },
     {
       "date": "2026-07-06",
-      "level": 1
+      "commits": 32
     },
     {
       "date": "2026-07-07",
-      "level": 1
+      "commits": 39
     },
     {
       "date": "2026-07-08",
-      "level": 1
+      "commits": 2
     },
     {
       "date": "2026-07-09",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-07-10",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-07-11",
-      "level": 1
+      "commits": 41
     },
     {
       "date": "2026-07-12",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-07-13",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-07-14",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-07-15",
-      "level": 1
+      "commits": 49
     },
     {
       "date": "2026-07-16",
-      "level": 1
+      "commits": 108
     },
     {
       "date": "2026-07-17",
-      "level": 1
+      "commits": 81
     },
     {
       "date": "2026-07-18",
-      "level": 1
+      "commits": 28
     },
     {
       "date": "2026-07-19",
-      "level": 1
+      "commits": 30
     },
     {
       "date": "2026-07-20",
-      "level": 1
+      "commits": 11
     },
     {
       "date": "2026-07-21",
-      "level": 1
+      "commits": 56
     },
     {
       "date": "2026-07-22",
-      "level": 1
+      "commits": 19
     },
     {
       "date": "2026-07-23",
-      "level": 1
+      "commits": 40
     },
     {
       "date": "2026-07-24",
-      "level": 1
+      "commits": 55
     },
     {
       "date": "2026-07-25",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-07-26",
-      "level": 1
+      "commits": 30
     },
     {
       "date": "2026-07-27",
-      "level": 1
+      "commits": 63
     },
     {
       "date": "2026-07-28",
-      "level": 1
+      "commits": 32
     },
     {
       "date": "2026-07-29",
-      "level": 1
+      "commits": 3
     },
     {
       "date": "2026-07-30",
-      "level": 1
+      "commits": 44
     },
     {
       "date": "2026-07-31",
-      "level": 1
+      "commits": 75
     },
     {
       "date": "2026-08-01",
-      "level": 1
+      "commits": 26
     },
     {
       "date": "2026-08-02",
-      "level": 1
+      "commits": 210
     },
     {
       "date": "2026-08-03",
-      "level": 1
+      "commits": 64
     },
     {
       "date": "2026-08-04",
-      "level": 1
+      "commits": 31
     },
     {
       "date": "2026-08-05",
-      "level": 1
+      "commits": 17
     },
     {
       "date": "2026-08-06",
-      "level": 1
+      "commits": 48
     },
     {
       "date": "2026-08-07",
-      "level": 1
+      "commits": 18
     },
     {
       "date": "2026-08-08",
-      "level": 1
+      "commits": 29
     },
     {
       "date": "2026-08-09",
-      "level": 1
+      "commits": 6
     },
     {
       "date": "2026-08-10",
-      "level": 1
+      "commits": 11
     },
     {
       "date": "2026-08-11",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-08-12",
-      "level": 1
+      "commits": 2
     },
     {
       "date": "2026-08-13",
-      "level": 1
+      "commits": 7
     },
     {
       "date": "2026-08-14",
-      "level": 1
+      "commits": 14
     },
     {
       "date": "2026-08-15",
-      "level": 1
+      "commits": 26
     },
     {
       "date": "2026-08-16",
-      "level": 1
+      "commits": 10
     },
     {
       "date": "2026-08-17",
-      "level": 1
+      "commits": 36
     },
     {
       "date": "2026-08-18",
-      "level": 1
+      "commits": 48
     },
     {
       "date": "2026-08-19",
-      "level": 1
+      "commits": 33
     },
     {
       "date": "2026-08-20",
-      "level": 1
+      "commits": 51
     },
     {
       "date": "2026-08-21",
-      "level": 1
+      "commits": 10
     },
     {
       "date": "2026-08-22",
-      "level": 1
+      "commits": 191
     },
     {
       "date": "2026-08-23",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-08-24",
-      "level": 0
+      "commits": 0
     },
     {
       "date": "2026-08-25",
-      "level": 1
+      "commits": 25
     },
     {
       "date": "2026-08-26",
-      "level": 1
+      "commits": 74
     },
     {
       "date": "2026-08-27",
-      "level": 1
+      "commits": 95
     },
     {
       "date": "2026-08-28",
-      "level": 1
+      "commits": 30
     },
     {
       "date": "2026-08-29",
-      "level": 1
+      "commits": 21
     },
     {
       "date": "2026-08-30",
-      "level": 1
+      "commits": 32
     },
     {
       "date": "2026-08-31",
-      "level": 1
+      "commits": 18
     },
     {
       "date": "2026-09-01",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-09-02",
-      "level": 1
+      "commits": 144
     },
     {
       "date": "2026-09-03",
-      "level": 1
+      "commits": 42
     },
     {
       "date": "2026-09-04",
-      "level": 1
+      "commits": 54
     },
     {
       "date": "2026-09-05",
-      "level": 1
+      "commits": 18
     },
     {
       "date": "2026-09-06",
-      "level": 1
+      "commits": 10
     },
     {
       "date": "2026-09-07",
-      "level": 1
+      "commits": 195
     },
     {
       "date": "2026-09-08",
-      "level": 1
+      "commits": 81
     },
     {
       "date": "2026-09-09",
-      "level": 1
+      "commits": 135
     },
     {
       "date": "2026-09-10",
-      "level": 1
+      "commits": 77
     },
     {
       "date": "2026-09-11",
-      "level": 1
+      "commits": 72
     },
     {
       "date": "2026-09-12",
-      "level": 1
+      "commits": 30
     },
     {
       "date": "2026-09-13",
-      "level": 1
+      "commits": 20
     },
     {
       "date": "2026-09-14",
-      "level": 1
+      "commits": 53
     },
     {
       "date": "2026-09-15",
-      "level": 1
+      "commits": 95
     },
     {
       "date": "2026-09-16",
-      "level": 1
+      "commits": 36
     },
     {
       "date": "2026-09-17",
-      "level": 1
+      "commits": 2
     },
     {
       "date": "2026-09-18",
-      "level": 1
+      "commits": 19
     },
     {
       "date": "2026-09-19",
-      "level": 1
+      "commits": 8
     },
     {
       "date": "2026-09-20",
-      "level": 1
+      "commits": 56
     },
     {
       "date": "2026-09-21",
-      "level": 1
+      "commits": 28
     },
     {
       "date": "2026-09-22",
-      "level": 1
+      "commits": 22
     },
     {
       "date": "2026-09-23",
-      "level": 2
+      "commits": 308
     },
     {
       "date": "2026-09-24",
-      "level": 1
+      "commits": 71
     },
     {
       "date": "2026-09-25",
-      "level": 1
+      "commits": 73
     },
     {
       "date": "2026-09-26",
-      "level": 1
+      "commits": 82
     },
     {
       "date": "2026-09-27",
-      "level": 1
+      "commits": 82
     },
     {
       "date": "2026-09-28",
-      "level": 1
+      "commits": 101
     },
     {
       "date": "2026-09-29",
-      "level": 1
+      "commits": 144
     },
     {
       "date": "2026-09-30",
-      "level": 1
+      "commits": 114
     },
     {
       "date": "2026-10-01",
-      "level": 1
+      "commits": 205
     },
     {
       "date": "2026-10-02",
-      "level": 1
+      "commits": 67
     },
     {
       "date": "2026-10-03",
-      "level": 1
+      "commits": 9
     },
     {
       "date": "2026-10-04",
-      "level": 1
+      "commits": 122
     },
     {
       "date": "2026-10-05",
-      "level": 1
+      "commits": 114
     },
     {
       "date": "2026-10-06",
-      "level": 1
+      "commits": 103
     },
     {
       "date": "2026-10-07",
-      "level": 1
+      "commits": 100
     },
     {
       "date": "2026-10-08",
-      "level": 1
+      "commits": 67
     },
     {
       "date": "2026-10-09",
-      "level": 1
+      "commits": 168
     },
     {
       "date": "2026-10-10",
-      "level": 1
+      "commits": 172
     },
     {
       "date": "2026-10-11",
-      "level": 1
+      "commits": 84
     },
     {
       "date": "2026-10-12",
-      "level": 1
+      "commits": 67
     },
     {
       "date": "2026-10-13",
-      "level": 1
+      "commits": 236
     },
     {
       "date": "2026-10-14",
-      "level": 2
+      "commits": 561
     },
     {
       "date": "2026-10-15",
-      "level": 3
+      "commits": 600
     },
     {
       "date": "2026-10-16",
-      "level": 2
+      "commits": 484
     },
     {
       "date": "2026-10-17",
-      "level": 3
+      "commits": 748
     },
     {
       "date": "2026-10-18",
-      "level": 4
+      "commits": 1103
     },
     {
       "date": "2026-10-19",
-      "level": 2
+      "commits": 370
     },
     {
       "date": "2026-10-20",
-      "level": 1
+      "commits": 43
     },
     {
       "date": "2026-10-21",
-      "level": 1
+      "commits": 151
     },
     {
       "date": "2026-10-22",
-      "level": 2
+      "commits": 350
     },
     {
       "date": "2026-10-23",
-      "level": 1
+      "commits": 284
     },
     {
       "date": "2026-10-24",
-      "level": 1
+      "commits": 175
     },
     {
       "date": "2026-10-25",
-      "level": 1
+      "commits": 123
     },
     {
       "date": "2026-10-26",
-      "level": 1
+      "commits": 144
     },
     {
       "date": "2026-10-27",
-      "level": 1
+      "commits": 279
     },
     {
       "date": "2026-10-28",
-      "level": 1
+      "commits": 284
     },
     {
       "date": "2026-10-29",
-      "level": 2
+      "commits": 470
     },
     {
       "date": "2026-10-30",
-      "level": 2
+      "commits": 577
     },
     {
       "date": "2026-10-31",
-      "level": 2
+      "commits": 386
     },
     {
       "date": "2026-11-01",
-      "level": 1
+      "commits": 259
     },
     {
       "date": "2026-11-02",
-      "level": 3
+      "commits": 719
     },
     {
       "date": "2026-11-03",
-      "level": 1
+      "commits": 284
     },
     {
       "date": "2026-11-04",
-      "level": 1
+      "commits": 170
     },
     {
       "date": "2026-11-05",
-      "level": 1
+      "commits": 175
     },
     {
       "date": "2026-11-06",
-      "level": 1
+      "commits": 293
     },
     {
       "date": "2026-11-07",
-      "level": 2
+      "commits": 426
     },
     {
       "date": "2026-11-08",
-      "level": 2
+      "commits": 312
     },
     {
       "date": "2026-11-09",
-      "level": 1
+      "commits": 265
     },
     {
       "date": "2026-11-10",
-      "level": 1
+      "commits": 255
     },
     {
       "date": "2026-11-11",
-      "level": 2
+      "commits": 334
     },
     {
       "date": "2026-11-12",
-      "level": 1
+      "commits": 251
     },
     {
       "date": "2026-11-13",
-      "level": 2
+      "commits": 295
     },
     {
       "date": "2026-11-14",
-      "level": 3
+      "commits": 679
     },
     {
       "date": "2026-11-15",
-      "level": 3
+      "commits": 726
     },
     {
       "date": "2026-11-16",
-      "level": 3
+      "commits": 767
     },
     {
       "date": "2026-11-17",
-      "level": 4
+      "commits": 1073
     },
     {
       "date": "2026-11-18",
-      "level": 3
+      "commits": 829
     },
     {
       "date": "2026-11-19",
-      "level": 2
+      "commits": 494
     },
     {
       "date": "2026-11-20",
-      "level": 3
+      "commits": 772
     },
     {
       "date": "2026-11-21",
-      "level": 3
+      "commits": 612
     },
     {
       "date": "2026-11-22",
-      "level": 4
+      "commits": 932
     },
     {
       "date": "2026-11-23",
-      "level": 2
+      "commits": 323
     },
     {
       "date": "2026-11-24",
-      "level": 2
+      "commits": 583
     },
     {
       "date": "2026-11-25",
-      "level": 1
+      "commits": 199
     },
     {
       "date": "2026-11-26",
-      "level": 1
+      "commits": 245
     },
     {
       "date": "2026-11-27",
-      "level": 1
+      "commits": 186
     },
     {
       "date": "2026-11-28",
-      "level": 1
+      "commits": 98
     },
     {
       "date": "2026-11-29",
-      "level": 2
+      "commits": 553
     },
     {
       "date": "2026-11-30",
-      "level": 3
+      "commits": 874
     },
     {
       "date": "2026-12-01",
-      "level": 4
+      "commits": 1076
     },
     {
       "date": "2026-12-02",
-      "level": 2
+      "commits": 569
     },
     {
       "date": "2026-12-03",
-      "level": 4
+      "commits": 1064
     },
     {
       "date": "2026-12-04",
-      "level": 2
+      "commits": 560
     },
     {
       "date": "2026-12-05",
-      "level": 3
+      "commits": 638
     },
     {
       "date": "2026-12-06",
-      "level": 2
+      "commits": 425
     },
     {
       "date": "2026-12-07",
-      "level": 3
+      "commits": 718
     },
     {
       "date": "2026-12-08",
-      "level": 4
+      "commits": 934
     },
     {
       "date": "2026-12-09",
-      "level": 3
+      "commits": 760
     },
     {
       "date": "2026-12-10",
-      "level": 4
+      "commits": 1177
     },
     {
       "date": "2026-12-11",
-      "level": 3
+      "commits": 849
     },
     {
       "date": "2026-12-12",
-      "level": 1
+      "commits": 64
     },
     {
       "date": "2026-12-13",
-      "level": 1
+      "commits": 69
     },
     {
       "date": "2026-12-14",
-      "level": 2
+      "commits": 493
     },
     {
       "date": "2026-12-15",
-      "level": 2
+      "commits": 414
     },
     {
       "date": "2026-12-16",
-      "level": 4
+      "commits": 989
     },
     {
       "date": "2026-12-17",
-      "level": 3
+      "commits": 590
     },
     {
       "date": "2026-12-18",
-      "level": 2
+      "commits": 495
     },
     {
       "date": "2026-12-19",
-      "level": 3
+      "commits": 673
     },
     {
       "date": "2026-12-20",
-      "level": 3
+      "commits": 818
     },
     {
       "date": "2026-12-21",
-      "level": 3
+      "commits": 856
     },
     {
       "date": "2026-12-22",
-      "level": 3
+      "commits": 619
     }
   ],
-  "fetchedAt": "2026-12-22T09:01:50.847Z"
+  "factory": [
+    {
+      "date": "2026-11-23",
+      "shipped": 82,
+      "peak": 10,
+      "mean": 3.4
+    },
+    {
+      "date": "2026-11-24",
+      "shipped": 107,
+      "peak": 16,
+      "mean": 6
+    },
+    {
+      "date": "2026-11-25",
+      "shipped": 32,
+      "peak": 14,
+      "mean": 2.7
+    },
+    {
+      "date": "2026-11-26",
+      "shipped": 57,
+      "peak": 8,
+      "mean": 1.5
+    },
+    {
+      "date": "2026-11-27",
+      "shipped": 47,
+      "peak": 6,
+      "mean": 1.2
+    },
+    {
+      "date": "2026-11-28",
+      "shipped": 29,
+      "peak": 7,
+      "mean": 0.6
+    },
+    {
+      "date": "2026-11-29",
+      "shipped": 142,
+      "peak": 29,
+      "mean": 12.3
+    },
+    {
+      "date": "2026-11-30",
+      "shipped": 200,
+      "peak": 22,
+      "mean": 16.4
+    },
+    {
+      "date": "2026-12-01",
+      "shipped": 318,
+      "peak": 28,
+      "mean": 13.1
+    },
+    {
+      "date": "2026-12-02",
+      "shipped": 149,
+      "peak": 20,
+      "mean": 5.2
+    },
+    {
+      "date": "2026-12-03",
+      "shipped": 300,
+      "peak": 23,
+      "mean": 15.6
+    },
+    {
+      "date": "2026-12-04",
+      "shipped": 178,
+      "peak": 17,
+      "mean": 6.7
+    },
+    {
+      "date": "2026-12-05",
+      "shipped": 183,
+      "peak": 22,
+      "mean": 6.3
+    },
+    {
+      "date": "2026-12-06",
+      "shipped": 148,
+      "peak": 17,
+      "mean": 7.6
+    },
+    {
+      "date": "2026-12-07",
+      "shipped": 293,
+      "peak": 20,
+      "mean": 11.3
+    },
+    {
+      "date": "2026-12-08",
+      "shipped": 410,
+      "peak": 21,
+      "mean": 10.2
+    },
+    {
+      "date": "2026-12-09",
+      "shipped": 275,
+      "peak": 14,
+      "mean": 6.8
+    },
+    {
+      "date": "2026-12-10",
+      "shipped": 392,
+      "peak": 22,
+      "mean": 12.1
+    },
+    {
+      "date": "2026-12-11",
+      "shipped": 284,
+      "peak": 20,
+      "mean": 13.6
+    },
+    {
+      "date": "2026-12-12",
+      "shipped": 28,
+      "peak": 10,
+      "mean": 1.3
+    },
+    {
+      "date": "2026-12-13",
+      "shipped": 40,
+      "peak": 10,
+      "mean": 1.5
+    },
+    {
+      "date": "2026-12-14",
+      "shipped": 167,
+      "peak": 21,
+      "mean": 5.4
+    },
+    {
+      "date": "2026-12-15",
+      "shipped": 127,
+      "peak": 18,
+      "mean": 4.6
+    },
+    {
+      "date": "2026-12-16",
+      "shipped": 397,
+      "peak": 26,
+      "mean": 15.8
+    },
+    {
+      "date": "2026-12-17",
+      "shipped": 296,
+      "peak": 20,
+      "mean": 12.2
+    },
+    {
+      "date": "2026-12-18",
+      "shipped": 184,
+      "peak": 16,
+      "mean": 6.2
+    },
+    {
+      "date": "2026-12-19",
+      "shipped": 230,
+      "peak": 27,
+      "mean": 8.3
+    },
+    {
+      "date": "2026-12-20",
+      "shipped": 340,
+      "peak": 27,
+      "mean": 14.1
+    },
+    {
+      "date": "2026-12-21",
+      "shipped": 284,
+      "peak": 33,
+      "mean": 11.4
+    },
+    {
+      "date": "2026-12-22",
+      "shipped": 107,
+      "peak": 31,
+      "mean": 18.3
+    }
+  ]
 }

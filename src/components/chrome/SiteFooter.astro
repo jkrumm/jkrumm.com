@@ -2,7 +2,7 @@
 /**
  * The footer spec sheet — a build manifest rather than a sitemap.
  *
- * Four label/value rows: the commit this build came from (linked to GitHub),
+ * One line of label/value pairs: the commit this build came from (linked to GitHub),
  * when it was built, where the source lives, and what it is built with. It is
  * the highest-signal, lowest-clutter personality move available here, and it
  * costs one `git log` at build time.
@@ -57,47 +57,37 @@ const rows: { label: string; value: string; href?: string }[] = [
       ))
     }
   </dl>
-  <p class="legal"><a class="u" href="/imprint">Imprint &amp; privacy</a></p>
+  <a class="legal u" href="/imprint">Imprint &amp; privacy</a>
 </footer>
 
 <style>
   .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
     margin-top: var(--space-section);
-    padding-block: 28px 64px;
+    padding-block: 18px 40px;
     /* Permitted hairline 2 of 2. */
     border-top: 1px solid var(--divider);
+    font-size: var(--text-xs);
+    color: var(--faint);
   }
 
   dl {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 6px 24px;
     margin: 0;
   }
 
-  /* Label left, value right — the empty middle column is the separator. */
   .row {
-    display: grid;
-    grid-template-columns: 120px 1fr auto;
-    align-items: baseline;
-    gap: 16px;
-  }
-
-  dt {
-    font-size: var(--text-xs);
-    color: var(--faint);
+    display: flex;
+    gap: 8px;
   }
 
   dd {
-    grid-column: 3;
     margin: 0;
-    font-size: var(--text-xs);
     color: var(--muted);
-  }
-
-  .legal {
-    margin: 14px 0 0;
-    font-size: var(--text-xs);
-    color: var(--faint);
   }
 </style>

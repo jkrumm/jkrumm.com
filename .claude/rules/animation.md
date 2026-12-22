@@ -34,12 +34,13 @@ Always-apply rules for any scroll/animation work. The **how** lives in the
   **8px** (`y: [8, 0]` in `portfolio.ts`, `translateY(8px)` in `html.js .reveal`);
   those two numbers must stay in sync — the CSS paints the hidden start state, the
   JS animates out of it.
-- **Motion budget: reveals + scroll-spy, nothing else.** Both live in
-  `src/scripts/portfolio.ts`. The only scroll-linked effect on the site is the
-  **CSS-only** article progress line (`animation-timeline: scroll(root block)` in
-  `ArticleLayout.astro`). No scroll-linked JS on the homepage — no hero collapse,
-  no bar fade, no JS progress bar. Adding one needs an explicit decision, not a
-  reflex.
+- **Motion budget.** Everywhere: reveals and scroll-spy (`portfolio.ts`). Home page: the
+  charts draw once, and one project picture moves, the open one (`ProjectScene.astro`).
+  Articles: the CSS-only progress line, and `<Story>` diagrams, the site's only
+  scroll-linked JS (`story.ts`; he asked for pictures that change with the scroll,
+  22 December 2026). It writes SVG attributes, listens only while a diagram is on screen and
+  cuts instead of travelling under reduced motion. No hero collapse, no bar fade, no JS
+  progress bar.
 - **Native + Motion, not scroll-hijack libraries.** Prefer native scroll +
   Motion `inView`/`scroll` over fullPage.js / Lenis / GSAP ScrollTrigger /
   Locomotive. Reach for one only if a POC proves native + Motion genuinely can't

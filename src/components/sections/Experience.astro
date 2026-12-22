@@ -1,108 +1,116 @@
 ---
 /**
- * Experience — a two-track grid (fixed date column, then content), collapsible
- * per role via native `<details>`/`<summary>` — no JS, no accordion library.
+ * Experience: the strip since 2015, then one entry per employer with everything
+ * in it readable at once. Nothing is folded: the text is short enough.
  *
- * Closed, a role shows exactly what the old static version showed: period,
- * company · location, the title ladder. Opening it reveals the role's context
- * line and its highlights as bold-lead bullets, in fact-base order. Roles with
- * no highlights (the agencies) still expand to their context line. A quiet
- * chevron (`--faint`, no border, no accent) rotates open/closed.
- *
- * Smooth open/close is CSS-only via the `::details-content` pseudo-element +
- * `interpolate-size: allow-keywords` — progressive enhancement: unsupported
- * browsers fall back to the native instant toggle, nothing breaks.
- *
- * Dates use the open-ended microformat from src/data/experience.ts (`2021 –
- * today`, `2018 – 2020`) in mono tabular numerals, so the column aligns
- * without a table.
+ * All of it is DERIVED from the career fact base (src/data/career/facts.ts) in
+ * fact-base order. /resume reuses this component and hides what it shows itself.
  */
 import Section from '@/components/primitives/Section.astro';
+import Timeline from '@/components/sections/Timeline.astro';
 import { education, resumeHref, roles } from '@/data/experience';
 
 interface Props {
-  /** /resume renders every role expanded by default (still collapsible) — a
-   * reader shouldn't have to click through the whole ladder. Homepage default:
-   * closed. */
-  defaultOpen?: boolean;
-  /** /resume omits the "View full resume →" action — it would link to itself. */
+  /** /resume omits the link to itself. */
   showAction?: boolean;
-  /** /resume renders its own dedicated Education section, so this component's
-   * inline education row is suppressed there to avoid showing it twice. */
+  /** /resume has an Education section of its own. */
   showEducation?: boolean;
+  /** The home page: the strip, and of each employer only what BRIEF names. */
+  brief?: boolean;
 }
 
-const { defaultOpen = false, showAction = true, showEducation = true } = Astro.props;
+const { showAction = true, showEducation = true, brief = false } = Astro.props;
+
+/** What the home page shows of the IU role, in this order. The other roles say it in their context line. */
+const BRIEF = [
+  'iu-ownership',
+  'iu-regulatory',
+  'iu-agent',
+  'iu-ai-workflow',
+  'iu-integration',
+  'iu-mentoring',
+];
+const shown = roles.map((role) =>
+  brief
+    ? {
+        ...role,
+        highlights: BRIEF.flatMap((id) => role.highlights.find((h) => h.id === id) ?? []),
+      }
+    : role,
+);
 ---
 
 <Section
   id="experience"
   label="Experience"
-  actionLabel={showAction ? 'View full resume →' : undefined}
+  actionLabel={showAction ? 'Résumé →' : undefined}
   actionHref={showAction ? resumeHref : undefined}
 >
+  {brief && <Timeline />}
+
   <ol class="roles">
     {
-      roles.map((role, i) => (
-        <li class="entry reveal" data-delay={i * 60}>
-          <details class="role" data-track={`experience-${role.id}`} open={defaultOpen}>
-            <summary class="summary">
-              <span class="period mono">{role.period}</span>
-              <div class="body">
-                <h3 class="company">
-                  <span>
-                    {role.company}
-                    <span class="location"> · {role.location}</span>
-                  </span>
-                  <span class="chevron" aria-hidden="true">
-                    ›
-                  </span>
-                </h3>
-                <ol class="ladder">
-                  {role.positions.map((position) => (
-                    <li>
-                      <span class="since mono">{position.since}</span>
-                      <span class="role-title">{position.title}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </summary>
-            <div class="panel">
-              {role.context && <p class="context">{role.context}</p>}
-              {role.highlights.length > 0 && (
-                <ul class="highlights">
-                  {role.highlights.map((h) => (
-                    <li>
-                      <strong>{h.lead}.</strong> {h.text}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </details>
+      shown.map((role) => (
+        <li class="entry reveal">
+          <div class="when">
+            <span class="period mono">{role.period}</span>
+            <span class="place">{role.location}</span>
+          </div>
+          <div class="body">
+            <h3 class="company">{role.company}</h3>
+            <p class="titles">
+              {role.positions.map((position, i) => (
+                <span>
+                  {position.title}
+                  {role.positions.length > 1 && (
+                    <small class="mono">{i === 0 ? `since ${position.since}` : `from ${position.since}`}</small>
+                  )}
+                </span>
+              ))}
+            </p>
+            {role.context && <p class="context">{role.context}</p>}
+            {role.highlights.length > 0 && (
+              <ul class="highlights">
+                {role.highlights.map((h) => (
+                  <li>
+                    <strong>{h.lead}</strong>
+                    {h.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </li>
       ))
     }
-  </ol>
-
-  {
-    showEducation && (
-      <ol class="roles education reveal" data-delay="180">
-        {education.map((item) => (
-          <li class="entry">
-            <span class="period mono">{item.period}</span>
+    {
+      showEducation &&
+        education.map((item) => (
+          <li class="entry reveal">
+            <div class="when">
+              <span class="period mono">{item.period}</span>
+              <span class="place">Munich</span>
+            </div>
             <div class="body">
-              {/* Without this the degree reads as a fourth job. */}
-              <p class="kind">Education</p>
-              <h3 class="company">{item.degree}</h3>
-              <p class="institution">{item.institution}</p>
+              <h3 class="company">{item.institution}</h3>
+              <p class="titles">
+                <span>{item.degree}</span>
+              </p>
+              {item.note && (
+                <p class="context">
+                  {item.note}{' '}
+                  {item.href && (
+                    <a class="u ext" href={item.href} target="_blank" rel="noopener">
+                      Code
+                    </a>
+                  )}
+                </p>
+              )}
             </div>
           </li>
-        ))}
-      </ol>
-    )
-  }
+        ))
+    }
+  </ol>
 </Section>
 
 <style>
@@ -111,202 +119,99 @@ const { defaultOpen = false, showAction = true, showEducation = true } = Astro.p
     list-style: none;
   }
 
-  /* A role is a group (company + its ladder), so entries sit --space-group
-     apart — and the education list is a sibling group, spaced by Section's
-     own body gap rather than a margin of its own. */
   .roles {
     display: flex;
     flex-direction: column;
-    gap: var(--space-group);
+    gap: var(--space-block);
   }
 
   .entry {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 116px minmax(0, 1fr);
     gap: var(--space-block);
   }
 
-  /* The education entry has no <details> — it keeps the grid directly. A role
-     entry's only direct child is <details>, so it must span both of .entry's
-     columns itself or it collapses into the first 96px cell; the real column
-     layout lives one level down, on .summary, so the SAME columns line up
-     whether or not the row is interactive. The expanded panel isn't a grid
-     cell (it's inside the browser-generated ::details-content box, which
-     `.summary`'s grid can't reach), so it aligns under the body column via a
-     matching margin-left instead. */
-  .entry > .role {
-    grid-column: 1 / -1;
-  }
-
-  .summary {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: var(--space-block);
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .summary::marker {
-    content: '';
+  .when {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--faint);
   }
 
   .period {
-    font-size: var(--text-sm);
-    color: var(--faint);
-    line-height: 1.5;
-    padding-top: 1px;
+    padding-top: 2px;
     white-space: nowrap;
   }
 
   .body {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 3px;
   }
 
   .company {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
     font-family: var(--display);
     font-size: var(--text-md);
-    font-weight: var(--w-med);
-    color: var(--ink);
+    font-weight: var(--w-strong);
     line-height: 1.4;
+    color: var(--ink);
   }
 
-  .location {
-    color: var(--faint);
-    font-weight: var(--w-body);
-  }
-
-  .chevron {
-    flex-shrink: 0;
-    color: var(--faint);
-    font-weight: var(--w-body);
-    transition: transform var(--dur-hover) ease;
-  }
-
-  .role[open] .chevron {
-    transform: rotate(90deg);
-  }
-
-  /* The ladder is a plain nested list — the year does the structural work that
-     a dot-and-connector spine used to do, and reads better. */
-  .ladder {
+  .titles {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .ladder li {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .since {
-    font-size: var(--text-xs);
-    color: var(--faint);
-    min-width: 2.6em;
-  }
-
-  .role-title {
+    flex-wrap: wrap;
+    gap: 0 18px;
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
 
-  .institution {
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  .kind {
-    font-family: var(--mono);
+  .titles small {
+    margin-left: 8px;
     font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--faint);
-    margin-bottom: 2px;
-  }
-
-  /* ── Expand/collapse — CSS-only, progressive enhancement. Unsupported
-     browsers keep the native instant toggle; nothing here is required for the
-     content to open. ────────────────────────────────────────────────────── */
-  .role {
-    interpolate-size: allow-keywords;
-  }
-
-  .role::details-content {
-    overflow: hidden;
-    block-size: 0;
-    opacity: 0;
-    transition:
-      content-visibility 220ms allow-discrete,
-      block-size 220ms var(--ease-reveal),
-      opacity 180ms var(--ease-reveal);
-  }
-
-  .role[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .role::details-content,
-    .chevron {
-      transition: none;
-    }
-  }
-
-  .panel {
-    margin-left: calc(96px + var(--space-block));
-    padding-top: var(--space-block);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-block);
   }
 
   .context {
+    max-width: 78ch;
+    margin-top: 5px;
     font-size: var(--text-sm);
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--muted);
   }
 
   .highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 12px 32px;
+    margin-top: 10px;
   }
 
   .highlights li {
     font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--ink-2);
+    line-height: 1.5;
+    color: var(--muted);
   }
 
   .highlights strong {
-    color: var(--ink);
+    display: block;
     font-weight: var(--w-strong);
+    color: var(--ink);
   }
 
-  /* Stacked, the period becomes a caption above its entry rather than a
-     column beside it — so the gap drops to the row step. The group spacing
-     between entries stays on the ladder. */
-  @media (max-width: 560px) {
-    .entry,
-    .summary {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
       gap: 4px;
     }
 
-    .panel {
-      margin-left: 0;
+    .when {
+      flex-direction: row;
+      gap: 12px;
+    }
+
+    .period {
+      padding-top: 0;
     }
   }
 </style>

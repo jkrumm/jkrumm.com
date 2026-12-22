@@ -7,10 +7,11 @@ live here.
 
 ## Stack
 
-- **Astro 7**, `output: 'static'` — static markup, zero client JS except two
-  scripts: `src/scripts/portfolio.ts` (behavior — reveals, scroll-spy, the
-  Contact form's fetch submit to email-gateway) and
-  `src/scripts/analytics.ts` (measurement — Umami events, see Analytics below).
+- **Astro 7**, `output: 'static'` — static markup, zero client JS except four
+  scripts: `src/scripts/portfolio.ts` (every page: reveals, scroll-spy, the
+  Contact form's fetch submit to email-gateway), `home.ts` (home page: the day charts'
+  cursor, the open project's panel), `story.ts` (articles with a scroll diagram) and
+  `analytics.ts` (measurement — Umami events, see Analytics below).
   **No UI framework** (no React/Vue) — don't introduce one.
 - **Alchemy v2** deploys to Cloudflare Workers static assets (no adapter, no
   SSR). `infra/` is its own workspace package; `alchemy`, `effect` and friends
@@ -33,9 +34,9 @@ live here.
   errors/warnings) on any source change.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
   (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), the infra
-  typecheck (`bun run typecheck:infra`), `bun run test` (`bun test
-  scripts/registry.test.ts`), then `bun run build`. `bun run format` fixes
-  formatting. The only test is the registry's; `scripts/` is excluded from
+  typecheck (`bun run typecheck:infra`), `bun run test` (the registry's and
+  the diagrams' tests, and `bun run diagrams --check`), then `bun run build`.
+  `bun run format` fixes formatting. `scripts/` is excluded from
   `tsconfig.json`, so `astro check` never sees `bun:test`. Bun is pinned via
   `packageManager`.
 - Don't run `bun run dev` for the user — they validate running apps manually.
@@ -48,8 +49,8 @@ live here.
   deploy step — `make deploy` only prints `deployed by CI on push`.
 - A pull request deploys stage `pr-<n>` to a workers.dev preview (URL in a PR
   comment), destroyed when it closes.
-- A daily 04:17 UTC scheduled run rebuilds the site so the homepage GitHub
-  heatmap (fetched at build time) moves.
+- A daily 04:17 UTC scheduled run rebuilds the site. The home page's numbers move only
+  when their snapshots are committed (§ Numbers and diagrams).
 - Response headers and caching: `public/_headers`. DNS is not managed by CI.
 
 ## Verify & Monitor
@@ -74,6 +75,18 @@ top down); the home page, llms.txt and the GitHub profile all follow that order.
 `src/pages/llms.txt.ts` is built from the record and the page list only; the site has
 no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
 (`JsonLd.astro`, `jsonLd="project"`) from the entry's own fields and nothing else.
+
+## Numbers and diagrams
+
+The home page's numbers are two committed snapshots, never typed: `bun run figures`
+(`src/data/figures.json`: contributions, merged pull requests, what the factory shipped; on
+the mini, with `gh` and `factory`) and `ARGO_TOKEN=… bun run activity`
+(`token-activity.json`). Both write totals only: some of the counted work is in private
+repositories, so no project name goes in.
+
+A diagram is one spec in `src/diagrams/` (`story.ts` explains it). `<Story id="…" />` in an
+article moves it with the scroll; `bun run diagrams` writes every scene to
+`public/diagrams/` as light and dark SVG for READMEs. Change the spec, run it, commit both.
 
 ## Generated registry
 

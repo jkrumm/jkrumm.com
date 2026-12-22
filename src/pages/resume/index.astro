@@ -41,8 +41,8 @@ const resumeSections = [
 >
   <div class="shell resume-shell">
     <Sidebar sections={resumeSections} bio={false}>
-      <a slot="foot" class="u" href={resumePdf} download>
-        Download PDF
+      <a slot="foot" class="u" href={resumePdf} target="_blank">
+        Open PDF
       </a>
     </Sidebar>
 
@@ -52,7 +52,7 @@ const resumeSections = [
         <h1 class="masthead__title">{identity.name}</h1>
         <p class="masthead__intro">{target.headline}</p>
         <p class="masthead__actions">
-          <a class="u" href={resumePdf} download>Download PDF</a>
+          <a class="u" href={resumePdf} target="_blank">Open PDF</a>
           <span class="faint">·</span>
           <span class="faint">one page, A4</span>
         </p>
@@ -86,7 +86,7 @@ const resumeSections = [
         </div>
       </Section>
 
-      <Experience defaultOpen showAction={false} showEducation={false} />
+      <Experience showAction={false} showEducation={false} />
 
       <Projects intro={pick(buildingInPublic, 'web')} />
 
@@ -101,6 +101,14 @@ const resumeSections = [
                 <div class="what">
                   <h3 class="degree">{item.degree}</h3>
                   <p class="institution">{item.institution}</p>
+                  {item.note && (
+                    <p class="institution">
+                      {item.note}{' '}
+                      {item.href && (
+                        <a class="u ext" href={item.href} target="_blank" rel="noopener">Code</a>
+                      )}
+                    </p>
+                  )}
                 </div>
               </li>
             ))

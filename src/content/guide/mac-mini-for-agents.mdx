@@ -1,0 +1,72 @@
+---
+title: 'A Mac mini for agents'
+description: 'The traps of running coding agents around the clock on a Mac nobody sits at, each with its cause and its fix.'
+order: 3
+status: 'published'
+publishedDate: 2026-12-22
+tags: ['macos', 'infrastructure']
+---
+
+My Mac mini runs coding agents around the clock, but macOS assumes a person sits in front of it. These are the traps I hit and what fixed each.
+
+## Logins and secrets
+
+### "Not logged in" over SSH
+
+The login keychain is locked over SSH, so Claude Code reports "Not logged in". If an API key is around, it switches to API billing and still looks healthy. I start agents only from a process that launchd started at login.
+
+### 1Password waits for a fingerprint
+
+The 1Password command asks for a fingerprint that nobody can give, and one run waited 19 hours. A small wrapper now reads an encrypted cache and fails at once if a secret is missing.
+
+### A terminal freezes on file access
+
+macOS opens a file permission dialog on a screen nobody sees, and the terminal freezes while it waits. I give one signed app full disk access.
+
+## Surviving a reboot
+
+### The Mac stays off
+
+After a power cut, the Mac stays off unless automatic restart is set, and nothing tells you. `pmset -a autorestart 1` sets it.
+
+### Load 404 after a panic
+
+After a kernel panic in November, 25 agent sessions resumed within 9 milliseconds and the load went to 404. They now resume one after another.
+
+### No alert after a crash
+
+The outage from a panic was too short for any alert to notice. A panic now sends an alert itself.
+
+## Memory
+
+### The Linux VM keeps its memory
+
+A Linux VM under Apple's virtualization never gives memory back, so its limit matters. I set it eight times, between 2 and 6 GiB, and ended at 5 after 11 out-of-memory kills in three days.
+
+### Swap fills up
+
+The macOS file events service grew to 61 GiB and filled the swap. An hourly check now restarts it.
+
+### Free memory percentage misleads
+
+The free-memory percentage from the system tool gives a misleading picture of memory pressure. Watch swap and the footprint of each process instead.
+
+## Disk and logs
+
+### Logs vanish from /tmp
+
+macOS empties `/tmp` after three days, but launchd opens a log file only once, so the job keeps writing into a deleted file. Put logs in `~/Library/Logs`.
+
+### 197 GiB written in one day
+
+Profiling traces wrote that much before I capped it. Every path now has a daily budget, and going over it files a task for whoever owns the path.
+
+## Updates that break something quietly
+
+### Certificate fails weeks after upgrade
+
+Upgrading Caddy with Homebrew drops the DNS plugin without a word, and the certificate fails about 60 days later. Pin Caddy and check for the plugin.
+
+### VM stays down after crash
+
+Homebrew rewrites the service file of Colima, so the VM no longer comes back after a crash. A check sets the file back.

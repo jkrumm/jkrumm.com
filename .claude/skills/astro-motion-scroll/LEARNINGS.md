@@ -1840,3 +1840,15 @@ Entry format:
   exactly once, and the homepage's own Experience/Projects sections are
   pixel-identical to before (collapsed roles, the action link, inline
   education). No overflow at 390px on any page.
+
+## 2026-12-22: scroll diagrams and the home page's open panel
+
+- **Worked:** one pure function (`frame(story, progress)`) for the build, the scroll script
+  and the exported README files. The script only sets attributes on elements the build drew,
+  so there is no second drawing to keep in step.
+- **Worked:** a plateau between scenes: the picture travels in the middle half of the way
+  between two steps and rests around each, so a scene can be read while the page still moves.
+- **Gotcha:** `html { scroll-behavior: smooth }` makes `scrollTo(0, y)` in a screenshot
+  script animate, so reveals never fire. Pass `behavior: 'instant'`.
+- **Gotcha:** an edge between two far boxes must leave at the side once there is room
+  (32 px), or it runs behind the boxes stacked between them.

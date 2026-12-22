@@ -1,0 +1,185 @@
+---
+/**
+ * The top of the home page: what the factory does, in the numbers of the last
+ * 30 days, and two charts with one bar per day.
+ *
+ * Every number is read from `src/data/figures.json` (`bun run figures`) and the
+ * token snapshot (`bun run activity`). None is typed here, and none is rounded up.
+ */
+import DayChart from '@/components/primitives/DayChart.astro';
+import figuresJson from '@/data/figures.json';
+import tokenJson from '@/data/token-activity.json';
+import { hero } from '@/data/copy';
+import { daily, full, short, type Figures } from '@/utils/figures';
+import { FAMILY_LABEL, type TokenActivityData, type TokenFamily } from '@/utils/token-activity';
+
+const figures = figuresJson as Figures;
+const tokens = tokenJson as TokenActivityData;
+const days = daily(figures, tokens);
+const recent = days.filter((day) => day.date >= figures.window.from);
+const factory = figures.factory.filter((day) => day.date >= figures.window.from);
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+
+const shipped = sum(factory.map((day) => day.shipped));
+const contributions = sum(recent.map((day) => day.commits));
+const tokenTotal = sum(recent.map((day) => day.tokens));
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+const stats: Stat[] = [
+  { value: full(shipped), label: 'changes shipped' },
+  { value: full(figures.merged), label: 'pull requests merged' },
+  { value: short(contributions), label: 'GitHub contributions' },
+  { value: short(tokenTotal), label: 'tokens, without cache reads' },
+  { value: String(Math.max(...factory.map((day) => day.peak))), label: 'agents at once, at the peak' },
+  { value: `${Math.round(figures.passes * 100)}%`, label: 'pass their first check in production' },
+  { value: figures.acts.toFixed(1), label: 'times I step in per 100 changes' },
+];
+
+const COLORS: Record<TokenFamily, string> = {
+  claude: 'var(--chart-3)',
+  deepseek: 'var(--chart-1)',
+  openai: 'var(--ink-2)',
+  other: 'var(--chart-2)',
+};
+/** Bottom first, and the legend's order. */
+const FAMILIES: TokenFamily[] = ['claude', 'deepseek', 'openai', 'other'];
+
+const dates = days.map((day) => day.date);
+/** What the cursor reads: one short row per day. */
+const readings = days.map((day) => [day.date, full(day.commits), short(day.tokens)]);
+---
+
+<section id="factory" class="factory" data-section>
+  <header class="intro">
+    <h2 class="statement">{hero.statement}</h2>
+    <p class="lede">{hero.lede}</p>
+  </header>
+
+  <dl class="stats" aria-label="The last 30 days">
+    {
+      stats.map((stat) => (
+        <div class="stat">
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="charts" data-days={JSON.stringify(readings)}>
+    <DayChart
+      id="commits"
+      title="GitHub contributions per day"
+      dates={dates}
+      series={[{ key: 'commits', label: 'Contributions', color: 'var(--chart-4)', values: days.map((day) => day.commits) }]}
+      top={full}
+      resting={`${full(sum(days.map((day) => day.commits)))} since May`}
+    />
+    <DayChart
+      id="tokens"
+      title="Tokens per day"
+      dates={dates}
+      series={FAMILIES.map((family) => ({
+        key: family,
+        label: FAMILY_LABEL[family],
+        color: COLORS[family],
+        values: days.map((day) => day.families[family]),
+      }))}
+      top={short}
+      resting={`${short(sum(days.map((day) => day.tokens)))} since May`}
+    />
+  </div>
+</section>
+
+<style>
+  .factory {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-group);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .statement {
+    font-family: var(--display);
+    font-size: var(--text-2xl);
+    font-weight: var(--w-strong);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 68ch;
+    color: var(--ink-2);
+  }
+
+  .stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .stat dt {
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    color: var(--faint);
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: var(--text-num);
+    font-weight: var(--w-strong);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: var(--space-group);
+    touch-action: pan-y;
+  }
+
+  @media (max-width: 1080px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: var(--space-block);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statement {
+      font-size: var(--text-xl);
+    }
+  }
+</style>

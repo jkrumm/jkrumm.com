@@ -74,12 +74,12 @@ import { skillGroups } from '@/data/skills';
   .groups {
     display: flex;
     flex-direction: column;
-    gap: var(--space-row);
+    gap: 6px;
   }
 
   .entry {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 116px minmax(0, 1fr);
     align-items: baseline;
     gap: var(--space-block);
   }
@@ -98,7 +98,7 @@ import { skillGroups } from '@/data/skills';
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 16px;
-    row-gap: var(--space-row);
+    row-gap: 4px;
   }
 
   .skill {

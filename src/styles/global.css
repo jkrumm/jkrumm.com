@@ -117,6 +117,10 @@
   --text-md: 16px;
   --text-lg: 20px;
   --text-xl: 24px;
+  /* Two sizes above the ceiling, both on the home page's top only: the
+     statement and the 30-day numbers. */
+  --text-2xl: 32px;
+  --text-num: 32px;
 
   /* ── Layout ────────────────────────────────────────────────────────────
      --page-top is BOTH the page's top padding and the sidebar's sticky
@@ -311,6 +315,18 @@ time,
   padding-inline: var(--page-inset);
 }
 
+/* The home page: a wider column on a tighter rhythm, because it is an overview
+   with things side by side. Reading surfaces keep the narrow measure. */
+.shell.overview {
+  --sidebar-w: 200px;
+  --gutter: 56px;
+  --content-w: 944px;
+  --page-top: 56px;
+  --space-section: 64px;
+  --space-group: 24px;
+  --space-block: 16px;
+}
+
 .shell > * {
   grid-column: main;
   min-width: 0;
@@ -368,6 +384,12 @@ time,
   .shell > *,
   .shell > .bleed {
     grid-column: full;
+  }
+
+  .shell.overview {
+    --content-w: 100%;
+    --page-top: 32px;
+    --space-section: 52px;
   }
 
   .shell > .sidebar {

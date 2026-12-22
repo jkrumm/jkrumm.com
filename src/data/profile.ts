@@ -15,11 +15,11 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
+  { id: 'factory', label: 'Factory' },
   { id: 'projects', label: 'Projects' },
+  { id: 'writing', label: 'Writing' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
-  { id: 'activity', label: 'Activity' },
-  { id: 'writing', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -63,9 +63,9 @@ export const profileLinks: ProfileLink[] = [
 
 export const profile = {
   name: 'Johannes Krumm',
-  title: 'Tech Lead · Architecture · Agentic Engineering',
+  title: 'Tech Lead and Agentic Engineer',
   /** One sentence. The sidebar is a rail, not a bio page. */
-  bio: 'I lead a team on a university ERP, design domain-driven systems and build agents that run in production.',
+  bio: "I lead a team on the student ERP of Germany's largest university and build a fully autonomous software factory on my own.",
   /**
    * Sidebar portrait. `null` renders the neutral placeholder tile — swap in a
    * CDN URL (see the `/img` skill) rather than adding a file to `public/`.

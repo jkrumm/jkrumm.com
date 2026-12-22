@@ -7,9 +7,9 @@ export const SITE = {
   title: 'Johannes Krumm — Tech Lead, Software Architecture & Agentic Engineering',
   tagline: 'Tech Lead · Software Architecture · Agentic Engineering',
   description:
-    'Johannes Krumm is a tech lead in Munich. I own a core domain at IU ' +
-    'International University, design event-driven systems with DDD and Kafka, ' +
-    'and build AI agents that run in production.',
+    'Johannes Krumm, tech lead in Munich. I lead a team on the student ERP of ' +
+    "Germany's largest university and build a fully autonomous software factory " +
+    'that ships about 200 changes a day.',
   /** Production origin. Local dev is served under https://jkrumm.test. */
   url: 'https://jkrumm.com',
   locale: 'en',
