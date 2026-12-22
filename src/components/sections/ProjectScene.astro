@@ -20,6 +20,11 @@ const notes = [
 ] as const;
 const links = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [3, 6], [2, 4]] as const;
 const wave = [10, 22, 38, 54, 30, 62, 44, 70, 36, 58, 26, 46, 18, 34, 12];
+const models = [
+  'M40 48C90 20 130 70 180 52S260 30 300 58',
+  'M40 84C90 60 130 104 180 74S260 70 300 88',
+  'M40 116C90 108 130 84 180 104S260 112 300 100',
+];
 const checks = ['typecheck', 'lint', 'traces', 'tests'];
 ---
 
@@ -96,6 +101,15 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
         <rect class="accent bar" style={`--i:${i}`} x={50 + i * 16.5} y={56 - height / 2} width="6" height={height} rx="3" />
       ))}
       <text class="name type" x="50" y="122">Remind me to call the workshop at nine.</text>
+    </svg>
+  )
+}
+{
+  id === 'weatherorb' && (
+    <svg viewBox="0 0 340 150" class="scene" aria-hidden="true">
+      {models.map((path, i) => <path class="line ink trace dim" style={`--i:${i}`} pathLength="1" d={path} />)}
+      <path class="line accent-line blend trace" style="--i:5" pathLength="1" d="M40 83C90 63 130 86 180 77S260 71 300 82" />
+      <text class="small late" x="170" y="140" text-anchor="middle">many models, one forecast</text>
     </svg>
   )
 }
@@ -290,6 +304,14 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
 
   .accent-line {
     stroke: var(--accent);
+  }
+
+  .dim {
+    opacity: 0.4;
+  }
+
+  .blend {
+    stroke-width: 3;
   }
 
   .dashed {

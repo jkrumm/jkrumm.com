@@ -365,7 +365,7 @@ export const projects: Project[] = [
     tags: ['platform'],
     rank: 2,
   }),
-  // Not in the registry yet, so its name, link and texts stand here.
+  // Its registry entry has no link, which `registered` needs, so it stands here.
   {
     id: 'weatherorb',
     name: 'WeatherOrb',
