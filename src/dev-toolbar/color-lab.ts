@@ -69,7 +69,7 @@ const TOKEN_META: Record<string, TokenMeta> = {
     derived: '= ink · 5% light / white · 7% dark',
   },
   '--divider': {
-    role: 'The ONLY hairline the design permits, and only twice: beside each Writing year and the footer top edge',
+    role: 'The ONLY hairline the design permits, and only twice: beside each year of the blog index and the footer top edge',
     derived: '= ink · 12% light / white · 12% dark',
   },
   '--ring': {

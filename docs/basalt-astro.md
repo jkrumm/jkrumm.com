@@ -142,7 +142,7 @@ is the classic silent mistake here: you get a hairline that is either invisible
 plus the ring already baked into `--shadow-ring`).
 
 Current usage across `src/`: `--divider` draws the two chrome hairlines
-(`SiteFooter` top edge, `RowList` row rule), the Writing year rule (as a
+(`SiteFooter` top edge, `RowList` row rule), the blog index year rule (as a
 `background` on a 1px element), an inset rule in `Contact`, and three rules inside
 `.prose` (`hr`, `td`, `.footnotes`) — reading surfaces, off the stage. `--ring` is
 referenced **zero** times outside the two `--shadow-ring` definitions in
@@ -166,7 +166,7 @@ This is what let jkrumm.com go **fully borderless** while keeping media tiles an
 code blocks legible as objects. The reset enforces it: `*, *::before, *::after {
 border: 0 solid }`, so a border needs an explicit width to exist at all. The stage
 (homepage chrome) has a budget of **two** hairlines — the footer top edge and the
-Writing year rule; a third there is a bug.
+blog index year rule; a third there is a bug.
 
 ## The `--accent-fill` / `--on-accent` fix
 

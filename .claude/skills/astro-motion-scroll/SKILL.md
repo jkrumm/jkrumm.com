@@ -122,7 +122,7 @@ and `scroll-padding-top: var(--space-block)` so anchored sections clear the top.
 - **Borderlessness is enforced at the reset**, not by discipline:
   `*,*::before,*::after { border: 0 solid }`. A border exists only where something
   opts in with an explicit width.
-- **Hairline budget: 2, site-wide.** The `flex: 1` rule beside each Writing year
+- **Hairline budget: 2, site-wide.** The `flex: 1` rule beside each year of the blog index
   group (`Writing.astro`, `RowList.astro`) and the footer top edge
   (`SiteFooter.astro`), both `var(--divider)`. A third hairline is a bug — no
   exception for a TOC, a prev/next block, or a table of contents rail.
