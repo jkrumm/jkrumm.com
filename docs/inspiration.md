@@ -152,7 +152,7 @@ Re-sync the three stale hardcoded copies in the same commit: `/Users/jkrumm/Sour
 
 ### How sections separate
 
-96px of whitespace, plus a 16px `--text-3` label. Nothing else. **Hairline budget: 2** for the entire site — (1) the `flex:1` rule beside each year group in the Writing list, (2) the footer top edge. Both at `--text-4`. Any third hairline is a bug.
+96px of whitespace, plus a 16px `--text-3` label. Nothing else. **Hairline budget: 2** for the entire site — (1) the `flex:1` rule beside each year group of the blog index, (2) the footer top edge. Both at `--text-4`. Any third hairline is a bug.
 
 Where an object genuinely needs an edge — a screenshot, a photo, a code block — it gets a **ring, not a border**: `box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent)` with `border-radius: 12px`. This is the single sanctioned exception and it applies only to media.
 
