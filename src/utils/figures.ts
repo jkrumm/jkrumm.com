@@ -25,10 +25,10 @@ export interface Day {
   families: Record<TokenFamily, number>
 }
 
-/** One row per day from the first day with token data to the last full day. */
+/** One row per day from the first day with token data to the last day both snapshots hold in full. */
 export function daily(figures: Figures, tokens: TokenActivityData): Day[] {
   const byDate = new Map(tokens.days.map((day) => [day.date, day]))
-  const last = figures.generatedAt.slice(0, 10)
+  const last = [figures.generatedAt, tokens.generatedAt].sort()[0]?.slice(0, 10) ?? ''
   return figures.commits
     .filter((day) => day.date >= tokens.since && day.date < last)
     .map((day) => {

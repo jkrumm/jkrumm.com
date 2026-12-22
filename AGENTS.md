@@ -49,8 +49,8 @@ live here.
   deploy step — `make deploy` only prints `deployed by CI on push`.
 - A pull request deploys stage `pr-<n>` to a workers.dev preview (URL in a PR
   comment), destroyed when it closes.
-- A daily 04:17 UTC scheduled run rebuilds the site. The home page's numbers move only
-  when their snapshots are committed (§ Numbers and diagrams).
+- Nothing is fetched at build time: the home page's numbers move when their snapshots are
+  committed (§ Numbers and diagrams).
 - Response headers and caching: `public/_headers`. DNS is not managed by CI.
 
 ## Verify & Monitor
@@ -60,8 +60,7 @@ live here.
 - `project.yaml` (factory manifest): `deploy.mode make`, one target
   (`cloudflare`, `verify: make verify`), 10m hold. `make version` prints the
   deployed commit sha, read from the live footer's build-commit link (the site has
-  no other version surface) — so it reports the last *built* commit, which the
-  daily scheduled rebuild also moves.
+  no other version surface) — so it reports the last *built* commit.
 - Uptime Kuma monitor: none declared for jkrumm.com.
 - Logs and OTel `service.name`: `none` — static assets run no code at request
   time.

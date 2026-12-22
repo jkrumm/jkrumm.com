@@ -4,8 +4,8 @@
    The site is BORDERLESS. Separation comes from whitespace, an ink ramp, and
    right-aligned tabular metadata — in that order. `border` is zeroed at the
    reset (see § Reset) so every border is an explicit, visible opt-in, and the
-   site-wide budget is two hairlines: the rule beside each Writing year group,
-   and the footer top edge. A third is a bug.
+   site-wide budget is two hairlines: the rule beside each year group of
+   the blog index, and the footer top edge. A third is a bug.
 
    Colour values are ported from basalt-ui v1.2.0 (see docs/basalt-astro.md for
    what was adopted, what was kept, and why). Per-theme hex values live once, at

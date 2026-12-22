@@ -71,7 +71,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Vue.js', href: 'https://vuejs.org', icon: siVuedotjs },
       { name: 'TanStack', href: 'https://tanstack.com', icon: siTanstack },
       { name: 'Tailwind', href: 'https://tailwindcss.com', icon: siTailwindcss },
-      { name: 'D3 / visx', href: 'https://d3js.org', icon: siD3 },
+      { name: 'D3', href: 'https://d3js.org', icon: siD3 },
     ],
   },
   {

@@ -49,6 +49,9 @@ const COLORS: Record<TokenFamily, string> = {
 const FAMILIES: TokenFamily[] = ['claude', 'deepseek', 'openai', 'other'];
 
 const dates = days.map((day) => day.date);
+const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  new Date(dates[0] ?? tokens.since),
+);
 /** What the cursor reads: one short row per day. */
 const readings = days.map((day) => [day.date, full(day.commits), short(day.tokens)]);
 ---
@@ -77,7 +80,7 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
       dates={dates}
       series={[{ key: 'commits', label: 'Contributions', color: 'var(--chart-4)', values: days.map((day) => day.commits) }]}
       top={full}
-      resting={`${full(sum(days.map((day) => day.commits)))} since May`}
+      resting={`${full(sum(days.map((day) => day.commits)))} since ${since}`}
     />
     <DayChart
       id="tokens"
@@ -90,7 +93,7 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
         values: days.map((day) => day.families[family]),
       }))}
       top={short}
-      resting={`${short(sum(days.map((day) => day.tokens)))} since May`}
+      resting={`${short(sum(days.map((day) => day.tokens)))} since ${since}`}
     />
   </div>
 </section>

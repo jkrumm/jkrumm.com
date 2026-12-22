@@ -1,13 +1,11 @@
 /**
- * Experience — the homepage's collapsible career ladder, DERIVED from the
- * career fact base (src/data/career/facts.ts). Edit roles, titles, context
- * and highlights there; this module only reshapes them for the two-track
- * accordion grid.
+ * Experience for the web, DERIVED from the career fact base
+ * (src/data/career/facts.ts). Edit roles, titles, context and highlights there.
  *
  * The `period` strings are typeset, not parsed: `2021 – today` for a current
- * role, `2018 – 2020` for a closed one. Highlights render in FACT-BASE order —
- * there is no scoring/selection here (that only exists for the résumé, which
- * is tailored per target); the homepage shows every highlight for every role.
+ * role, `2018 – 2020` for a closed one. Highlights stand in FACT-BASE order, all
+ * of them: /resume shows every one, the home page picks by id (`BRIEF` in
+ * Experience.astro).
  */
 import { education as careerEducation, roles as careerRoles } from './career/facts'
 import { formatSpan, pick } from './career/resolve'

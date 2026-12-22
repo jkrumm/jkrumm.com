@@ -12,7 +12,7 @@ const wide = (from: number, to: number) => `${(((to - from) / (TO - FROM)) * 100
 const years = Array.from({ length: TO - FROM }, (_, i) => FROM + i);
 ---
 
-<div class="strip reveal" role="img" aria-label={`Programming since ${FROM}: jobs, studies and projects on one axis`}>
+<div class="strip reveal" role="group" aria-label={`Programming since ${FROM}: jobs, studies and projects on one axis`}>
   <div class="years mono" aria-hidden="true">
     {years.map((year) => <span style={`left:${at(year)}`}>{year}</span>)}
   </div>

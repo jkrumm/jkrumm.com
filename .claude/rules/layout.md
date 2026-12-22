@@ -45,7 +45,7 @@ Invariants, in force order:
   solid }`. A border exists only where something opts in with an explicit width,
   so the bento reflex cannot grow back by accident.
 - **Hairline budget: 2 in the page chrome** — the `flex: 1` rule beside each
-  Writing year group (`Writing.astro` / `RowList.astro`) and the footer top edge
+  year group of the blog index (`RowList.astro`) and the footer top edge
   (`SiteFooter.astro`). A third is a bug. Not "just for the TOC", not "just for
   the prev/next cards".
   The budget governs layout and chrome, **not `.prose`**. A reading surface may
