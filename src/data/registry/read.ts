@@ -19,19 +19,24 @@ export function byId(id: string): Project | undefined {
   return index.get(id)
 }
 
-/** Products and Stack, each in file order, with a project's children under it. */
-export function groups(): ProjectGroups {
+/** Products and Stack, each in list order, with a project's children under it. */
+export function groupsOf(list: Project[]): ProjectGroups {
+  const ids = new Set(list.map((project) => project.id))
   const childrenOf = new Map<string, Project[]>()
-  for (const project of projects) {
+  for (const project of list) {
     if (project.parent === null) continue
-    if (!index.has(project.parent)) {
+    if (!ids.has(project.parent)) {
       throw new Error(`project ${project.id}: parent ${project.parent} is not in the registry`)
     }
     childrenOf.set(project.parent, [...(childrenOf.get(project.parent) ?? []), project])
   }
   const nodes = (group: Project['group']): ProjectNode[] =>
-    projects
+    list
       .filter((project) => project.group === group && project.parent === null)
       .map((project) => ({ project, children: childrenOf.get(project.id) ?? [] }))
   return { products: nodes('product'), stack: nodes('stack') }
+}
+
+export function groups(): ProjectGroups {
+  return groupsOf(projects)
 }

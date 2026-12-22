@@ -79,7 +79,7 @@ no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
 `src/data/registry/projects.schema.json` (the output of `factory about schema`) and
 `projects.json` (the project list) are written by the presence job daily; nobody
 edits them, and the formatter skips the directory so a job-written file cannot turn
-`make check` red. Until the job has run, `projects.json` is a two-entry fixture.
+`make check` red. The registry test runs on its own list, `scripts/fixtures/registry.json`.
 `schema.ts` is a strict zod following the schema file key by key (it exports
 `Project`); `read.ts` parses the file with it (a bad entry throws) and exports
 `projects`, `byId(id)` and `groups()`, importing nothing from `astro:content` so
