@@ -16,7 +16,7 @@ fix.
 
 | Event | Stage | Result |
 |-|-|-|
-| push to `master`, daily schedule | `prod` | jkrumm.com, plus a Worker that redirects www |
+| push to `master` | `prod` | jkrumm.com, plus a Worker that redirects www |
 | pull request | `pr-<n>` | a workers.dev preview, URL posted as a comment |
 | pull request closed | `pr-<n>` | destroyed; the workflow refuses any stage that is not `pr-<n>` |
 
