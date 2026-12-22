@@ -1,0 +1,229 @@
+---
+/**
+ * One project of the home page's list. The title links to the project's own
+ * page and its hit area covers the whole row; site, code and docs sit above it
+ * as links of their own.
+ *
+ * The `.card` holds what the row has no room for: text, facts, figures, what
+ * the project is built with. With a pointer it floats on hover and on keyboard
+ * focus (CSS only, never shifts layout). On touch the "More" button opens it in
+ * the flow (`data-open`, set by portfolio.ts).
+ */
+import { byId, type Project } from '@/data/registry/read';
+
+interface Props {
+  project: Project;
+  /** lead: a full-width row with a larger title. child: a quiet row under its parent. */
+  size?: 'lead' | 'row' | 'child';
+  /** The right-hand grid column anchors its card to the right edge. */
+  right?: boolean;
+}
+
+const { project, size = 'row', right = false } = Astro.props;
+
+const Name = size === 'child' ? 'h5' : 'h4';
+const cardId = `card-${project.id}`;
+const version = project.release ? `v${project.release.replace(/^v/, '')}` : null;
+const figures = project.figures.flatMap((f) => (f.text ? [`${f.text} ${f.label}`] : []));
+/** One thing on the right: the state unless live, else the numbers, else the version. */
+const meta = project.state !== 'live' ? project.state : figures.length > 0 ? figures.join(' · ') : version;
+/** The card adds the numbers the row's right side does not already show. */
+const numbers = [figures.join(' · '), version].filter((n) => n && n !== meta);
+const links = [
+  { label: 'Site', href: project.site },
+  { label: 'Code', href: project.repo },
+  { label: 'Docs', href: project.docs },
+].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
+const builtWith = project.uses.flatMap((id) => byId(id)?.title ?? []);
+---
+
+<div class:list={['row', 'plate', size, { right }]} data-project data-track-hover={project.id}>
+  <div class="head">
+    <Name class="name"><a href={`/projects/${project.id}`}>{project.title}</a></Name>
+    {meta && <span class="meta mono">{meta}</span>}
+  </div>
+  <p class="line">{project.line}</p>
+  <p class="links">
+    {
+      links.map((link) => (
+        <a class="ext" href={link.href} target="_blank" rel="noopener" aria-label={`${project.title}: ${link.label}`}>
+          {link.label}
+        </a>
+      ))
+    }
+    <button type="button" class="more" aria-expanded="false" aria-controls={cardId} data-more>More</button>
+  </p>
+
+  <div class="card" id={cardId}>
+    <p>{project.text}</p>
+    <ul class="facts">
+      {project.facts.slice(0, 3).map((fact) => <li>{fact}</li>)}
+    </ul>
+    {numbers.length > 0 && <p class="data mono">{numbers.join(' · ')}</p>}
+    {builtWith.length > 0 && <p class="data">Built with {builtWith.join(' and ')}</p>}
+  </div>
+</div>
+
+<style>
+  .row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-block: var(--plate-y);
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  .name {
+    font-family: var(--display);
+    font-size: var(--text-md);
+    font-weight: var(--w-med);
+    color: var(--ink);
+  }
+
+  .lead .name {
+    font-size: var(--text-lg);
+  }
+
+  .child .name {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+
+  /* The title's link is the row's: its hit area fills the plate. */
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .meta {
+    font-size: var(--text-sm);
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  .line {
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .child .line {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    gap: 16px;
+    font-size: var(--text-xs);
+    color: var(--faint);
+    margin-top: 1px;
+  }
+
+  .links a,
+  .more {
+    position: relative;
+    z-index: 1;
+  }
+
+  .more {
+    display: none;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-row);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .facts {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    color: var(--muted);
+  }
+
+  .data {
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+
+  @media (hover: hover) {
+    .links a:hover {
+      color: var(--ink-2);
+    }
+
+    .card {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 20;
+      margin-top: var(--space-row);
+      width: min(400px, 90vw);
+      padding: var(--space-block);
+      border-radius: 12px;
+      background: var(--panel);
+      box-shadow: var(--shadow-ring);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition:
+        opacity 180ms var(--ease-reveal),
+        transform 180ms var(--ease-reveal),
+        visibility 180ms;
+      transition-delay: 60ms;
+    }
+
+    .right .card {
+      left: auto;
+      right: 0;
+    }
+
+    .row:hover .card,
+    .row:has(:focus-visible) .card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition-delay: 200ms;
+    }
+  }
+
+  @media (hover: none) {
+    .more {
+      display: inline;
+    }
+
+    .card {
+      display: none;
+      margin-top: var(--space-row);
+    }
+
+    .row[data-open] .card {
+      display: flex;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+/**
+ * The home page's projects, read from the registry: Products, then the Stack
+ * they stand on.
+ *
+ * Products keep the hero row and the two-column grid. The Stack is one column,
+ * because its order is the message: the factory on top, then what it runs on
+ * (`STACK` in read.ts). A project's children stand indented under it.
+ *
+ * /resume does not use this: its list is `Projects.astro`, cut to a target.
+ */
+import Section from '@/components/primitives/Section.astro';
+import ProjectRow from '@/components/sections/ProjectRow.astro';
+import { groups } from '@/data/registry/read';
+
+const { products, stack } = groups();
+---
+
+<Section id="projects" label="Projects">
+  <div class="group">
+    <h3 class="group-label reveal">Products</h3>
+    <ul class="grid">
+      {
+        products.map(({ project }, i) => (
+          <li class:list={['reveal', { wide: i === 0 }]} data-delay={i * 60}>
+            <ProjectRow project={project} size={i === 0 ? 'lead' : 'row'} right={i > 0 && i % 2 === 0} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3 class="group-label reveal">Stack</h3>
+    <ul class="column">
+      {
+        stack.map(({ project, children }, i) => (
+          <li class="reveal" data-delay={i * 60}>
+            <ProjectRow project={project} size="lead" />
+            {children.length > 0 && (
+              <ul class="children">
+                {children.map((child) => (
+                  <li>
+                    <ProjectRow project={child} size="child" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  ul {
+    list-style: none;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-row);
+  }
+
+  .group + .group {
+    margin-top: var(--space-block);
+  }
+
+  .group-label {
+    font-size: var(--text-sm);
+    color: var(--faint);
+  }
+
+  /* The plate's padding is part of the visual gap (see the spacing ladder). */
+  .grid,
+  .column {
+    --plate-y: 10px;
+    display: grid;
+    row-gap: calc(var(--space-group) - 2 * var(--plate-y));
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-block);
+  }
+
+  .grid > .wide {
+    grid-column: 1 / -1;
+  }
+
+  .children {
+    --plate-y: 6px;
+    display: grid;
+    gap: calc(var(--space-block) - 2 * var(--plate-y));
+    margin-top: var(--space-row);
+    padding-left: var(--space-block);
+  }
+
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

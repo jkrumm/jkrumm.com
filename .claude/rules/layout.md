@@ -76,7 +76,8 @@ Invariants, in force order:
   what made the page feel arrhythmic (4/12/20/28/32/36/56 were all in play at
   once). Prefer a `gap` over margins so nothing can double or collapse.
   Two caveats: **column** gaps are chrome, not rhythm — they use the site's
-  16px inline convention, except the Projects 2×2 grid, whose two columns each
+  16px inline convention, except the Projects two-column grid (Products on the homepage, featured on
+  /resume), whose two columns each
   carry a description + stack line and read cramped at 16px — it uses
   `--space-block` (24px) instead. And a `.plate` row's `padding-block` is part
   of its visual gap, so those lists set `gap: calc(<token> - 2 * <plate-y>)`;
@@ -91,12 +92,13 @@ Invariants, in force order:
   `@media (hover: hover)` — `.plate` (bleed plate: negative inline margin equal
   to the padding, so text never reflows), `.u` (always-on faint underline that
   darkens), `.dim-group` (siblings recede, hovered item returns to full ink). No
-  scale, no translate, no per-row shadow, no colour inversion. The Projects
-  hover preview panel (`Projects.astro` `.preview`) is a fourth, scoped
-  vocabulary member: opacity + a few px of translate only, an asymmetric
-  `transition-delay` for hover-intent (~200ms in, near-instant out), lives
-  inside the `<a>` so it never blocks the click, and never shifts layout
-  (`position: absolute`).
+  scale, no translate, no per-row shadow, no colour inversion. The project
+  card (`ProjectRow.astro` `.card` on the homepage, `Projects.astro` `.preview`
+  on /resume) is a fourth, scoped vocabulary member: opacity + a few px of translate only, an asymmetric
+  `transition-delay` for hover-intent (~200ms in, near-instant out), takes
+  no pointer events so it never blocks a click, and never shifts layout
+  (`position: absolute`). On touch the homepage card opens in the flow, by the
+  row's "More" button.
 
 Deleted with the bento — do not import, reference, or reintroduce:
 `PageBox`, `SectionShell`, `Grid`, `Cell`, `SectionHeader`, `Chip`,

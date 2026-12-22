@@ -11,7 +11,28 @@ export type { Project }
 export type ProjectNode = { project: Project; children: Project[] }
 export type ProjectGroups = { products: ProjectNode[]; stack: ProjectNode[] }
 
-export const projects: Project[] = Projects.parse(raw)
+/** The stack from the top down: the factory, then what it runs on. Not listed: after these. */
+const STACK = ['software-factory', 'agent-workflows', 'basalt-ui']
+const STATES: Project['state'][] = ['live', 'beta', 'building', 'personal']
+
+/**
+ * The order every list shows, here and on the GitHub profile (through
+ * /projects.json): products by state, then the stack top down with a project's
+ * children right after it. Inside a tie the file's order.
+ */
+export function ordered(list: Project[]): Project[] {
+  const rank = (project: Project): number[] => {
+    if (project.group === 'product') return [0, STATES.indexOf(project.state), 0]
+    const place = STACK.indexOf(project.parent ?? project.id)
+    return [1, place === -1 ? STACK.length : place, project.parent === null ? 0 : 1]
+  }
+  return list
+    .map((project) => ({ project, key: rank(project) }))
+    .sort((a, b) => a.key[0]! - b.key[0]! || a.key[1]! - b.key[1]! || a.key[2]! - b.key[2]!)
+    .map(({ project }) => project)
+}
+
+export const projects: Project[] = ordered(Projects.parse(raw))
 
 const index = new Map(projects.map((project) => [project.id, project]))
 

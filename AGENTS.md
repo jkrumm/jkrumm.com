@@ -68,8 +68,9 @@ live here.
 ## Routes from the registry
 
 `src/pages/projects/[id].astro` is one page per registry entry (the home page is the
-index; there is no `/projects` listing). `src/pages/projects.json.ts` serves the
-registry unchanged so `presence-sync --verify` compares it entry for entry.
+index; there is no `/projects` listing). `src/pages/projects.json.ts` serves every
+entry unchanged, in the order of `ordered()` in `read.ts` (products by state, the stack
+top down); the home page, llms.txt and the GitHub profile all follow that order.
 `src/pages/llms.txt.ts` is built from the record and the page list only; the site has
 no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
 (`JsonLd.astro`, `jsonLd="project"`) from the entry's own fields and nothing else.
@@ -82,7 +83,7 @@ edits them, and the formatter skips the directory so a job-written file cannot t
 `make check` red. The registry test runs on its own list, `scripts/fixtures/registry.json`.
 `schema.ts` is a strict zod following the schema file key by key (it exports
 `Project`); `read.ts` parses the file with it (a bad entry throws) and exports
-`projects`, `byId(id)` and `groups()`, importing nothing from `astro:content` so
+`projects` (ordered), `byId(id)` and `groups()`, importing nothing from `astro:content` so
 scripts under Bun can use it. The `projects` collection in `src/content.config.ts`
 loads the same file with the same zod, so an entry the schema refuses fails
 `bun run build` and names its id. `scripts/registry.test.ts` holds the zod and

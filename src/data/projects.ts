@@ -6,12 +6,14 @@
  * line, minor rows are one line). Don't add a container to either.
  *
  * Featured rows are DERIVED from the career fact base
- * (src/data/career/facts.ts, `web` channel) so the homepage, /resume and the
- * PDF never disagree. Edit them there. The minor tools are site-only.
+ * (src/data/career/facts.ts, `web` channel) so /resume and the PDF never
+ * disagree. Edit them there. The minor tools are site-only. The homepage does not
+ * read this file: it lists the registry (ProjectRegistry.astro).
  */
 import { SITE } from '@/consts'
 import { projects } from './career/facts'
 import { pick } from './career/resolve'
+import { byId } from './registry/read'
 
 export interface Project {
   id: string
@@ -61,7 +63,7 @@ export const minor: MinorProject[] = [
   },
   {
     name: 'ntfy-mac',
-    description: 'Forwards ntfy notifications to macOS',
+    description: byId('ntfy-mac')?.line ?? 'Native macOS notifications for ntfy',
     href: 'https://github.com/jkrumm/ntfy-mac',
   },
 ]

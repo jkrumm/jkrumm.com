@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 import { z } from 'astro/zod'
 import schemaFile from '../src/data/registry/projects.schema.json'
 import live from '../src/data/registry/projects.json'
-import { byId, groups, groupsOf, projects } from '../src/data/registry/read'
-import { Projects } from '../src/data/registry/schema'
+import { byId, groups, groupsOf, ordered, projects } from '../src/data/registry/read'
+import { Projects, type Project } from '../src/data/registry/schema'
 import fixture from './fixtures/registry.json'
 
 const fromSchema = z.fromJSONSchema(schemaFile as z.core.JSONSchema.JSONSchema)
@@ -41,6 +41,26 @@ test('groupsOf splits the fixture into products and stack', () => {
   expect(stack.map((n) => n.project.id)).toEqual(['rollhook'])
 })
 
+test('ordered: products by state, then the stack top down with children under their parent', () => {
+  const [product, stack] = Projects.parse(fixture) as [Project, Project]
+  const list: Project[] = [
+    { ...stack, id: 'other', parent: null },
+    { ...stack, id: 'child', parent: 'basalt-ui' },
+    { ...stack, id: 'basalt-ui', parent: null },
+    { ...stack, id: 'software-factory', parent: null },
+    { ...product, id: 'mine', state: 'personal' },
+    { ...product, id: 'out', state: 'live' },
+  ]
+  expect(ordered(list).map((p) => p.id)).toEqual([
+    'out',
+    'mine',
+    'software-factory',
+    'basalt-ui',
+    'child',
+    'other',
+  ])
+})
+
 // The presence job rewrites the live list daily, so these hold for any list it may write.
 test('the live list passes both schemas and every entry has an id', () => {
   expect(Projects.safeParse(live).success).toBe(true)
@@ -50,7 +70,7 @@ test('the live list passes both schemas and every entry has an id', () => {
 })
 
 test('read exports the live list, byId and groups', () => {
-  expect(projects.map((p) => p.id)).toEqual(live.map((p) => p.id))
+  expect(projects.map((p) => p.id).sort()).toEqual(live.map((p) => p.id).sort())
   expect(byId(projects[0]!.id)).toBe(projects[0]!)
   expect(byId('nope')).toBeUndefined()
   expect(() => groups()).not.toThrow()

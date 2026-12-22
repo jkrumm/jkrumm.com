@@ -13,6 +13,7 @@
  * Order is narrative order: the resolver cuts by score but prints in the
  * order written here.
  */
+import { byId } from '../registry/read'
 import type { Copy, Education, Pillar, Principle, Project, Role, SkillGroup } from './types'
 
 export const identity = {
@@ -103,8 +104,8 @@ export const outside: Copy = {
 
 /** One line under the "Building in public" label. */
 export const buildingInPublic: Copy = {
-  cv: '5,200+ commits across 30+ repositories in the last twelve months — products, infrastructure and agent tooling.',
-  web: 'Over 5,200 commits across 30+ repositories in the last twelve months — products, infrastructure and the agent tooling I work with every day.',
+  cv: '26,000+ commits across 45+ repositories in the last twelve months — products, infrastructure and agent tooling.',
+  web: 'Over 26,000 commits across 45+ repositories in the last twelve months — products, infrastructure and the agent tooling I work with every day.',
 }
 
 export const roles: Role[] = [
@@ -295,66 +296,56 @@ export const education: Education[] = [
   },
 ]
 
+/** Name, link and web texts are the registry's; a CV wording and the tech stack are written here. */
+function registered(
+  id: string,
+  own: { cv: string } & Pick<Project, 'year' | 'stack' | 'tags' | 'rank'>,
+): Project {
+  const project = byId(id)
+  const href = project?.site ?? project?.repo
+  if (!project || !href)
+    throw new Error(`career facts: ${id} is not in the registry or has no link`)
+  const { cv, ...rest } = own
+  return {
+    id,
+    name: project.title,
+    href,
+    details: project.text,
+    ...rest,
+    text: { cv, web: project.line },
+  }
+}
+
 export const projects: Project[] = [
-  {
-    id: 'agent-factory',
-    name: 'Agent factory',
-    href: 'https://jkrumm.com/guide/personal-stack',
+  registered('software-factory', {
     year: '2026',
-    stack: ['Claude Code', 'Bun', 'TypeScript', 'Postgres'],
-    text: {
-      cv: 'Self-hosted lights-out loop: agents triage, fix, review, deploy and verify; a 24/7 assistant; STT/TTS.',
-      web: 'My agentic engineering setup. Issues go in, verified fixes come out — triaged, implemented, reviewed, deployed and checked by agents, with a human gate where the risk is.',
-    },
-    details:
-      'A plan goes in; agents build, ship and verify it, and a person is asked only where one must decide. Each Issue is owned by an interactive Claude Code session that carries it from root cause to live and verified. Around it: Hermes, a 24/7 assistant in Slack, and gateways for research, speech, email and image generation. It runs on a Mac mini, a homelab and a VPS.',
+    stack: ['Claude Code', 'Bun', 'Postgres'],
+    cv: 'Self-hosted lights-out loop: agents triage, fix, review, deploy and verify; a 24/7 assistant; STT/TTS.',
     tags: ['agentic', 'platform', 'architecture'],
     rank: 1,
-  },
-  {
-    id: 'basalt-ui',
-    name: 'BasaltUI',
-    href: 'https://github.com/jkrumm/basalt-ui',
+  }),
+  registered('basalt-ui', {
     year: '2026',
     stack: ['React', 'Base UI', 'Tailwind'],
-    text: {
-      cv: 'React design system on npm, built for agents to compose — charts, app shell, agent chat. 8k downloads a year.',
-      web: 'A React design system optimised for agents — themed charts, app shell and a streaming agent chat.',
-    },
-    details:
-      'Base UI primitives on Tailwind 4: themed charts, an app shell, data tables, forms and a streaming agent chat — each module documented so an agent composes it right on the first try. On npm with about 8k downloads a year, and the design system behind my own dashboards.',
+    cv: 'Beta UI framework that agents build with: charts, app shell, forms, tables on Base UI and Tailwind 4.',
     tags: ['frontend', 'agentic'],
     rank: 1,
-  },
-  {
-    id: 'fpp',
-    name: 'FreePlanningPoker',
-    href: 'https://free-planning-poker.com',
+  }),
+  registered('free-planning-poker', {
     year: '2023',
     stack: ['Next.js', 'WebSocket', 'Postgres'],
-    text: {
-      cv: 'Real-time planning poker for agile teams — 10k users and 170k estimates, free and without signup.',
-    },
-    details:
-      'A free planning poker app: open a room, share the link, estimate together, no account. Real-time rooms over WebSocket, hidden until the reveal, no setup — 10k users and 170k estimates since 2023.',
+    cv: 'Free, open-source, real-time planning poker for agile teams, with no sign-up.',
     tags: ['frontend', 'backend'],
     rank: 1,
-  },
-  {
-    id: 'rollhook',
-    name: 'RollHook',
-    href: 'https://rollhook.com',
+  }),
+  registered('rollhook', {
     year: '2026',
     stack: ['Go', 'TypeScript', 'Docker Compose'],
-    text: {
-      cv: 'Zero-downtime rolling deploys for Docker Compose via webhook or GitHub Action.',
-      web: 'Zero-downtime rolling deployments for Docker Compose, triggered by webhook.',
-    },
-    details:
-      'Push an image, call the webhook or the GitHub Action, and RollHook rolls the Compose service one container at a time behind health checks — no dropped requests.',
+    cv: 'Zero-downtime rolling deploys for Docker Compose: the old container stops only once the new one is healthy.',
     tags: ['platform'],
     rank: 2,
-  },
+  }),
+  // Not in the registry yet, so its name, link and texts stand here.
   {
     id: 'weatherorb',
     name: 'WeatherOrb',
@@ -362,11 +353,10 @@ export const projects: Project[] = [
     year: '2026',
     stack: ['Python', 'TypeScript', 'WebGL'],
     text: {
-      cv: 'One forecast for sky and sea, blended and calibrated from 35 weather and 8 marine models.',
-      web: 'One forecast for sky and sea — 35 weather and 8 marine models, blended, calibrated and drawn on a WebGL map.',
+      cv: "One forecast for sky and sea, blended from many weather services' models; still being built.",
     },
     details:
-      'Built because Windy shows you the models and leaves the judging to you. WeatherOrb syncs 35 atmospheric and 8 marine Open-Meteo models, calibrates them against real observations from airports, buoys and the DWD, and serves one forecast as a point API and a rendered map.',
+      'Built because Windy shows you the models and leaves the judging to you. WeatherOrb blends the models of many weather services into one value per place and hour.',
     tags: ['backend', 'frontend'],
     rank: 3,
   },
@@ -452,7 +442,7 @@ export const linkedin = {
     '• Grow engineers: I have onboarded more than ten, taught them DDD, NestJS and Kafka, and I push them to their best work.',
     "• Build with agents, seriously: I follow agentic engineering closely and build on it daily — Claude Code, Codex, OpenCode and Pi, Hermes Agent, MCP servers, model routing across providers, speech-to-text and text-to-speech pipelines. At work I built the team's agentic setup and an agent that triages production bugs and prepares fixes for human sign-off; at home a lights-out loop where agents triage, fix, review, deploy and verify.",
     'How I work: the stable, simple solution that still holds at scale — never a shortcut. Strong opinions, open to the better argument. Fast because of safety nets, not skipped steps.',
-    'I build in public: FreePlanningPoker (10k users), BasaltUI (a design system on npm, built for agents), RollHook (zero-downtime Docker Compose deploys), WeatherOrb and the guides on jkrumm.com.',
+    'I build in public: Software Factory (agents build, ship and verify), Basalt UI (a UI framework for agents), RollHook (zero-downtime Docker Compose deploys), Free Planning Poker, WeatherOrb and the guides on jkrumm.com.',
     'Outside work: powerlifting, hiking, skiing, surfing — and long walks with my dog.',
   ].join('\n\n'),
   /** Descriptions for older titles within a company, keyed `roleId:title`. */
