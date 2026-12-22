@@ -2,13 +2,13 @@
 /**
  * The web résumé — a sibling of the homepage, not a bespoke template. Same
  * `.shell` + `Sidebar` rail and the SAME section components the homepage uses
- * (Experience, Projects, Skills), reused via props rather than re-implemented.
- * The rail's `sections` are the résumé's own anchors (About, Experience,
- * Projects, Skills, Education); About and Education are the two sections that
- * don't exist on the homepage.
+ * (Experience, Skills), reused via props rather than re-implemented. The rail's
+ * `sections` are the résumé's own anchors (About, Experience, Projects, Skills,
+ * Education). About, Education and this Projects list are only here: the
+ * homepage lists the project registry.
  *
  * Copy is the `default` target's `web` channel, via getTarget/pick/
- * resolveResume — the same fact base the PDF and the homepage draw from.
+ * resolveResume — the same fact base the PDF and the homepage's Experience draw from.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/chrome/Sidebar.astro';

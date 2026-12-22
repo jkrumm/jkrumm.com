@@ -1,6 +1,6 @@
 /**
  * Career data model — the single source for the résumé PDF, the /resume page,
- * the homepage Experience/Projects sections and the LinkedIn export.
+ * the homepage Experience section and the LinkedIn export.
  *
  * Facts live once; PHRASING lives per channel. Every piece of prose is a
  * `Copy`: `cv` is required (terse, one line, résumé grammar — no "I", starts
@@ -80,7 +80,7 @@ export interface Project {
   stack: string[]
   /** The one-liner every channel shows. */
   text: Copy
-  /** Web only: the longer paragraph in the homepage hover preview. */
+  /** Web only: the longer paragraph in /resume's hover preview. */
   details?: string
   /** Web only: preview screenshot (CDN URL). Absent = text-only preview. */
   image?: string

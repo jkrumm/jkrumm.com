@@ -21,9 +21,18 @@ const { products, stack } = groups();
     <h3 class="group-label reveal">Products</h3>
     <ul class="grid">
       {
-        products.map(({ project }, i) => (
+        products.map(({ project, children }, i) => (
           <li class:list={['reveal', { wide: i === 0 }]} data-delay={i * 60}>
             <ProjectRow project={project} size={i === 0 ? 'lead' : 'row'} right={i > 0 && i % 2 === 0} />
+            {children.length > 0 && (
+              <ul class="children">
+                {children.map((child) => (
+                  <li>
+                    <ProjectRow project={child} size="child" />
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))
       }

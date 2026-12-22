@@ -12,9 +12,10 @@ Edit typed modules in `src/data/`; the layout doesn't change. Design tokens
 `src/styles/global.css`.
 
 **Career data has one source: `src/data/career/`** (`facts.ts` + generic
-`targets.ts`). The homepage Experience and featured Projects, `/resume`, the
+`targets.ts`). The homepage Experience, `/resume`, the
 committed PDF (`public/johannes-krumm-resume.pdf`) and the LinkedIn copy are
-all derived from it — never hand-edit `experience.ts` / `projects.ts` featured
+all derived from it; the homepage's project list is the registry
+(`src/data/registry/`, through `ProjectRegistry.astro`) — never hand-edit `experience.ts` / `projects.ts` featured
 rows. Use the **`career` skill** for any résumé, LinkedIn or positioning work.
 After changing anything the `default` target shows, run `bun run resume default`
 and commit the regenerated PDF with it. The print sheet

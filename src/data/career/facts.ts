@@ -320,7 +320,7 @@ export const projects: Project[] = [
   registered('software-factory', {
     year: '2026',
     stack: ['Claude Code', 'Bun', 'Postgres'],
-    cv: 'Self-hosted lights-out loop: agents triage, fix, review, deploy and verify; a 24/7 assistant; STT/TTS.',
+    cv: 'Self-hosted lights-out loop: a person plans and decides; agents triage, fix, review, deploy and verify.',
     tags: ['agentic', 'platform', 'architecture'],
     rank: 1,
   }),

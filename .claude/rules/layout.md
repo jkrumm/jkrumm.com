@@ -33,10 +33,10 @@ head (no JS). Guide/blog indexes and stub pages pass the site nav
 (`src/data/profile.ts` → `siteNavItems`) with a static `aria-current="page"` on
 the current destination — no scroll-spy there. `ReadingHeader.astro` is
 deleted — its last caller, `/resume`, is rebuilt on the shell + rail like every
-other surface. `/resume` reuses the homepage's `Experience`/`Projects`/`Skills`
+other surface. `/resume` reuses the homepage's `Experience`/`Skills`
 sections directly (props only — `defaultOpen`/`showAction`/`showEducation` on
-`Experience`, `intro` on `Projects`) rather than re-implementing them; only its
-About and Education sections are its own.
+`Experience`) rather than re-implementing them; its About, Projects
+(`Projects.astro`) and Education sections are its own.
 
 Invariants, in force order:
 

@@ -21,15 +21,17 @@ const STATES: Project['state'][] = ['live', 'beta', 'building', 'personal']
  * children right after it. Inside a tie the file's order.
  */
 export function ordered(list: Project[]): Project[] {
-  const rank = (project: Project): number[] => {
-    if (project.group === 'product') return [0, STATES.indexOf(project.state), 0]
-    const place = STACK.indexOf(project.parent ?? project.id)
-    return [1, place === -1 ? STACK.length : place, project.parent === null ? 0 : 1]
+  const place = (project: Project): number => {
+    if (project.group === 'product') return STATES.indexOf(project.state)
+    const at = STACK.indexOf(project.id)
+    return STATES.length + (at === -1 ? STACK.length : at)
   }
-  return list
-    .map((project) => ({ project, key: rank(project) }))
-    .sort((a, b) => a.key[0]! - b.key[0]! || a.key[1]! - b.key[1]! || a.key[2]! - b.key[2]!)
-    .map(({ project }) => project)
+  const placed = list
+    .filter((project) => project.parent === null)
+    .sort((a, b) => place(a) - place(b))
+    .flatMap((root) => [root, ...list.filter((project) => project.parent === root.id)])
+  // An unknown parent stays in the list, so `groupsOf` can refuse it by name.
+  return [...placed, ...list.filter((project) => !placed.includes(project))]
 }
 
 export const projects: Project[] = ordered(Projects.parse(raw))

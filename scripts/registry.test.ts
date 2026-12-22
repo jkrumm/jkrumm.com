@@ -45,6 +45,10 @@ test('ordered: products by state, then the stack top down with children under th
   const [product, stack] = Projects.parse(fixture) as [Project, Project]
   const list: Project[] = [
     { ...stack, id: 'other', parent: null },
+    { ...stack, id: 'another', parent: null },
+    { ...stack, id: 'of-other', parent: 'other' },
+    { ...product, id: 'of-out', state: 'building', parent: 'out' },
+    { ...stack, id: 'lost', parent: 'nowhere' },
     { ...stack, id: 'child', parent: 'basalt-ui' },
     { ...stack, id: 'basalt-ui', parent: null },
     { ...stack, id: 'software-factory', parent: null },
@@ -53,12 +57,17 @@ test('ordered: products by state, then the stack top down with children under th
   ]
   expect(ordered(list).map((p) => p.id)).toEqual([
     'out',
+    'of-out',
     'mine',
     'software-factory',
     'basalt-ui',
     'child',
     'other',
+    'of-other',
+    'another',
+    'lost',
   ])
+  expect(() => groupsOf(ordered(list))).toThrow('nowhere')
 })
 
 // The presence job rewrites the live list daily, so these hold for any list it may write.

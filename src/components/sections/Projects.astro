@@ -1,6 +1,7 @@
 ---
 /**
- * Projects — one wide hero row, then a 2×2 grid of four, then the minor tools.
+ * /resume's projects (the homepage lists the registry: ProjectRegistry.astro) —
+ * one wide hero row, then a 2×2 grid of four, then the minor tools.
  *
  * Not cards. Every tier is separated by DENSITY alone: the hero and the grid
  * four carry a description + stack line, the minor list is a single line.
@@ -25,8 +26,7 @@ import Section from '@/components/primitives/Section.astro';
 import { featured, minor } from '@/data/projects';
 
 interface Props {
-  /** /resume's "Building in public" line, shown as the section intro. Homepage
-   * carries no intro — the list speaks for itself there. */
+  /** /resume's "Building in public" line, shown as the section intro. */
   intro?: string;
 }
 

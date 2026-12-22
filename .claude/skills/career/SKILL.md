@@ -1,6 +1,6 @@
 ---
 name: career
-description: Maintain Johannes Krumm's professional profile from one source — the one-page résumé PDF, the /resume page, the homepage Experience/Projects sections and LinkedIn copy — and tailor a résumé to a specific job. Use when the user mentions résumé, resume, CV, Lebenslauf, LinkedIn profile, "apply to", a job posting, positioning, or asks to update experience, projects or skills anywhere public.
+description: Maintain Johannes Krumm's professional profile from one source — the one-page résumé PDF, the /resume page, the homepage Experience section and LinkedIn copy — and tailor a résumé to a specific job. Use when the user mentions résumé, resume, CV, Lebenslauf, LinkedIn profile, "apply to", a job posting, positioning, or asks to update experience, projects or skills anywhere public.
 ---
 
 # Career — one fact base, many renderings
@@ -13,7 +13,7 @@ description: Maintain Johannes Krumm's professional profile from one source — 
 | Generic renderings (`default`, `architect`, `agentic`) | `src/data/career/targets.ts` | yes |
 | Selection + formatting (pure) | `src/data/career/resolve.ts` | yes |
 | Print sheet (A4, Source Serif 4) | `src/components/resume/ResumeSheet.astro` via `src/pages/resume/print/[target].astro` | built only with `RESUME_PRINT=1` |
-| Web résumé | `src/pages/resume/index.astro` (target `default`, channel `web`) — reuses the homepage's `Experience`/`Projects`/`Skills` sections via props, not a fork | yes |
+| Web résumé | `src/pages/resume/index.astro` (target `default`, channel `web`) — reuses the homepage's `Experience`/`Skills` sections via props, not a fork; `Projects.astro` is its own (the homepage lists the registry) | yes |
 | Homepage Experience | `src/data/experience.ts` — derived from `roles`/`education`, do not hand-edit dates there | yes |
 | Committed default PDF | `public/johannes-krumm-resume.pdf` | yes |
 | Job-specific targets | `.career/targets/<company>.ts` (gitignored), `export const target: Target` | **no** |
