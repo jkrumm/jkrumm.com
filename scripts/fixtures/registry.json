@@ -1,0 +1,72 @@
+[
+  {
+    "id": "free-planning-poker",
+    "title": "FreePlanningPoker",
+    "line": "Real-time planning poker for agile teams, free and without signup.",
+    "text": "A free planning poker app: open a room, share the link, estimate together, no account. Real-time rooms over WebSocket, hidden until the reveal.",
+    "state": "live",
+    "group": "product",
+    "parent": null,
+    "site": "https://free-planning-poker.com",
+    "docs": null,
+    "packages": [],
+    "topics": ["planning-poker", "agile", "websocket"],
+    "uses": [],
+    "usedBy": [],
+    "facts": [
+      "Rooms run over WebSocket and stay hidden until the reveal",
+      "No account and no signup",
+      "Free to use"
+    ],
+    "figures": [
+      {
+        "label": "users",
+        "url": "https://free-planning-poker.com/api/stats",
+        "path": "data.users",
+        "floor": 1000,
+        "value": 10000,
+        "text": "10k"
+      },
+      {
+        "label": "estimates",
+        "url": "https://free-planning-poker.com/api/stats",
+        "path": "data.estimates",
+        "floor": 1000,
+        "value": 170000,
+        "text": "170k"
+      }
+    ],
+    "repo": "https://github.com/jkrumm/free-planning-poker",
+    "licence": "MIT",
+    "release": null
+  },
+  {
+    "id": "rollhook",
+    "title": "RollHook",
+    "line": "Zero-downtime rolling deploys for Docker Compose, triggered by webhook.",
+    "text": "Push an image, call the webhook or the GitHub Action, and RollHook rolls the Compose service one container at a time behind health checks, with no dropped requests.",
+    "state": "live",
+    "group": "stack",
+    "parent": null,
+    "site": "https://rollhook.com",
+    "docs": null,
+    "packages": [
+      {
+        "registry": "ghcr",
+        "name": "ghcr.io/jkrumm/rollhook"
+      }
+    ],
+    "topics": ["docker-compose", "deployment", "zero-downtime"],
+    "uses": [],
+    "usedBy": [],
+    "facts": [
+      "Rolls a Compose service one container at a time",
+      "Gates each step on health checks",
+      "Triggered by webhook or GitHub Action"
+    ],
+    "figures": [],
+    "repo": "https://github.com/jkrumm/rollhook",
+    "licence": "MIT",
+    "release": null
+  }
+]
