@@ -8,9 +8,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
-# Content-hashed build output: a changed file is a new URL.
+# Content-hashed build output: a changed file is a new URL, so a browser may use its
+# copy at once. It still asks again behind the page: this rule also covers a 404, and
+# during a rollout an edge answers 404 for a file it does not have yet. With
+# `immutable` that browser kept the broken page for a year (seen 22 December 2026).
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
 # Preview deployments answer on workers.dev; keep them out of search.
 https://:worker.:subdomain.workers.dev/*
