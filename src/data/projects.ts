@@ -7,8 +7,8 @@
  *
  * Featured rows are DERIVED from the career fact base
  * (src/data/career/facts.ts, `web` channel) so /resume and the PDF never
- * disagree. Edit them there. The minor tools are site-only. The homepage does not
- * read this file: it lists the registry (ProjectRegistry.astro).
+ * disagree. Edit them there. The minor tools stand here, or come from the registry. The
+ * homepage does not read this file: it lists the registry (ProjectRegistry.astro).
  */
 import { SITE } from '@/consts'
 import { projects } from './career/facts'
@@ -55,15 +55,19 @@ export interface MinorProject {
   href: string
 }
 
+/** A minor row that is a registry entry: name, line and link are read, never typed. */
+function fromRegistry(id: string): MinorProject {
+  const project = byId(id)
+  const href = project?.site ?? project?.repo
+  if (!project || !href) throw new Error(`projects: ${id} is not in the registry or has no link`)
+  return { name: project.title, description: project.line, href }
+}
+
 export const minor: MinorProject[] = [
   {
     name: 'sy-serendipity',
     description: 'Website for a charter sailing yacht',
     href: 'https://github.com/jkrumm/sy-serendipity',
   },
-  {
-    name: 'ntfy-mac',
-    description: byId('ntfy-mac')?.line ?? 'Native macOS notifications for ntfy',
-    href: 'https://github.com/jkrumm/ntfy-mac',
-  },
+  fromRegistry('ntfy-mac'),
 ]

@@ -70,6 +70,16 @@ test('ordered: products by state, then the stack top down with children under th
   expect(() => groupsOf(ordered(list))).toThrow('nowhere')
 })
 
+test('groupsOf refuses a child of a child by name', () => {
+  const root = Projects.parse(fixture)[1]!
+  const list: Project[] = [
+    { ...root, id: 'root', parent: null },
+    { ...root, id: 'child', parent: 'root' },
+    { ...root, id: 'grandchild', parent: 'child' },
+  ]
+  expect(() => groupsOf(list)).toThrow('grandchild')
+})
+
 // The presence job rewrites the live list daily, so these hold for any list it may write.
 test('the live list passes both schemas and every entry has an id', () => {
   expect(Projects.safeParse(live).success).toBe(true)
