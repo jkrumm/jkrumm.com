@@ -13,10 +13,9 @@
  * that isn't there. `Emulation.setDeviceMetricsOverride` is the only way to get
  * an honest small viewport.
  *
- * Reveals: the page hides `.appear` under `html.js` until Motion sees it
- * intersect, so a screenshot only shows what has been in view. We set a tall
- * viewport, scroll to the bottom and back, then wait — that trips every
- * observer before the capture.
+ * Reveals: basalt's `reveal` follows the scroll position, so a full-page
+ * capture would show everything below the viewport unrevealed. The run asks
+ * for reduced motion, where the content simply stands there.
  *
  * Theme is forced with `?__theme=`, which the pre-paint script in
  * BaseLayout.astro honors, so a run never depends on the machine's system
@@ -105,6 +104,11 @@ const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: t
 
 await send('Page.enable', {}, sessionId)
 await send('Runtime.enable', {}, sessionId)
+await send(
+  'Emulation.setEmulatedMedia',
+  { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] },
+  sessionId,
+)
 
 async function evaluate(expression: string) {
   const res = await send(
@@ -152,10 +156,7 @@ for (const route of ROUTES) {
       await send('Page.navigate', { url }, sessionId)
       await Promise.race([loaded, Bun.sleep(10_000)])
 
-      // Trip every scroll-reveal observer, then return to the top.
-      // IntersectionObserver reports on a later frame and the reveal tween runs
-      // 0.55s, so each step has to outlast both or the tail of the page shoots
-      // blank.
+      // Scroll through once so lazy images load, then return to the top.
       await evaluate(`(async () => {
         const step = innerHeight * 0.7;
         for (let y = 0; y < document.body.scrollHeight; y += step) {

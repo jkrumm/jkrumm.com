@@ -1,10 +1,9 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import BasaltFonts from 'basalt-ui/astro/BasaltFonts.astro';
 import WipGate from '@/components/chrome/WipGate.astro';
 import BaseHead from '@/components/seo/BaseHead.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
-import { SITE } from '@/consts';
+import { SCHEME_KEY, SITE } from '@/consts';
 import type { Project } from '@/data/registry/schema';
 import colors from '@/styles/tokens.json';
 import '@/styles/tokens.css';
@@ -27,22 +26,14 @@ const { title = SITE.title, description = SITE.description, ogType = 'website', 
   Astro.props;
 
 // WIP gate bypass (see WipGate.astro): `?preview` stores the flag, `?preview=off`
-// clears it. Applied pre-paint and re-applied after every ClientRouter swap,
-// which resets <html> attributes.
+// clears it. Applied pre-paint.
 const wipBypass = `(function () {
   var KEY = 'jk-wip';
   var m = /[?&]preview(?:=([^&]*))?/.exec(location.search);
   try {
     if (m) m[1] === 'off' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, 'off');
+    if (localStorage.getItem(KEY) === 'off') document.documentElement.setAttribute('data-wip', 'off');
   } catch (e) {}
-  function apply() {
-    var off = false;
-    try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
-    if (off) document.documentElement.setAttribute('data-wip', 'off');
-    else document.documentElement.removeAttribute('data-wip');
-  }
-  apply();
-  document.addEventListener('astro:after-swap', apply);
 })();`;
 const sourceMirror = import.meta.env.DEV ? `
 for (const e of document.querySelectorAll('[data-astro-source-file]')) {
@@ -61,51 +52,32 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Set theme + `.js` before first paint: no FOUC on hard refresh. -->
-    <script is:inline define:vars={{ canvas: { light: colors.schemes.light.canvas, dark: colors.schemes.dark.canvas } }}>
+    <!-- basalt-ui's boot (`basaltAstro`, key `SCHEME_KEY`) stamps a chosen scheme before paint. -->
+    <script is:inline define:vars={{ schemeKey: SCHEME_KEY, canvas: { light: colors.schemes.light.canvas, dark: colors.schemes.dark.canvas } }}>
       (function () {
         var d = document.documentElement;
-        d.classList.add('js');
-        var KEY = 'jk-theme';
-        function system() {
-          return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        function stored() {
-          try { return localStorage.getItem(KEY); } catch (e) { return null; }
-        }
+        var dark = matchMedia('(prefers-color-scheme: dark)');
         // `?__theme=light|dark` pins the scheme for this page load without
-        // touching localStorage. Used by scripts/shots.sh so a screenshot run
-        // is deterministic regardless of the machine's system preference.
-        function forced() {
-          var m = /[?&]__theme=(light|dark)\b/.exec(location.search);
-          return m ? m[1] : null;
+        // touching localStorage, so a scripts/shots.ts run is deterministic.
+        var forced = /[?&]__theme=(light|dark)\b/.exec(location.search);
+        if (forced) d.setAttribute('data-theme', forced[1]);
+        // The meta is parsed after this script, hence the second call.
+        function paint() {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', canvas[d.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light')]);
         }
-        function apply(pref) {
-          var resolved = pref === 'light' || pref === 'dark' ? pref : system();
-          d.setAttribute('data-theme', resolved);
-          d.style.colorScheme = resolved;
-          var m = document.querySelector('meta[name="theme-color"]');
-          // Runs before any stylesheet is parsed, so the canvas comes from tokens.json.
-          if (m) m.setAttribute('content', resolved === 'dark' ? canvas.dark : canvas.light);
-        }
-        apply(forced() || stored() || 'system');
-        window.__theme = {
-          get: function () { return stored() || 'system'; },
-          resolved: function () { return d.getAttribute('data-theme') || 'light'; },
-          apply: apply,
-          set: function (pref) {
-            try { localStorage.setItem(KEY, pref); } catch (e) {}
-            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              d.classList.add('theme-anim');
-              clearTimeout(window.__themeT);
-              window.__themeT = setTimeout(function () { d.classList.remove('theme-anim'); }, 480);
-            }
-            apply(pref);
-            window.dispatchEvent(new CustomEvent('themechange', { detail: pref }));
-          },
-        };
-        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-          if ((stored() || 'system') === 'system') apply('system');
+        document.addEventListener('DOMContentLoaded', paint);
+        new MutationObserver(paint).observe(d, { attributeFilter: ['data-theme'] });
+        dark.addEventListener('change', paint);
+        // A page the back button restores from memory keeps the scheme it left
+        // with: press the stored choice again.
+        addEventListener('pageshow', function (event) {
+          if (!event.persisted) return;
+          var stored = null;
+          try { stored = localStorage.getItem(schemeKey); } catch (e) {}
+          var scheme = stored === 'light' || stored === 'dark' ? stored : 'auto';
+          var button = document.querySelector('[data-basalt-scheme="' + scheme + '"]');
+          if (button) button.click();
         });
       })();
     </script>
@@ -116,15 +88,6 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
 
     <BaseHead title={title} description={description} ogType={ogType} />
     {jsonLd && <JsonLd type={jsonLd} project={project} />}
-
-    <ClientRouter />
-
-    <script>
-      document.addEventListener('astro:after-swap', () => {
-        // @ts-expect-error — defined by the inline theme script above
-        window.__theme?.apply(window.__theme.get());
-      });
-    </script>
   </head>
   <body>
     <slot />
@@ -136,7 +99,7 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
     <script>
       import '../scripts/analytics.ts';
     </script>
-    {import.meta.env.DEV && <script is:inline data-astro-rerun set:html={sourceMirror} />}
-    {import.meta.env.DEV && <script is:inline data-astro-rerun src="/marks/toolbar.js" data-repo="jkrumm.com"></script>}
+    {import.meta.env.DEV && <script is:inline set:html={sourceMirror} />}
+    {import.meta.env.DEV && <script is:inline src="/marks/toolbar.js" data-repo="jkrumm.com"></script>}
   </body>
 </html>

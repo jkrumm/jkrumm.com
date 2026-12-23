@@ -11,8 +11,8 @@ hairline budget is two.
 
 - **[Astro 7](https://astro.build)** (static output) — zero client JS except one small behavior script.
 - **[Bun](https://bun.sh)** — package manager + task runner.
-- **[Motion](https://motion.dev)** — `inView` powers the once-only scroll reveals. The article progress line is CSS-only (`animation-timeline: scroll()`), no JS.
-- **[Basalt UI](https://basalt-ui.com)** — colours, faces (Hubot Sans, Nunito Sans, JetBrains Mono, self-hosted) and the dark mode boot. The layout is the site's own.
+- **No animation library** — scroll reveals and the article progress line are CSS scroll-driven animations; page changes are the browser's view transitions.
+- **[Basalt UI](https://basalt-ui.com)** — colours, faces (Hubot Sans, Nunito Sans, JetBrains Mono, self-hosted), the theme switch and the dark mode boot. The layout is the site's own.
 - **`@astrojs/sitemap`** + hand-rolled `BaseHead` / JSON-LD for SEO.
 
 The components are Astro's and basalt-ui's static parts, rendered at build time: no page
@@ -47,16 +47,16 @@ src/
     profile · experience · stack · registry
   content/                  # MDX collections: guide · blog
   styles/tokens.css         # basalt-ui's tokens, generated
-  styles/global.css         # their roles here, reset, the .shell grid, hover + reveal systems
-  scripts/portfolio.ts      # Motion reveals · scroll-spy → sidebar aria-current
+  styles/global.css         # their roles here, reset, the .shell grid, hover
+  scripts/portfolio.ts      # scroll-spy → sidebar aria-current · contact form
   layouts/
-    BaseLayout.astro        # <head>, fonts, pre-paint theme script, ClientRouter, SEO
+    BaseLayout.astro        # <head>, fonts, theme-color script, SEO
     ArticleLayout.astro     # reading surface — TOC in the rail, CSS-only progress line
     IndexLayout.astro       # guide/blog listing — stats in the rail
     StubLayout.astro        # placeholder pages
   components/
     primitives/             # Section · RowList · DayChart
-    chrome/                 # Sidebar · WipGate · SiteFooter · ThemeToggle
+    chrome/                 # Sidebar · WipGate · SiteFooter
     content/                # MDX map: basalt's static parts + Figure · PullQuote · Steps · Story
     seo/                    # BaseHead · JsonLd
     sections/               # Projects · Experience · Writing · Contact
@@ -77,8 +77,8 @@ no second frame.
   variable in `src/styles/global.css`. The size ladder tops out at 24px and the
   spacing ladder is three structural tokens; anything off those lists is a bug.
 - **New pages** — build on `BaseLayout` and put your content in a `.shell`;
-  `<ClientRouter />` gives view-transition navigation for free and the sitemap
-  picks them up automatically. A new listing page is `IndexLayout`, not a new
+  the browser's view transition and the sitemap
+  pick them up automatically. A new listing page is `IndexLayout`, not a new
   frame.
 - **Imagery** — CDN URLs via the `/img` skill, not files in `public/`. The
   sidebar portrait is `profile.avatar` (currently `null` → neutral tile). Media

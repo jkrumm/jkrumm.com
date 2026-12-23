@@ -1,95 +1,57 @@
 ---
 name: astro-motion-scroll
-description: Build and debug the jkrumm.com scroll experience — Motion (motion.dev) scroll-triggered reveals, scroll-spy on the sticky sidebar rail, CSS-only scroll-driven effects, native sticky-scroll-reveal / scrollytelling (position:sticky + Motion scroll(), no scroll-hijacking), and View Transitions via astro:transitions ClientRouter. Use for any work on section reveals, section pinning/scrubbing, scroll-linked animation, the `.shell` layout, or route transitions in this repo.
+description: Build and debug the jkrumm.com scroll experience — basalt-ui's CSS `reveal`, scroll-spy on the sticky sidebar rail, CSS scroll-driven effects, native sticky-scroll-reveal / scrollytelling (position:sticky, no scroll-hijacking) and cross-document view transitions. Use for any work on section reveals, section pinning/scrubbing, scroll-linked animation, the `.shell` layout, or page transitions in this repo.
 ---
 
 # astro-motion-scroll
 
-The house knowledge for animating **this** site. Not a generic Motion tutorial —
-it codifies what already works in `jkrumm.com` and the traps this exact stack
-(Astro 7 static + `<ClientRouter />` + Motion vanilla `animate`/`inView`/`scroll`)
-sets for you.
+The house knowledge for animating **this** site: what already works here and the traps.
 
-**Stack facts.** Static Astro 7, Bun runtime. No hydrated island: basalt-ui parts render at build time — static markup
-plus one imperative script (`src/scripts/portfolio.ts`: reveals, scroll-spy, the
-Contact form's fetch submit). Motion `13.4.0` is the only client dep; import vanilla APIs from `motion` (`animate`,
-`inView`, `scroll`), never `motion/react`. **The page uses DOCUMENT scroll** —
-there is no inner scroll container. The former `#jk-scroll` is deleted along with
-the bento layout (see §5).
+**Stack facts.** Static Astro 7, Bun runtime. No hydrated island and **no animation library and no router**:
+motion is CSS, pages are loaded by the browser. basalt-ui parts render at build time. **The page uses
+DOCUMENT scroll** — there is no inner scroll container.
 
 ## The one rule everything hangs on
 
-`<ClientRouter />` does **soft swaps** — the document is never reloaded. So any
-IntersectionObserver, Motion `inView`, or `scroll()` set up at module-import time
-runs **once** and is then silently lost on the next navigation. Fix, always:
-
-- **`astro:page-load`** → (re)initialise every observer/animation. Fires on first
-  load and after every swap.
-- **`astro:before-swap`** → tear down: `stop()` reveals, `disconnect()` observers,
-  `clearInterval()` timers. Register each side effect's cleanup on a `teardown[]`
-  and drain it here. Prevents leaks and double-binding.
-- **`astro:after-swap`** → fix scroll position if needed.
-
-This is the thing off-the-shelf scroll libraries get wrong here. See
-`references/reveal-lifecycle.ts` (distilled from the working `portfolio.ts`).
+Every navigation loads a document. A script starts **once per page** (a module script runs after parsing):
+no lifecycle events, no teardown. A page the back button restores from memory (`pageshow` with
+`persisted`) keeps its DOM and listeners; only state stored elsewhere (the scheme) needs re-reading
+(`BaseLayout.astro`).
 
 ## 1. Golden rules
 
-- **Motion `inView` over hand-rolled IO.** `inView` is a 0.5 KB Intersection
-  Observer wrapper, off-main-thread. Hand-roll `IntersectionObserver` only when
-  you need a custom `threshold` array / `rootMargin` it doesn't expose (the
-  scroll-spy in `portfolio.ts` does exactly that — it compares
-  `intersectionRatio` across several sections, which a binary enter/leave
-  callback can't express).
-- **No observer root, no scroll container.** Document scroll: `inView` and
-  `IntersectionObserver` take `root: null` (or omit it), Motion `scroll()` takes
-  no `container`. Passing `{ root: scroller }` / `{ container: scroller }` is the
-  retired `#jk-scroll` reflex and produces an observer that never fires.
-- **Transform + opacity only.** Never animate `width/height/top/left`. Reveals
-  use `opacity` + `y`; scroll-linked lines use `scaleX`.
-- **Reveal once, don't replay.** Replay-on-re-entry was removed — it produced
-  double-motion jank at section boundaries. Reveal once (`data-revealed` guard),
-  let each element settle at its true position.
-- **Reduced motion is not optional.** Guard every JS animation with
-  `matchMedia('(prefers-reduced-motion: reduce)')` AND keep the CSS opt-out. A
-  media query alone can't stop an already-running JS tween — you need both.
-- **Hidden state in CSS, never JS.** Prevents FOUC (see §4).
-- **A `.appear` may wrap anything.** The old "inner content of an opaque cell
-  only" constraint died with the line-coloured bento — nothing flashes through at
-  opacity 0 and there are no hairline gaps for `translateY` to expose. Travel is
-  **8px**, and the two places that number lives (`y: [8, 0]` in `portfolio.ts`,
-  `translateY(8px)` under `html.js .appear`) must stay in sync.
-- **The motion budget is two behaviours.** Reveals and scroll-spy. The only
-  scroll-linked effect site-wide is the **CSS-only** article progress line
-  (`animation-timeline: scroll(root block)` in `ArticleLayout.astro`). Adding a
-  third behaviour is a decision, not a reflex.
+- **CSS first.** A reveal or a scroll-linked effect is a CSS scroll-driven animation. JS only where the
+  picture itself must be rewritten (`story.ts`).
+- **No observer root, no scroll container.** Document scroll: `IntersectionObserver` takes `root: null`
+  (or none). An ancestor with `overflow: hidden` or `auto` captures a `view()` timeline and the element
+  never moves; use `overflow: clip`.
+- **Transform + opacity only.** Never animate `width/height/top/left`.
+- **Reduced motion is not optional.** CSS motion sits under `prefers-reduced-motion: no-preference`
+  (basalt's utilities do); JS guards with `matchMedia`.
+- **The motion budget is two behaviours** plus the pictures: reveals and scroll-spy. Scroll-linked effects
+  are reveals, the article progress line (`ArticleLayout.astro`) and `<Story>` diagrams.
 
-## 2. View transitions
+## 2. Page transitions
 
-`ClientRouter` is imported once in `src/layouts/BaseLayout.astro` `<head>`; every
-page on `BaseLayout` inherits soft-swap navigation. Use `transition:name`,
-`transition:animate` (`fade`/`slide`/`none`/custom), `transition:persist`.
-**Astro 5 renamed `ViewTransitions`→`ClientRouter`** — use `ClientRouter` only.
-Full setup, directives, the SSR↔island shared-element caveat, and browser
-support in `references/view-transitions.md`.
+The browser's own, cross-document: basalt-ui's sheet declares `@view-transition { navigation: auto }`
+under `prefers-reduced-motion: no-preference`. Nothing in this repo declares it again. A browser without
+it loads the next page at once.
 
-## 3. Scroll reveals (vanilla)
+## 3. Scroll reveals
 
-The working pattern (`portfolio.ts`): `inView('.appear', el => animate(el,
-{opacity:[0,1], y:[8,0]}, {duration:0.55, ease:[0.2,0.7,0.2,1]}), { amount: 0.2 })`,
-called from `init()` on `astro:page-load`, its `stop()` pushed to `teardown`. No
-`root` — document scroll. A `data-revealed` flag makes it fire once. Optional
-per-element `data-delay` (capped at `MAX_STAGGER: 220`) staggers a group. Full
-code: `references/reveal-lifecycle.ts`.
+Put basalt's `reveal` class on the element (`basalt-ui docs motion`): `animation-timeline: view()`, done
+35% of the way into the viewport. Nothing is hidden by CSS or JS at rest, so without scripts, without
+support or under reduced motion the content stands there. No delays or stagger: the scroll position is
+the clock.
 
-## 4. Progressive-enhancement reveal system (no FOUC)
+With basalt-ui 3.51.0 the built site drops the rule (the CSS minifier folds `animation-timeline` into the
+shorthand), so content stands still in production. Filed to basalt-ui (software-factory Issue 10079); do not
+patch it here, and check `animationName` on the built site after a bump.
 
-Content is **visible by default**. The `<head>` inline script adds `.js` to
-`<html>` **before first paint**; only then does CSS (`html.js .appear`) hide
-`.appear` elements, so Motion can animate them in. If JS never runs, nothing is
-ever hidden. Motion writes inline `opacity`/`transform` that override the hidden
-state. The hidden state lives in `global.css`, never in JS. Reduced-motion users
-get an `!important` opt-out that shows everything un-animated.
+## 4. Screenshots
+
+A full-page capture shows everything below the viewport unrevealed; `scripts/shots.ts` asks for reduced
+motion.
 
 ## 5. Layout: one borderless `.shell` grid on document scroll
 
@@ -196,7 +158,7 @@ The one principle that governs every pinned/scrub effect:
 self-contained, ≈content height) are stacked real content that *provides the
 scroll distance*; beside them a **slim side-beam rail** (a thin filling spine +
 one dot per chapter — NOT a wide text column) is `position: sticky` and pins while
-the chapters scroll past. One `scroll(cb)` subscription maps the pinned travel
+the chapters scroll past. One scroll listener maps the pinned travel
 0→1 to the beam `scaleY` + active-dot highlight. Both sides always show content →
 no dead panel.
 
@@ -218,16 +180,9 @@ stretched item can't stick — same trap as the sidebar rail, §5). Fallback
 **Do NOT reach for a scroll-hijack library** (GSAP `pin:true` pin-spacer, Lenis /
 Locomotive virtual scroll, fullPage.js) — native `position:sticky` gives pinning
 for free and keeps the scrollbar/keyboard/find-in-page/reduced-motion intact.
-Full pattern catalog, the hijack-library breakdown, the Motion `scroll()` API
+Full pattern catalog, the hijack-library breakdown, the a scroll listener API
 cheatsheet, and the 2026 CSS scroll-driven-animation state:
 **`references/scroll-interaction-patterns.md`** (the house scroll bible).
-
-## 7. React-island variant (not used here — flagged for the future)
-
-This site has **no islands**. If a section ever becomes a React island, switch to
-`motion/react` (`useInView(ref, {amount, once})` + `useAnimate`), hydrate
-`client:visible`, and do **not** rely on a shared-element `transition:name` morph
-into/out of the island (unreliable — see view-transitions caveats).
 
 ## Repo decisions / gotchas (already validated here)
 
@@ -240,12 +195,6 @@ into/out of the island (unreliable — see view-transitions caveats).
 - **Document scroll, no container.** Every `{ root: scroller }` /
   `{ container: scroller }` argument is gone. Reintroducing one gives you an
   observer that never fires and no error.
-- **Once-only reveal beats replay.** Replay-on-re-entry was removed: it faded
-  content out/in at every section boundary (double-motion jank) and left content
-  displaced (`translateY`) when re-triggering mid-scroll. Reveal once
-  (`data-revealed` guard), let it settle at its true position.
-- **Reveal travel is 8px** (was 14px under the bento, where it had to stay inside
-  cell padding). Kept small so the reveal reads as a settle, not a slide.
 - **Prefer CSS-only for scroll-linked effects.** The article progress line is
   `animation-timeline: scroll(root block)` with **longhands, not the `animation`
   shorthand** — a minifier folding `animation-timeline` into the shorthand is
@@ -258,7 +207,7 @@ into/out of the island (unreliable — see view-transitions caveats).
   proximity snap is a half-measure. No snap anywhere.
 - **No scroll-hijack libraries.** GSAP / Lenis / fullPage.js / Locomotive are
   not dependencies and won't be — they fight native scroll and add weight for
-  an effect the site gets from native `position:sticky` + Motion `scroll()`
+  an effect the site gets from native `position:sticky` + a scroll listener
   alone. GSAP `pin:true` injects a `pin-spacer` + `position:fixed`; Lenis /
   Locomotive replace native scroll with a lerp'd `requestAnimationFrame`
   transform (breaking scrollbar/keyboard/find-in-page/momentum). Full teeth-y
@@ -282,25 +231,21 @@ step of the task, not a background process.
 
 ## Guardrails
 
-- **No new animation dependencies.** Motion is already here.
+- **No animation dependencies.** CSS and the platform.
 - **No new borders.** The reset zeroes them; the budget is two hairlines. If a
   change seems to need a third, it needs whitespace or an ink step instead.
 - **`bun run build` stays green** (`astro check` + build, 0 errors/warnings) if
   you touch source.
 - **English only. No AI/tool attribution anywhere.**
-- **Verify version-sensitive APIs** (Motion signatures, `animation-timeline`
-  support, the `ClientRouter` rename) via `/research` before relying on them —
-  don't code from memory.
+- **Verify version-sensitive APIs** (`animation-timeline`, view transitions) via `/research` before
+  relying on them — don't code from memory.
 
 ## Reference files
 
 - `references/scroll-interaction-patterns.md` — **the house scroll bible**: the
-  no-empty-runway principle, native-vs-hijack (library breakdown), the pattern
-  catalog, the Motion `scroll()` cheatsheet, CSS scroll-driven state (2026),
+  no-empty-runway principle (its Motion snippets predate 23 December 2026), native-vs-hijack (library breakdown), the pattern
+  catalog, CSS scroll-driven state (2026),
   a11y. Read before any pinned/scrub work.
-- `references/reveal-lifecycle.ts` — init/teardown + once-only `inView` pattern,
-  on document scroll.
-- `references/view-transitions.md` — `ClientRouter` setup, directives, caveats.
 - `references/scroll-snap.css` — **historical**: the snap stage + `#jk-scroll`
   (reverted July 2026, container deleted July 2026). Reference only; nothing in
   it is current.

@@ -17,7 +17,7 @@
  * deep article TOC) scrolls inside `.nav` instead of pushing the rail taller
  * than the screen — see `.nav`'s `overflow-y` below.
  */
-import ThemeToggle from '@/components/chrome/ThemeToggle.astro';
+import { ThemeSwitch } from 'basalt-ui/static';
 import { navItems, profile, profileLinks } from '@/data/profile';
 
 export interface NavSection {
@@ -118,7 +118,11 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
     )
   }
 
-  <ThemeToggle />
+  <ThemeSwitch
+    className="self-start noscript:hidden"
+    label="Color theme"
+    labels={{ light: 'Light', dark: 'Dark', auto: 'System' }}
+  />
 </aside>
 
 <style>

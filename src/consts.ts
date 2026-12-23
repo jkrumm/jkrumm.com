@@ -2,6 +2,9 @@
  * Site-wide constants — the single source of truth for identity, SEO metadata
  * and social links. Imported by the layout, SEO components and chrome.
  */
+/** localStorage key of the chosen scheme: basalt's boot, its switch and the back-button restore. */
+export const SCHEME_KEY = 'jk-theme'
+
 export const SITE = {
   name: 'Johannes Krumm',
   title: 'Johannes Krumm — Tech Lead, Software Architecture & Agentic Engineering',

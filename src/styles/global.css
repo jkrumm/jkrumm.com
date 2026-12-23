@@ -149,6 +149,16 @@
   --shadow-ring: inset 0 0 0 1px var(--ring);
 }
 
+/* No attribute means the system decides (`ThemeSwitch` stamps none then). The
+   ring's shape differs per scheme, not its color, and no token holds a shape. */
+/* stylelint-disable media-feature-name-disallowed-list, selector-disallowed-list -- a shape, not a color, follows the system scheme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --shadow-ring: inset 0 0 0 1px var(--ring);
+  }
+}
+/* stylelint-enable media-feature-name-disallowed-list, selector-disallowed-list */
+
 /* ============================================================================
    Reset (in `base`, so basalt's layered prose and parts can set their own lines,
    markers and margins) — borderlessness is ENFORCED here, not left to discipline. `border: 0
@@ -410,50 +420,6 @@ time,
   margin-left: 0.3em;
   font-size: 0.85em;
   color: var(--faint);
-}
-
-/* ============================================================================
-   Scroll-reveal — progressive enhancement.
-   Content is visible by default. The pre-paint inline script adds `.js` to
-   <html>, which hides `.appear` so Motion can animate it in. If JS never runs,
-   nothing is ever hidden. Motion writes inline opacity/transform, overriding
-   the hidden state.
-
-   Unlike the old bento, a `.appear` may now wrap anything — there is no
-   line-coloured backdrop left to flash through.
-   ========================================================================== */
-.appear {
-  opacity: 1;
-  transform: none;
-}
-
-html.js .appear {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js .appear {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-/* ============================================================================
-   Theme crossfade — only during a deliberate switch (the inline script adds
-   `html.theme-anim` for ~480ms, then removes it). Never permanent, so it can't
-   flash on first paint. Excludes transform/opacity so it never collides with a
-   Motion reveal. Reduced motion never gets the class → instant switch.
-   ========================================================================== */
-html.theme-anim,
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition:
-    background-color 0.42s var(--ease-reveal),
-    color 0.42s var(--ease-reveal),
-    fill 0.42s var(--ease-reveal),
-    box-shadow 0.42s var(--ease-reveal) !important;
 }
 
 /* ============================================================================

@@ -7,10 +7,6 @@
   "src/components/chrome/SiteFooter.astro": {
     "stylelint/declaration-property-value-disallowed-list": 4
   },
-  "src/components/chrome/ThemeToggle.astro": {
-    "stylelint/declaration-property-value-allowed-list": 3,
-    "stylelint/declaration-property-value-disallowed-list": 3
-  },
   "src/components/chrome/WipGate.astro": {
     "stylelint/declaration-property-value-disallowed-list": 1
   },
@@ -118,9 +114,6 @@
     "basalt/format-home": 1,
     "basalt/viewport-keyed": 1
   },
-  "src/scripts/portfolio.ts": {
-    "basalt/motion-literal": 2
-  },
   "src/scripts/story.ts": {
     "basalt/viewport-keyed": 1
   },
@@ -128,9 +121,8 @@
     "stylelint/declaration-property-value-disallowed-list": 6
   },
   "src/styles/global.css": {
-    "stylelint/declaration-no-important": 3,
     "stylelint/declaration-property-value-allowed-list": 3,
-    "stylelint/declaration-property-value-disallowed-list": 9,
+    "stylelint/declaration-property-value-disallowed-list": 8,
     "stylelint/media-feature-name-disallowed-list": 1,
     "stylelint/selector-disallowed-list": 1
   },

@@ -5,14 +5,11 @@
  *     (`[data-projects]`, ProjectRow.astro)
  *
  * Without this script the charts are pictures with their totals, and the first
- * project's panel is the open one. Set up on every page load, torn down before
- * a swap, like portfolio.ts.
+ * project's panel is the open one.
  */
-let stop = new AbortController()
-
 type Reading = [date: string, commits: string, tokens: string]
 
-function initCharts(signal: AbortSignal): void {
+function initCharts(): void {
   const wrapper = document.querySelector<HTMLElement>('[data-days]')
   if (!wrapper) return
   const readings = JSON.parse(wrapper.dataset.days ?? '[]') as Reading[]
@@ -44,12 +41,12 @@ function initCharts(signal: AbortSignal): void {
     wrapper.removeAttribute('data-reading')
     for (const el of outputs.values()) el.textContent = el.dataset.resting ?? ''
   }
-  wrapper.addEventListener('pointermove', read, { signal })
-  wrapper.addEventListener('pointerdown', read, { signal })
-  wrapper.addEventListener('pointerleave', rest, { signal })
+  wrapper.addEventListener('pointermove', read)
+  wrapper.addEventListener('pointerdown', read)
+  wrapper.addEventListener('pointerleave', rest)
 }
 
-function initProjects(signal: AbortSignal): void {
+function initProjects(): void {
   const list = document.querySelector<HTMLElement>('[data-projects]')
   if (!list) return
 
@@ -64,7 +61,6 @@ function initProjects(signal: AbortSignal): void {
     { rootMargin: '0px 0px -12% 0px' },
   )
   seen.observe(list)
-  signal.addEventListener('abort', () => seen.disconnect())
 
   const beside = window.matchMedia('(min-width: 1081px) and (hover: hover)')
 
@@ -91,46 +87,28 @@ function initProjects(signal: AbortSignal): void {
     target instanceof Element && !target.closest('.panel')
       ? target.closest<HTMLElement>('[data-project]')
       : null
-  list.addEventListener(
-    'pointerover',
-    (event) => {
-      window.clearTimeout(timer)
-      const row = rowOf(event.target)
-      if (row) timer = window.setTimeout(() => open(row), 70)
-    },
-    { signal },
-  )
-  list.addEventListener(
-    'focusin',
-    (event) => {
-      const row = rowOf(event.target)
-      if (row) open(row)
-    },
-    { signal },
-  )
-  list.addEventListener(
-    'click',
-    (event) => {
-      if (!(event.target instanceof Element)) return
-      const button = event.target.closest<HTMLButtonElement>('[data-more]')
-      const row = button?.closest<HTMLElement>('[data-project]')
-      if (!button || !row) return
-      const opened = row.toggleAttribute('data-open')
-      // Under its row the panel's picture moves from the moment it opens.
-      row.toggleAttribute('data-active', opened)
-      button.setAttribute('aria-expanded', String(opened))
-    },
-    { signal },
-  )
-  signal.addEventListener('abort', () => window.clearTimeout(timer))
+  list.addEventListener('pointerover', (event) => {
+    window.clearTimeout(timer)
+    const row = rowOf(event.target)
+    if (row) timer = window.setTimeout(() => open(row), 70)
+  })
+  list.addEventListener('focusin', (event) => {
+    const row = rowOf(event.target)
+    if (row) open(row)
+  })
+  list.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    const button = event.target.closest<HTMLButtonElement>('[data-more]')
+    const row = button?.closest<HTMLElement>('[data-project]')
+    if (!button || !row) return
+    const opened = row.toggleAttribute('data-open')
+    // Under its row the panel's picture moves from the moment it opens.
+    row.toggleAttribute('data-active', opened)
+    button.setAttribute('aria-expanded', String(opened))
+  })
 }
 
-document.addEventListener('astro:page-load', () => {
-  stop.abort()
-  stop = new AbortController()
-  initCharts(stop.signal)
-  initProjects(stop.signal)
-})
-document.addEventListener('astro:before-swap', () => stop.abort())
+initCharts()
+initProjects()
 
 export {}

@@ -1,2 +1,4 @@
 # Every waived rule and every seam use in this app, one line each.
 # Written by `basalt-ui lint --stats`: commit it, never edit it by hand.
+waiver media-feature-name-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme
+waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme

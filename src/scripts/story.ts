@@ -7,8 +7,6 @@
 import { stories } from '../diagrams'
 import { frame, lines, type Frame, type Story } from '../diagrams/story'
 
-let stop = new AbortController()
-
 interface Drawn {
   group: SVGGElement
   rect: SVGRectElement
@@ -16,7 +14,7 @@ interface Drawn {
   sub: SVGTextElement
 }
 
-function follow(root: HTMLElement, story: Story, signal: AbortSignal): void {
+function follow(root: HTMLElement, story: Story): void {
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')]
   const cut = window.matchMedia('(prefers-reduced-motion: reduce)')
   const stacked = window.matchMedia('(max-width: 800px)')
@@ -86,7 +84,7 @@ function follow(root: HTMLElement, story: Story, signal: AbortSignal): void {
     waiting = true
     requestAnimationFrame(() => {
       waiting = false
-      if (!signal.aborted) update()
+      update()
     })
   }
   let near: AbortController | null = null
@@ -100,18 +98,9 @@ function follow(root: HTMLElement, story: Story, signal: AbortSignal): void {
     onScroll()
   })
   observer.observe(root)
-  signal.addEventListener('abort', () => {
-    observer.disconnect()
-    near?.abort()
-  })
 }
 
-document.addEventListener('astro:page-load', () => {
-  stop.abort()
-  stop = new AbortController()
-  for (const root of document.querySelectorAll<HTMLElement>('[data-story]')) {
-    const story = stories[root.dataset.story ?? '']
-    if (story) follow(root, story, stop.signal)
-  }
-})
-document.addEventListener('astro:before-swap', () => stop.abort())
+for (const root of document.querySelectorAll<HTMLElement>('[data-story]')) {
+  const story = stories[root.dataset.story ?? '']
+  if (story) follow(root, story)
+}

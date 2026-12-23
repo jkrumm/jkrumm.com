@@ -1862,3 +1862,11 @@ Entry format:
 
 - Expressive Code and Observable Plot are gone; the older entries about them are history. A `<Story>` sits inside
   `.basalt-prose`, whose element rules are layered, so the component's own unlayered styles win.
+
+## 2026-12-23 — motion and ClientRouter removed
+
+- Reveals are basalt's `reveal`, the theme switch its `ThemeSwitch`, page changes the browser's view
+  transition (already in basalt's sheet). Nothing is hidden at rest, so no `html.js` contract remains.
+- `ThemeSwitch` stamps no `data-theme` for system: any selector on that attribute needs a
+  `prefers-color-scheme` twin (the dark `--shadow-ring`).
+- Back-button restores keep the old scheme; `BaseLayout.astro` presses the stored button on `pageshow`.

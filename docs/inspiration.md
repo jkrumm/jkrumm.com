@@ -208,6 +208,8 @@ No scale, no translate, no per-row shadow, no color inversion. Set `-webkit-tap-
 
 ### Motion budget
 
+Since 23 December 2026 there is no Motion, `ClientRouter` or `ThemeToggle`; `.claude/rules/animation.md` holds.
+
 Four behaviors total, target ≤160 lines in `/Users/jkrumm/SourceRoot/jkrumm.com/src/scripts/portfolio.ts` (down from 524):
 
 1. **Reveals** — keep the Motion `inView` pattern from L32-50, drop `{root: scroller}` (document scroll now), reduce `y` from 14px to 8px, keep 0.55s / `--ease-reveal` / `data-revealed` once-only / `MAX_STAGGER: 220`. Keep the `.reveal` CSS contract verbatim.

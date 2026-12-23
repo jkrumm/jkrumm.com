@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import { basaltAstro, basaltShiki } from 'basalt-ui/astro'
+import { SCHEME_KEY } from './src/consts'
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,7 +40,7 @@ export default defineConfig({
     react(),
     // Tailwind, basalt's sheet and faces, and the scheme boot script. The site keeps its own scheme key.
     // `crawl` writes robots.txt; llms.txt is the site's own page.
-    basaltAstro({ scheme: { key: 'jk-theme' }, crawl: {} }),
+    basaltAstro({ scheme: { key: SCHEME_KEY }, crawl: {} }),
     mdx(),
     sitemap(),
   ],

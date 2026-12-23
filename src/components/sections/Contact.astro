@@ -21,7 +21,7 @@ const mailto = `mailto:${identity.email}`;
 
 <Section id="contact" label="Contact">
   <div class="split">
-  <p class="lede appear">
+  <p class="lede reveal">
     Best reached on <a class="u ext" href={SOCIAL.linkedin} target="_blank" rel="me noopener"
       >LinkedIn</a
     > or <a class="u ext" href={SOCIAL.github} target="_blank" rel="me noopener">GitHub</a>, by
@@ -29,8 +29,7 @@ const mailto = `mailto:${identity.email}`;
   </p>
 
   <form
-    class="form appear"
-    data-delay="60"
+    class="form reveal"
     data-contact-form
     data-endpoint={CONTACT_ENDPOINT}
     action={mailto}

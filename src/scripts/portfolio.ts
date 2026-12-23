@@ -1,17 +1,14 @@
-import { animate, inView } from 'motion'
-
 /**
- * Behavior layer for the site. Three things only:
- *   - scroll reveals (Motion `inView`, once per element)
+ * Behavior layer for the site. Two things only:
  *   - scroll-spy → `aria-current` on the sidebar nav links
  *   - the Contact form's fetch submit (progressive over its `mailto:` action)
+ *
+ * Reveals are CSS: basalt-ui's `reveal` utility on the element.
  *
  * The page uses DOCUMENT scroll — there is no inner scroll container, so every
  * observer is rooted at the viewport (`root: null` / no `root` option).
  *
- * Everything is (re)initialised on `astro:page-load` and torn down on
- * `astro:before-swap`, so it survives client-side navigation without leaking
- * observers or animations. Each behavior no-ops when its own targets are
+ * Runs once per page load. Each behavior no-ops when its own targets are
  * absent, so the script is harmless on article and index pages.
  *
  * Scroll-spy is generic: it drives every `a[data-nav-link]` whose `href="#…"`
@@ -20,40 +17,8 @@ import { animate, inView } from 'motion'
  * the Sidebar rail. There is no separate per-surface implementation.
  */
 
-type Cleanup = () => void
-let teardown: Cleanup[] = []
-
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 function init(): void {
   initContactForm()
-
-  // ---- Reveals (Motion, viewport-rooted) -----------------------------------
-  // Each element reveals once and stays put. Replay-on-re-entry was tried and
-  // deliberately removed: re-animating on every boundary crossing read as jank
-  // and could leave content displaced (translateY) mid-animation. Playing once
-  // keeps motion smooth and lets content settle at its true position.
-  // The 8px travel must stay in sync with `html.js .appear` in global.css —
-  // that rule paints the hidden start state, this animates out of it.
-  if (!prefersReducedMotion()) {
-    const MAX_STAGGER = 220 // cap so the last element never lags far behind
-    const stopReveals = inView(
-      '.appear',
-      (el) => {
-        const target = el as HTMLElement
-        if (target.dataset.revealed) return // guard: inView re-fires on re-entry
-        target.dataset.revealed = '1'
-        const delay = Math.min(Number(target.dataset.delay ?? 0), MAX_STAGGER) / 1000
-        animate(
-          target,
-          { opacity: [0, 1], y: [8, 0] },
-          { duration: 0.55, delay, ease: [0.2, 0.7, 0.2, 1] },
-        )
-      },
-      { amount: 0.2 },
-    )
-    teardown.push(stopReveals)
-  }
 
   // ---- Scroll-spy: active heading → nav link --------------------------------
   // The nav links are the source of truth for what to observe (not a
@@ -109,7 +74,6 @@ function init(): void {
     threshold: 0,
   })
   targets.forEach(({ target }) => spyObserver.observe(target))
-  teardown.push(() => spyObserver.disconnect())
 
   // A last target too close to the page end never reaches the line — once the
   // document bottom is in view, it wins.
@@ -122,10 +86,6 @@ function init(): void {
     recompute()
   })
   bottomObserver.observe(sentinel)
-  teardown.push(() => {
-    bottomObserver.disconnect()
-    sentinel.remove()
-  })
 
   // Set the initial state synchronously (before the observer's first callback)
   // so there is no flash of "no active section" on load.
@@ -202,20 +162,8 @@ function initContactForm(): void {
   }
 
   form.addEventListener('submit', onSubmit)
-  teardown.push(() => form.removeEventListener('submit', onSubmit))
 }
 
-function cleanup(): void {
-  for (const fn of teardown) {
-    try {
-      fn()
-    } catch {
-      /* best-effort teardown */
-    }
-  }
-  teardown = []
-}
+init()
 
-document.documentElement.classList.add('js')
-document.addEventListener('astro:page-load', init)
-document.addEventListener('astro:before-swap', cleanup)
+export {}

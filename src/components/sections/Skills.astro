@@ -21,7 +21,7 @@ import { skillGroups } from '@/data/skills';
   <div class="groups">
     {
       skillGroups.map((group, i) => (
-        <div class="entry appear" data-delay={i * 60}>
+        <div class="entry reveal">
           <span class="category">{group.label}</span>
           <ul class="items dim-group">
             {group.items.map((skill) => (

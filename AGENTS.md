@@ -8,7 +8,7 @@ live here.
 ## Stack
 
 - **Astro 7**, `output: 'static'` — static markup, zero client JS except four
-  scripts: `src/scripts/portfolio.ts` (every page: reveals, scroll-spy, the
+  scripts: `src/scripts/portfolio.ts` (every page: scroll-spy, the
   Contact form's fetch submit to email-gateway), `home.ts` (home page: the day charts'
   cursor, the open project's panel), `story.ts` (articles with a scroll diagram) and
   `analytics.ts` (measurement — Umami events, see Analytics below).
@@ -25,8 +25,8 @@ live here.
   SSR). `infra/` is its own workspace package; `alchemy`, `effect` and friends
   are pinned exactly there. Wiring and gotchas: `docs/alchemy.md`.
 - **Bun** — package manager + runtime.
-- **Motion** (`motion.dev`) — the only client dependency. Vanilla
-  `animate`/`inView`/`scroll` from `motion` (never `motion/react`).
+- **No animation library, no router.** Reveals are basalt's `reveal` class, the theme switch its
+  `ThemeSwitch`, page changes the browser's view transition; every script starts once per page.
 - **Astro Fonts API** + `@astrojs/sitemap` + hand-rolled SEO (`BaseHead`/JSON-LD).
 - **Fonts**: basalt's three faces through `<BasaltFonts />`: `--display` (Hubot Sans, headings, nav, labels; set
   `font-stretch: var(--basalt-font-head-stretch)` beside it), `--sans` (Nunito Sans, body and every digit of a
