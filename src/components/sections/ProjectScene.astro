@@ -231,7 +231,11 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
   .scene {
     width: 100%;
     height: auto;
-    --step: calc(var(--i, 0) * 90ms);
+  }
+
+  /* On the element that holds --i: a custom property is resolved where it is set. */
+  .scene [style*='--i'] {
+    --step: calc(var(--i) * 90ms);
   }
 
   text {
@@ -413,12 +417,13 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
       animation: turn-in 220ms calc(1680ms + var(--step)) ease-out both;
     }
 
-    :global([data-active]) .chalk {
-      animation-delay: 2700ms;
-    }
 
     :global([data-active]) .late {
       animation: appear 400ms 1500ms ease both;
+    }
+
+    :global([data-active]) .chalk.late {
+      animation-delay: 2700ms;
     }
 
     :global([data-active]) .slide {
