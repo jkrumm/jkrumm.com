@@ -93,7 +93,7 @@ const figures: Figures = {
   factory: [...older, ...factory],
 }
 
-await Bun.write(OUT, `${JSON.stringify(figures, null, 1)}\n`)
+await Bun.write(OUT, `${JSON.stringify(figures, null, 2)}\n`)
 console.log(
   `figures: ${figures.commits.length} days, ${figures.factory.length} factory days, ${merged} merged since ${from}`,
 )
