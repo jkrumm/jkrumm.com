@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:08:09.495Z",
+  "generatedAt": "2026-12-23T14:28:49.862Z",
   "since": "2026-06-15",
   "days": [
     {
@@ -590,9 +590,9 @@
     },
     {
       "date": "2026-08-17",
-      "tokens": 446260008,
+      "tokens": 446207825,
       "families": {
-        "claude": 302559420,
+        "claude": 302507237,
         "deepseek": 139700305,
         "openai": 3934751,
         "other": 65532
@@ -600,9 +600,9 @@
     },
     {
       "date": "2026-08-18",
-      "tokens": 1751229123,
+      "tokens": 1750218499,
       "families": {
-        "claude": 1651853284,
+        "claude": 1650842660,
         "deepseek": 96464053,
         "openai": 2874604,
         "other": 37182
@@ -610,9 +610,9 @@
     },
     {
       "date": "2026-08-19",
-      "tokens": 1064597641,
+      "tokens": 1063968279,
       "families": {
-        "claude": 1056837420,
+        "claude": 1056208058,
         "deepseek": 4015107,
         "openai": 3738963,
         "other": 6151
@@ -620,9 +620,9 @@
     },
     {
       "date": "2026-08-20",
-      "tokens": 1127253953,
+      "tokens": 1125240538,
       "families": {
-        "claude": 1088346646,
+        "claude": 1086333231,
         "deepseek": 33222366,
         "openai": 5668665,
         "other": 16276
@@ -630,9 +630,9 @@
     },
     {
       "date": "2026-08-21",
-      "tokens": 201784224,
+      "tokens": 201353593,
       "families": {
-        "claude": 193262531,
+        "claude": 192831900,
         "openai": 8494432,
         "deepseek": 23384,
         "other": 3877
@@ -640,9 +640,9 @@
     },
     {
       "date": "2026-08-22",
-      "tokens": 1476146473,
+      "tokens": 1473990597,
       "families": {
-        "claude": 1466135743,
+        "claude": 1463979867,
         "deepseek": 454,
         "openai": 10006549,
         "other": 3727
@@ -664,9 +664,9 @@
     },
     {
       "date": "2026-08-25",
-      "tokens": 185377173,
+      "tokens": 185143434,
       "families": {
-        "claude": 174026072,
+        "claude": 173792333,
         "deepseek": 31718,
         "openai": 11311196,
         "other": 8187
@@ -674,9 +674,9 @@
     },
     {
       "date": "2026-08-26",
-      "tokens": 1197871426,
+      "tokens": 1195605072,
       "families": {
-        "claude": 1111680555,
+        "claude": 1109414201,
         "openai": 86146369,
         "deepseek": 31100,
         "other": 13402
@@ -684,9 +684,9 @@
     },
     {
       "date": "2026-08-27",
-      "tokens": 2191808432,
+      "tokens": 2188303406,
       "families": {
-        "claude": 2176857045,
+        "claude": 2173352019,
         "deepseek": 990,
         "openai": 14928820,
         "other": 21577
@@ -694,9 +694,9 @@
     },
     {
       "date": "2026-08-28",
-      "tokens": 479152173,
+      "tokens": 478784718,
       "families": {
-        "claude": 459511317,
+        "claude": 459143862,
         "deepseek": 1515422,
         "openai": 15673893,
         "other": 2451541
@@ -704,18 +704,18 @@
     },
     {
       "date": "2026-08-29",
-      "tokens": 258376733,
+      "tokens": 258152325,
       "families": {
-        "claude": 243207988,
+        "claude": 242983580,
         "openai": 15167325,
         "other": 1420
       }
     },
     {
       "date": "2026-08-30",
-      "tokens": 480032461,
+      "tokens": 479498032,
       "families": {
-        "claude": 460240282,
+        "claude": 459705853,
         "deepseek": 510,
         "openai": 19787943,
         "other": 3726
@@ -723,9 +723,9 @@
     },
     {
       "date": "2026-08-31",
-      "tokens": 1092535806,
+      "tokens": 1092206157,
       "families": {
-        "claude": 348476068,
+        "claude": 348146419,
         "deepseek": 2786258,
         "openai": 20008836,
         "other": 721264644
@@ -733,9 +733,9 @@
     },
     {
       "date": "2026-09-01",
-      "tokens": 1848463091,
+      "tokens": 1847658785,
       "families": {
-        "claude": 962192041,
+        "claude": 961387735,
         "deepseek": 711,
         "openai": 12760807,
         "other": 873509532
@@ -743,18 +743,18 @@
     },
     {
       "date": "2026-09-02",
-      "tokens": 2944894976,
+      "tokens": 2942787196,
       "families": {
-        "claude": 2913675643,
+        "claude": 2911567863,
         "openai": 26389060,
         "other": 4830273
       }
     },
     {
       "date": "2026-09-03",
-      "tokens": 375354707,
+      "tokens": 375110794,
       "families": {
-        "claude": 364445207,
+        "claude": 364201294,
         "deepseek": 455,
         "openai": 10844955,
         "other": 64090
@@ -762,36 +762,36 @@
     },
     {
       "date": "2026-09-04",
-      "tokens": 771714935,
+      "tokens": 771053528,
       "families": {
-        "claude": 737582006,
+        "claude": 736920599,
         "openai": 34115415,
         "other": 17514
       }
     },
     {
       "date": "2026-09-05",
-      "tokens": 55873925,
+      "tokens": 55809053,
       "families": {
-        "claude": 50616361,
+        "claude": 50551489,
         "openai": 5187478,
         "other": 70086
       }
     },
     {
       "date": "2026-09-06",
-      "tokens": 196577094,
+      "tokens": 196472466,
       "families": {
-        "claude": 168338315,
+        "claude": 168233687,
         "openai": 28185348,
         "other": 53431
       }
     },
     {
       "date": "2026-09-07",
-      "tokens": 1239319922,
+      "tokens": 1237913521,
       "families": {
-        "claude": 1170252108,
+        "claude": 1168845707,
         "deepseek": 1556,
         "openai": 67221395,
         "other": 1844863
@@ -799,9 +799,9 @@
     },
     {
       "date": "2026-09-08",
-      "tokens": 1429046816,
+      "tokens": 1426993817,
       "families": {
-        "claude": 1305960913,
+        "claude": 1303907914,
         "deepseek": 1096,
         "openai": 114700409,
         "other": 8384398
@@ -809,9 +809,9 @@
     },
     {
       "date": "2026-09-09",
-      "tokens": 1315749342,
+      "tokens": 1314310486,
       "families": {
-        "claude": 1292518025,
+        "claude": 1291079169,
         "deepseek": 1153,
         "openai": 19958275,
         "other": 3271889
@@ -819,18 +819,18 @@
     },
     {
       "date": "2026-09-10",
-      "tokens": 1589603638,
+      "tokens": 1586857751,
       "families": {
-        "claude": 1576872111,
+        "claude": 1574126224,
         "openai": 7977346,
         "other": 4754181
       }
     },
     {
       "date": "2026-09-11",
-      "tokens": 909964673,
+      "tokens": 908852760,
       "families": {
-        "claude": 776764715,
+        "claude": 775652802,
         "deepseek": 26194114,
         "openai": 75048418,
         "other": 31957426
@@ -838,9 +838,9 @@
     },
     {
       "date": "2026-09-12",
-      "tokens": 501403142,
+      "tokens": 500461985,
       "families": {
-        "claude": 405473877,
+        "claude": 404532720,
         "deepseek": 72092850,
         "openai": 14796290,
         "other": 9040125
@@ -848,9 +848,9 @@
     },
     {
       "date": "2026-09-13",
-      "tokens": 676974718,
+      "tokens": 675801053,
       "families": {
-        "claude": 641039194,
+        "claude": 639865529,
         "deepseek": 23226592,
         "openai": 11390541,
         "other": 1318391
@@ -858,9 +858,9 @@
     },
     {
       "date": "2026-09-14",
-      "tokens": 568930782,
+      "tokens": 567953528,
       "families": {
-        "claude": 408378766,
+        "claude": 407401512,
         "deepseek": 131638704,
         "openai": 1493631,
         "other": 27419681
@@ -868,9 +868,9 @@
     },
     {
       "date": "2026-09-15",
-      "tokens": 1552010845,
+      "tokens": 1550006690,
       "families": {
-        "claude": 673358904,
+        "claude": 671354749,
         "deepseek": 717940910,
         "openai": 5965388,
         "other": 154745643
@@ -878,9 +878,9 @@
     },
     {
       "date": "2026-09-16",
-      "tokens": 222354822,
+      "tokens": 222320825,
       "families": {
-        "claude": 27239729,
+        "claude": 27205732,
         "deepseek": 86344888,
         "openai": 12718,
         "other": 108757487
@@ -897,9 +897,9 @@
     },
     {
       "date": "2026-09-18",
-      "tokens": 147890923,
+      "tokens": 147760123,
       "families": {
-        "claude": 16199578,
+        "claude": 16068778,
         "deepseek": 69538342,
         "openai": 57916,
         "other": 62095087
@@ -907,9 +907,9 @@
     },
     {
       "date": "2026-09-19",
-      "tokens": 51658168,
+      "tokens": 51653947,
       "families": {
-        "claude": 431854,
+        "claude": 427633,
         "deepseek": 41850686,
         "openai": 3102,
         "other": 9372526
@@ -917,9 +917,9 @@
     },
     {
       "date": "2026-09-20",
-      "tokens": 1093208554,
+      "tokens": 1091558801,
       "families": {
-        "claude": 897488036,
+        "claude": 895838283,
         "deepseek": 66815374,
         "openai": 46487611,
         "other": 82417533
@@ -927,9 +927,9 @@
     },
     {
       "date": "2026-09-21",
-      "tokens": 124533345,
+      "tokens": 124455972,
       "families": {
-        "claude": 34575623,
+        "claude": 34498250,
         "deepseek": 82780876,
         "openai": 2883129,
         "other": 4293717
@@ -937,9 +937,9 @@
     },
     {
       "date": "2026-09-22",
-      "tokens": 313366099,
+      "tokens": 313010794,
       "families": {
-        "claude": 255412203,
+        "claude": 255056898,
         "deepseek": 27880161,
         "openai": 28577288,
         "other": 1496447
@@ -947,9 +947,9 @@
     },
     {
       "date": "2026-09-23",
-      "tokens": 3359127624,
+      "tokens": 3354228300,
       "families": {
-        "claude": 3123983701,
+        "claude": 3119084377,
         "deepseek": 160774441,
         "openai": 67215504,
         "other": 7153978
@@ -957,9 +957,9 @@
     },
     {
       "date": "2026-09-24",
-      "tokens": 1480965296,
+      "tokens": 1479819334,
       "families": {
-        "claude": 1361912678,
+        "claude": 1360766716,
         "deepseek": 118800723,
         "openai": 240837,
         "other": 11058
@@ -967,9 +967,9 @@
     },
     {
       "date": "2026-09-25",
-      "tokens": 955318981,
+      "tokens": 954412407,
       "families": {
-        "claude": 824447671,
+        "claude": 823541097,
         "deepseek": 130593480,
         "openai": 263705,
         "other": 14125
@@ -977,9 +977,9 @@
     },
     {
       "date": "2026-09-26",
-      "tokens": 662557297,
+      "tokens": 661360466,
       "families": {
-        "claude": 597176224,
+        "claude": 595979393,
         "deepseek": 65059396,
         "openai": 314347,
         "other": 7330
@@ -987,9 +987,9 @@
     },
     {
       "date": "2026-09-27",
-      "tokens": 2595147153,
+      "tokens": 2590948371,
       "families": {
-        "claude": 2436755336,
+        "claude": 2432556554,
         "deepseek": 157848188,
         "openai": 541633,
         "other": 1996
@@ -997,9 +997,9 @@
     },
     {
       "date": "2026-09-28",
-      "tokens": 2077251456,
+      "tokens": 2073599705,
       "families": {
-        "claude": 1677490318,
+        "claude": 1673838567,
         "deepseek": 391140441,
         "openai": 8384682,
         "other": 236015
@@ -1007,9 +1007,9 @@
     },
     {
       "date": "2026-09-29",
-      "tokens": 1321524766,
+      "tokens": 1319236226,
       "families": {
-        "claude": 1030690446,
+        "claude": 1028401906,
         "deepseek": 290325066,
         "openai": 506110,
         "other": 3144
@@ -1017,9 +1017,9 @@
     },
     {
       "date": "2026-09-30",
-      "tokens": 1150480790,
+      "tokens": 1149121309,
       "families": {
-        "claude": 842536950,
+        "claude": 841177469,
         "deepseek": 289471713,
         "openai": 18468112,
         "other": 4015
@@ -1027,9 +1027,9 @@
     },
     {
       "date": "2026-10-01",
-      "tokens": 1383400635,
+      "tokens": 1380990808,
       "families": {
-        "claude": 777325917,
+        "claude": 774916090,
         "deepseek": 433575351,
         "openai": 172496667,
         "other": 2700
@@ -1037,9 +1037,9 @@
     },
     {
       "date": "2026-10-02",
-      "tokens": 848828767,
+      "tokens": 847826271,
       "families": {
-        "claude": 773548694,
+        "claude": 772546198,
         "deepseek": 66176027,
         "openai": 9102499,
         "other": 1547
@@ -1047,17 +1047,17 @@
     },
     {
       "date": "2026-10-03",
-      "tokens": 58532849,
+      "tokens": 58522945,
       "families": {
-        "claude": 56528796,
+        "claude": 56518892,
         "deepseek": 2004053
       }
     },
     {
       "date": "2026-10-04",
-      "tokens": 761072633,
+      "tokens": 760341803,
       "families": {
-        "claude": 652250357,
+        "claude": 651519527,
         "deepseek": 108551989,
         "openai": 269910,
         "other": 377
@@ -1065,9 +1065,9 @@
     },
     {
       "date": "2026-10-05",
-      "tokens": 1076892038,
+      "tokens": 1075373358,
       "families": {
-        "claude": 826087100,
+        "claude": 824568420,
         "deepseek": 246407212,
         "openai": 4377597,
         "other": 20129
@@ -1075,9 +1075,9 @@
     },
     {
       "date": "2026-10-06",
-      "tokens": 968817301,
+      "tokens": 967463336,
       "families": {
-        "claude": 765970760,
+        "claude": 764616795,
         "deepseek": 202597377,
         "openai": 246081,
         "other": 3083
@@ -1085,9 +1085,9 @@
     },
     {
       "date": "2026-10-07",
-      "tokens": 754181013,
+      "tokens": 753203811,
       "families": {
-        "claude": 552063561,
+        "claude": 551086359,
         "deepseek": 201857554,
         "openai": 246019,
         "other": 13879
@@ -1095,9 +1095,9 @@
     },
     {
       "date": "2026-10-08",
-      "tokens": 482760871,
+      "tokens": 482206466,
       "families": {
-        "claude": 369685615,
+        "claude": 369131210,
         "deepseek": 112975418,
         "openai": 80449,
         "other": 19389
@@ -1105,9 +1105,9 @@
     },
     {
       "date": "2026-10-09",
-      "tokens": 716731327,
+      "tokens": 715572269,
       "families": {
-        "claude": 544471140,
+        "claude": 543312082,
         "deepseek": 171806294,
         "openai": 443785,
         "other": 10108
@@ -1115,9 +1115,9 @@
     },
     {
       "date": "2026-10-10",
-      "tokens": 727608346,
+      "tokens": 726489873,
       "families": {
-        "claude": 415328715,
+        "claude": 414210242,
         "deepseek": 311769405,
         "openai": 510199,
         "other": 27
@@ -1125,9 +1125,9 @@
     },
     {
       "date": "2026-10-11",
-      "tokens": 420460609,
+      "tokens": 419756846,
       "families": {
-        "claude": 240975031,
+        "claude": 240271268,
         "deepseek": 179311660,
         "openai": 172408,
         "other": 1510
@@ -1135,9 +1135,9 @@
     },
     {
       "date": "2026-10-12",
-      "tokens": 463986814,
+      "tokens": 463221156,
       "families": {
-        "claude": 369793562,
+        "claude": 369027904,
         "deepseek": 93957303,
         "openai": 202674,
         "other": 33275
@@ -1145,9 +1145,9 @@
     },
     {
       "date": "2026-10-13",
-      "tokens": 1644285461,
+      "tokens": 1641002225,
       "families": {
-        "claude": 1407002455,
+        "claude": 1403719219,
         "deepseek": 235812720,
         "openai": 1438678,
         "other": 31608
@@ -1155,9 +1155,9 @@
     },
     {
       "date": "2026-10-14",
-      "tokens": 3104198027,
+      "tokens": 3098459941,
       "families": {
-        "claude": 2548980868,
+        "claude": 2543242782,
         "deepseek": 552362032,
         "openai": 2846352,
         "other": 8775
@@ -1165,9 +1165,9 @@
     },
     {
       "date": "2026-10-15",
-      "tokens": 2932210419,
+      "tokens": 2927594923,
       "families": {
-        "claude": 2578319421,
+        "claude": 2573703925,
         "deepseek": 344322152,
         "openai": 2325394,
         "other": 7243452
@@ -1175,9 +1175,9 @@
     },
     {
       "date": "2026-10-16",
-      "tokens": 3341410922,
+      "tokens": 3338352955,
       "families": {
-        "claude": 2987096953,
+        "claude": 2984038986,
         "deepseek": 350529941,
         "openai": 3550924,
         "other": 233104
@@ -1185,9 +1185,9 @@
     },
     {
       "date": "2026-10-17",
-      "tokens": 3758284246,
+      "tokens": 3754714870,
       "families": {
-        "claude": 3315498491,
+        "claude": 3311929115,
         "deepseek": 439987339,
         "other": 279959,
         "openai": 2518457
@@ -1195,9 +1195,9 @@
     },
     {
       "date": "2026-10-18",
-      "tokens": 4724689471,
+      "tokens": 4720047570,
       "families": {
-        "claude": 4152903859,
+        "claude": 4148261958,
         "deepseek": 568573314,
         "openai": 3167218,
         "other": 45080
@@ -1205,9 +1205,9 @@
     },
     {
       "date": "2026-10-19",
-      "tokens": 2128636751,
+      "tokens": 2126952229,
       "families": {
-        "claude": 1646868258,
+        "claude": 1645183736,
         "deepseek": 479331310,
         "other": 235261,
         "openai": 2201922
@@ -1215,9 +1215,9 @@
     },
     {
       "date": "2026-10-20",
-      "tokens": 650742357,
+      "tokens": 650208782,
       "families": {
-        "claude": 582768799,
+        "claude": 582235224,
         "deepseek": 67712608,
         "openai": 192736,
         "other": 68214
@@ -1225,9 +1225,9 @@
     },
     {
       "date": "2026-10-21",
-      "tokens": 1009822016,
+      "tokens": 1008649013,
       "families": {
-        "claude": 884869412,
+        "claude": 883696409,
         "deepseek": 124004680,
         "openai": 602041,
         "other": 345883
@@ -1235,9 +1235,9 @@
     },
     {
       "date": "2026-10-22",
-      "tokens": 3883649476,
+      "tokens": 3872309185,
       "families": {
-        "claude": 3635900578,
+        "claude": 3624560287,
         "deepseek": 245681541,
         "openai": 2016380,
         "other": 50977
@@ -1245,9 +1245,9 @@
     },
     {
       "date": "2026-10-23",
-      "tokens": 2379018607,
+      "tokens": 2376664566,
       "families": {
-        "claude": 2129621283,
+        "claude": 2127267242,
         "deepseek": 248947252,
         "openai": 385278,
         "other": 64794
@@ -1255,9 +1255,9 @@
     },
     {
       "date": "2026-10-24",
-      "tokens": 1623659696,
+      "tokens": 1621542381,
       "families": {
-        "claude": 1397545116,
+        "claude": 1395427801,
         "deepseek": 225948443,
         "openai": 4503,
         "other": 161634
@@ -1265,9 +1265,9 @@
     },
     {
       "date": "2026-10-25",
-      "tokens": 1642977154,
+      "tokens": 1640683012,
       "families": {
-        "claude": 1357030647,
+        "claude": 1354736505,
         "deepseek": 285025266,
         "openai": 60187,
         "other": 861054
@@ -1275,9 +1275,9 @@
     },
     {
       "date": "2026-10-26",
-      "tokens": 1741625499,
+      "tokens": 1739245938,
       "families": {
-        "claude": 1524728169,
+        "claude": 1522348608,
         "deepseek": 204035989,
         "openai": 10120627,
         "other": 2740714
@@ -1285,9 +1285,9 @@
     },
     {
       "date": "2026-10-27",
-      "tokens": 2401235133,
+      "tokens": 2397493752,
       "families": {
-        "claude": 2365260346,
+        "claude": 2361518965,
         "deepseek": 35830881,
         "openai": 9979,
         "other": 133927
@@ -1295,9 +1295,9 @@
     },
     {
       "date": "2026-10-28",
-      "tokens": 2194275380,
+      "tokens": 2190214862,
       "families": {
-        "claude": 2176431493,
+        "claude": 2172370975,
         "deepseek": 17394303,
         "openai": 417743,
         "other": 31841
@@ -1305,9 +1305,9 @@
     },
     {
       "date": "2026-10-29",
-      "tokens": 4422269648,
+      "tokens": 4415878449,
       "families": {
-        "claude": 4415361795,
+        "claude": 4408970596,
         "deepseek": 6862250,
         "openai": 10773,
         "other": 34830
@@ -1315,36 +1315,36 @@
     },
     {
       "date": "2026-10-30",
-      "tokens": 3906766765,
+      "tokens": 3898350498,
       "families": {
-        "claude": 3906266286,
+        "claude": 3897850019,
         "deepseek": 497118,
         "openai": 3361
       }
     },
     {
       "date": "2026-10-31",
-      "tokens": 1714136502,
+      "tokens": 1711779455,
       "families": {
-        "claude": 1711742773,
+        "claude": 1709385726,
         "deepseek": 2392454,
         "openai": 1275
       }
     },
     {
       "date": "2026-11-01",
-      "tokens": 1645191260,
+      "tokens": 1642680065,
       "families": {
-        "claude": 1643648245,
+        "claude": 1641137050,
         "deepseek": 1541932,
         "openai": 1083
       }
     },
     {
       "date": "2026-11-02",
-      "tokens": 3529063833,
+      "tokens": 3523772319,
       "families": {
-        "claude": 3501542155,
+        "claude": 3496250641,
         "deepseek": 20543065,
         "openai": 6220647,
         "other": 757966
@@ -1352,9 +1352,9 @@
     },
     {
       "date": "2026-11-03",
-      "tokens": 1687758469,
+      "tokens": 1684893831,
       "families": {
-        "claude": 1683226727,
+        "claude": 1680362089,
         "deepseek": 434682,
         "openai": 1936917,
         "other": 2160143
@@ -1362,9 +1362,9 @@
     },
     {
       "date": "2026-11-04",
-      "tokens": 1035883487,
+      "tokens": 1034812065,
       "families": {
-        "claude": 1035645236,
+        "claude": 1034573814,
         "deepseek": 218330,
         "openai": 4554,
         "other": 15367
@@ -1372,9 +1372,9 @@
     },
     {
       "date": "2026-11-05",
-      "tokens": 2800980790,
+      "tokens": 2798635836,
       "families": {
-        "claude": 2800901495,
+        "claude": 2798556541,
         "deepseek": 425,
         "openai": 57754,
         "other": 21116
@@ -1382,9 +1382,9 @@
     },
     {
       "date": "2026-11-06",
-      "tokens": 1854034047,
+      "tokens": 1850792967,
       "families": {
-        "claude": 1853979386,
+        "claude": 1850738306,
         "deepseek": 893,
         "openai": 23821,
         "other": 29947
@@ -1392,9 +1392,9 @@
     },
     {
       "date": "2026-11-07",
-      "tokens": 1734523584,
+      "tokens": 1731259872,
       "families": {
-        "claude": 1734272586,
+        "claude": 1731008874,
         "deepseek": 402,
         "openai": 140275,
         "other": 110321
@@ -1402,9 +1402,9 @@
     },
     {
       "date": "2026-11-08",
-      "tokens": 1114366361,
+      "tokens": 1112381741,
       "families": {
-        "claude": 1114336859,
+        "claude": 1112352239,
         "deepseek": 420,
         "openai": 10962,
         "other": 18120
@@ -1412,9 +1412,9 @@
     },
     {
       "date": "2026-11-09",
-      "tokens": 1915996580,
+      "tokens": 1910032892,
       "families": {
-        "claude": 1915426688,
+        "claude": 1909463000,
         "deepseek": 415,
         "openai": 359748,
         "other": 209729
@@ -1422,9 +1422,9 @@
     },
     {
       "date": "2026-11-10",
-      "tokens": 1731157477,
+      "tokens": 1727916064,
       "families": {
-        "claude": 1731136427,
+        "claude": 1727895014,
         "deepseek": 400,
         "openai": 13614,
         "other": 7036
@@ -1432,9 +1432,9 @@
     },
     {
       "date": "2026-11-11",
-      "tokens": 3024080033,
+      "tokens": 3020230867,
       "families": {
-        "claude": 3024043397,
+        "claude": 3020194231,
         "deepseek": 406,
         "openai": 27747,
         "other": 8483
@@ -1442,9 +1442,9 @@
     },
     {
       "date": "2026-11-12",
-      "tokens": 2294539029,
+      "tokens": 2291057884,
       "families": {
-        "claude": 2294466943,
+        "claude": 2290985798,
         "deepseek": 373,
         "openai": 31087,
         "other": 40626
@@ -1452,9 +1452,9 @@
     },
     {
       "date": "2026-11-13",
-      "tokens": 1833358063,
+      "tokens": 1830372057,
       "families": {
-        "claude": 1833258263,
+        "claude": 1830272257,
         "deepseek": 784,
         "openai": 67092,
         "other": 31924
@@ -1462,9 +1462,9 @@
     },
     {
       "date": "2026-11-14",
-      "tokens": 5681208421,
+      "tokens": 5666930731,
       "families": {
-        "claude": 5680764004,
+        "claude": 5666486314,
         "deepseek": 375,
         "openai": 377477,
         "other": 66565
@@ -1472,9 +1472,9 @@
     },
     {
       "date": "2026-11-15",
-      "tokens": 4442242763,
+      "tokens": 4434891211,
       "families": {
-        "claude": 4442069511,
+        "claude": 4434717959,
         "deepseek": 399,
         "openai": 156733,
         "other": 16120
@@ -1482,9 +1482,9 @@
     },
     {
       "date": "2026-11-16",
-      "tokens": 4963150789,
+      "tokens": 4956158346,
       "families": {
-        "claude": 4961998551,
+        "claude": 4955006108,
         "deepseek": 407,
         "openai": 177690,
         "other": 974141
@@ -1492,9 +1492,9 @@
     },
     {
       "date": "2026-11-17",
-      "tokens": 5780434354,
+      "tokens": 5768897483,
       "families": {
-        "claude": 5780063503,
+        "claude": 5768526632,
         "deepseek": 735,
         "openai": 257046,
         "other": 113070
@@ -1502,9 +1502,9 @@
     },
     {
       "date": "2026-11-18",
-      "tokens": 4085028277,
+      "tokens": 4073476028,
       "families": {
-        "claude": 4084963929,
+        "claude": 4073411680,
         "deepseek": 409,
         "openai": 29079,
         "other": 34860
@@ -1512,9 +1512,9 @@
     },
     {
       "date": "2026-11-19",
-      "tokens": 3273287118,
+      "tokens": 3263674344,
       "families": {
-        "claude": 3273242472,
+        "claude": 3263629698,
         "deepseek": 396,
         "openai": 34101,
         "other": 10149
@@ -1522,9 +1522,9 @@
     },
     {
       "date": "2026-11-20",
-      "tokens": 4638391935,
+      "tokens": 4624302458,
       "families": {
-        "claude": 4637955052,
+        "claude": 4623865575,
         "deepseek": 366,
         "openai": 94131,
         "other": 342386
@@ -1532,9 +1532,9 @@
     },
     {
       "date": "2026-11-21",
-      "tokens": 4939665234,
+      "tokens": 4926760856,
       "families": {
-        "claude": 4938659413,
+        "claude": 4925755035,
         "deepseek": 751843,
         "openai": 230822,
         "other": 23156
@@ -1542,9 +1542,9 @@
     },
     {
       "date": "2026-11-22",
-      "tokens": 4865495482,
+      "tokens": 4853003854,
       "families": {
-        "claude": 4865219523,
+        "claude": 4852727895,
         "deepseek": 160442,
         "openai": 70745,
         "other": 44772
@@ -1552,9 +1552,9 @@
     },
     {
       "date": "2026-11-23",
-      "tokens": 2026926266,
+      "tokens": 2022083988,
       "families": {
-        "claude": 2026874569,
+        "claude": 2022032291,
         "deepseek": 436,
         "openai": 21053,
         "other": 30208
@@ -1562,9 +1562,9 @@
     },
     {
       "date": "2026-11-24",
-      "tokens": 3053393218,
+      "tokens": 3047264432,
       "families": {
-        "claude": 3053305188,
+        "claude": 3047176402,
         "deepseek": 394,
         "openai": 21962,
         "other": 65674
@@ -1572,9 +1572,9 @@
     },
     {
       "date": "2026-11-25",
-      "tokens": 956887897,
+      "tokens": 955237192,
       "families": {
-        "claude": 956852856,
+        "claude": 955202151,
         "deepseek": 434,
         "openai": 25098,
         "other": 9509
@@ -1582,9 +1582,9 @@
     },
     {
       "date": "2026-11-26",
-      "tokens": 1089220598,
+      "tokens": 1084209971,
       "families": {
-        "claude": 1088833926,
+        "claude": 1083823299,
         "deepseek": 445,
         "openai": 114616,
         "other": 271611
@@ -1592,18 +1592,18 @@
     },
     {
       "date": "2026-11-27",
-      "tokens": 834017151,
+      "tokens": 830434675,
       "families": {
-        "claude": 833863214,
+        "claude": 830280738,
         "openai": 20959,
         "other": 132978
       }
     },
     {
       "date": "2026-11-28",
-      "tokens": 509146477,
+      "tokens": 507358399,
       "families": {
-        "claude": 509125776,
+        "claude": 507337698,
         "deepseek": 387,
         "openai": 10357,
         "other": 9957
@@ -1611,9 +1611,9 @@
     },
     {
       "date": "2026-11-29",
-      "tokens": 3421293304,
+      "tokens": 3407160077,
       "families": {
-        "claude": 3420653695,
+        "claude": 3406520468,
         "deepseek": 371,
         "openai": 173078,
         "other": 466160
@@ -1621,9 +1621,9 @@
     },
     {
       "date": "2026-11-30",
-      "tokens": 4421829627,
+      "tokens": 4408650011,
       "families": {
-        "claude": 4411257336,
+        "claude": 4398077720,
         "deepseek": 403,
         "openai": 10478681,
         "other": 93207
@@ -1631,9 +1631,9 @@
     },
     {
       "date": "2026-12-01",
-      "tokens": 4764904643,
+      "tokens": 4747225926,
       "families": {
-        "claude": 4764453673,
+        "claude": 4746774956,
         "deepseek": 293896,
         "openai": 100363,
         "other": 56711
@@ -1641,9 +1641,9 @@
     },
     {
       "date": "2026-12-02",
-      "tokens": 2811995185,
+      "tokens": 2804930844,
       "families": {
-        "claude": 2559136871,
+        "claude": 2552072530,
         "deepseek": 223105643,
         "openai": 28613466,
         "other": 1139205
@@ -1651,9 +1651,9 @@
     },
     {
       "date": "2026-12-03",
-      "tokens": 4075703179,
+      "tokens": 4062351480,
       "families": {
-        "claude": 3933973310,
+        "claude": 3920621611,
         "deepseek": 375,
         "openai": 118553912,
         "other": 23175582
@@ -1661,9 +1661,9 @@
     },
     {
       "date": "2026-12-04",
-      "tokens": 2486311053,
+      "tokens": 2478973199,
       "families": {
-        "claude": 2269866192,
+        "claude": 2262528338,
         "deepseek": 402,
         "openai": 206756228,
         "other": 9688231
@@ -1671,9 +1671,9 @@
     },
     {
       "date": "2026-12-05",
-      "tokens": 2176048343,
+      "tokens": 2168615346,
       "families": {
-        "claude": 2051784690,
+        "claude": 2044351693,
         "deepseek": 533,
         "openai": 124134422,
         "other": 128698
@@ -1681,9 +1681,9 @@
     },
     {
       "date": "2026-12-06",
-      "tokens": 1879303402,
+      "tokens": 1872970574,
       "families": {
-        "claude": 1797578542,
+        "claude": 1791245714,
         "deepseek": 379,
         "openai": 81372867,
         "other": 351614
@@ -1691,9 +1691,9 @@
     },
     {
       "date": "2026-12-07",
-      "tokens": 3180702592,
+      "tokens": 3169102861,
       "families": {
-        "claude": 3105963028,
+        "claude": 3094363297,
         "deepseek": 394,
         "openai": 73144081,
         "other": 1595089
@@ -1701,9 +1701,9 @@
     },
     {
       "date": "2026-12-08",
-      "tokens": 2713902273,
+      "tokens": 2703081310,
       "families": {
-        "claude": 2584925242,
+        "claude": 2574104279,
         "deepseek": 395,
         "openai": 127558431,
         "other": 1418205
@@ -1711,9 +1711,9 @@
     },
     {
       "date": "2026-12-09",
-      "tokens": 3467833452,
+      "tokens": 3455463117,
       "families": {
-        "claude": 3467335406,
+        "claude": 3454965071,
         "deepseek": 441,
         "openai": 48287,
         "other": 449318
@@ -1721,9 +1721,9 @@
     },
     {
       "date": "2026-12-10",
-      "tokens": 3790302385,
+      "tokens": 3772559771,
       "families": {
-        "claude": 3787282058,
+        "claude": 3769539444,
         "deepseek": 417,
         "openai": 1331849,
         "other": 1688061
@@ -1731,9 +1731,9 @@
     },
     {
       "date": "2026-12-11",
-      "tokens": 2918521760,
+      "tokens": 2905522782,
       "families": {
-        "claude": 2918385646,
+        "claude": 2905386668,
         "deepseek": 342,
         "openai": 30204,
         "other": 105568
@@ -1741,9 +1741,9 @@
     },
     {
       "date": "2026-12-12",
-      "tokens": 136935640,
+      "tokens": 136436561,
       "families": {
-        "claude": 136914010,
+        "claude": 136414931,
         "deepseek": 383,
         "openai": 16300,
         "other": 4947
@@ -1751,9 +1751,9 @@
     },
     {
       "date": "2026-12-13",
-      "tokens": 160620690,
+      "tokens": 159735126,
       "families": {
-        "claude": 160360246,
+        "claude": 159474682,
         "deepseek": 386,
         "openai": 223804,
         "other": 36254
@@ -1761,9 +1761,9 @@
     },
     {
       "date": "2026-12-14",
-      "tokens": 1227243758,
+      "tokens": 1219991833,
       "families": {
-        "claude": 1221288297,
+        "claude": 1214036372,
         "deepseek": 445,
         "openai": 4839410,
         "other": 1115606
@@ -1771,9 +1771,9 @@
     },
     {
       "date": "2026-12-15",
-      "tokens": 2025541839,
+      "tokens": 2018034383,
       "families": {
-        "claude": 2016279795,
+        "claude": 2008772339,
         "deepseek": 846,
         "openai": 9241551,
         "other": 19647
@@ -1781,9 +1781,9 @@
     },
     {
       "date": "2026-12-16",
-      "tokens": 4017516464,
+      "tokens": 3999342645,
       "families": {
-        "claude": 4002091961,
+        "claude": 3983918142,
         "deepseek": 18,
         "openai": 15291014,
         "other": 133471
@@ -1791,9 +1791,9 @@
     },
     {
       "date": "2026-12-17",
-      "tokens": 3411359917,
+      "tokens": 3395915811,
       "families": {
-        "claude": 3379461723,
+        "claude": 3364017617,
         "deepseek": 1235,
         "openai": 31772359,
         "other": 124600
@@ -1801,9 +1801,9 @@
     },
     {
       "date": "2026-12-18",
-      "tokens": 1732613006,
+      "tokens": 1724752564,
       "families": {
-        "claude": 1723370309,
+        "claude": 1715509867,
         "deepseek": 514,
         "openai": 9169373,
         "other": 72810
@@ -1811,9 +1811,9 @@
     },
     {
       "date": "2026-12-19",
-      "tokens": 2372656429,
+      "tokens": 2361768053,
       "families": {
-        "claude": 2363318389,
+        "claude": 2352430013,
         "deepseek": 472,
         "openai": 9246846,
         "other": 90722
@@ -1821,9 +1821,9 @@
     },
     {
       "date": "2026-12-20",
-      "tokens": 2360610947,
+      "tokens": 2348543180,
       "families": {
-        "claude": 2342785492,
+        "claude": 2330717725,
         "deepseek": 497,
         "openai": 17736711,
         "other": 88247
@@ -1831,9 +1831,9 @@
     },
     {
       "date": "2026-12-21",
-      "tokens": 2643234600,
+      "tokens": 2630566388,
       "families": {
-        "claude": 2642583559,
+        "claude": 2629915347,
         "deepseek": 955,
         "openai": 284501,
         "other": 365585
@@ -1841,9 +1841,9 @@
     },
     {
       "date": "2026-12-22",
-      "tokens": 4715550874,
+      "tokens": 4693678233,
       "families": {
-        "claude": 4715514914,
+        "claude": 4693642273,
         "deepseek": 503,
         "openai": 3997,
         "other": 31460
@@ -1851,12 +1851,12 @@
     },
     {
       "date": "2026-12-23",
-      "tokens": 1489748878,
+      "tokens": 1543155690,
       "families": {
-        "claude": 1484000748,
+        "claude": 1537359918,
         "deepseek": 495,
         "openai": 3990,
-        "other": 5743645
+        "other": 5791287
       }
     }
   ]
