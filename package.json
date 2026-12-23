@@ -36,7 +36,7 @@
     "@observablehq/plot": "0.6.19",
     "astro": "7.5.2",
     "astro-expressive-code": "0.44.4",
-    "basalt-ui": "3.51.0",
+    "basalt-ui": "3.51.1",
     "linkedom": "0.18.15",
     "motion": "14.9.0",
     "react": "19.3.1",
