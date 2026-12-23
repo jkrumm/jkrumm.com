@@ -45,8 +45,7 @@ import { siteNavItems } from '@/data/profile';
       <section class="prose">
         <h2>Privacy</h2>
         <p>
-          This site is static — there are no accounts, no cookies, and nothing tracks you across
-          visits.
+          This site is static: no accounts, no cookies, and nothing that tracks you across visits.
         </p>
         <p>
           Traffic is measured with a self-hosted <a href="https://umami.is" target="_blank" rel="noopener"
@@ -55,11 +54,11 @@ import { siteNavItems } from '@/data/profile';
           and reports only aggregated numbers (pages, referrers, rough location by country).
         </p>
         <p>
-          Pages are served through Cloudflare's edge from a server in Germany.
+          Cloudflare hosts the pages and serves them from its network.
         </p>
         <p>
-          The contact form, when it's wired up, and any email you send to {identity.email} are used
-          only to reply to you — nothing is shared, sold, or kept beyond what's needed to answer.
+          Messages from the contact form and emails to {identity.email} are used only to reply to
+          you. Nothing is shared, sold, or kept beyond what's needed to answer.
         </p>
         <p>
           For any privacy request, email <a href={`mailto:${identity.email}`}>{identity.email}</a>.
