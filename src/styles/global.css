@@ -70,7 +70,7 @@
   --accent-fill: var(--basalt-brand-fill);
   --on-accent: var(--basalt-on-brand);
 
-  /* Status: the diagrams' only (diagram.css) */
+  /* Status: pictures only (diagram.css, ProjectScene.astro) */
   --status-success: var(--basalt-good);
 
   /* Charts: four categorical series */
@@ -457,7 +457,7 @@ html.theme-anim *::after {
 }
 
 /* ============================================================================
-   Articles are basalt's `Prose` (ArticleLayout). Only what keeps them in the
+   Long text (ArticleLayout, the imprint) is basalt's `Prose`. Only what keeps it in the
    site's document is here: headings and <strong> take --ink over body --ink-2,
    and headings stay on the size ladder, under the article's title.
    ========================================================================== */

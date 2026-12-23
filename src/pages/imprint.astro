@@ -5,6 +5,7 @@
  * the rail's Home link and site nav are the way around now, so this page
  * carries no back-link or header component of its own.
  */
+import { Prose } from 'basalt-ui/static';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/chrome/Sidebar.astro';
 import { SITE } from '@/consts';
@@ -25,44 +26,48 @@ import { siteNavItems } from '@/data/profile';
         <h1 class="head__title">Imprint &amp; privacy</h1>
       </header>
 
-      <section class="prose">
-        <h2>Imprint</h2>
-        <p>
-          {identity.name}<br />
-          {identity.location}
-        </p>
-        <p>
-          Email: <a href={`mailto:${identity.email}`}>{identity.email}</a>
-        </p>
-        {
-          /* §5 DDG (Diensteanbieter-Kennzeichnungs-Gesetz, formerly §5 TMG) normally
-             requires a ladungsfähige Anschrift (a postal address capable of service of
-             process) here. Deliberately omitted — owner's decision — a street address
-             would go in this section. */
-        }
+      <section>
+        <Prose measure={false}>
+          <h2>Imprint</h2>
+          <p>
+            {identity.name}<br />
+            {identity.location}
+          </p>
+          <p>
+            Email: <a href={`mailto:${identity.email}`}>{identity.email}</a>
+          </p>
+          {
+            /* §5 DDG (Diensteanbieter-Kennzeichnungs-Gesetz, formerly §5 TMG) normally
+               requires a ladungsfähige Anschrift (a postal address capable of service of
+               process) here. Deliberately omitted — owner's decision — a street address
+               would go in this section. */
+          }
+        </Prose>
       </section>
 
-      <section class="prose">
-        <h2>Privacy</h2>
-        <p>
-          This site is static: no accounts, no cookies, and nothing that tracks you across visits.
-        </p>
-        <p>
-          Traffic is measured with a self-hosted <a href="https://umami.is" target="_blank" rel="noopener"
-            >Umami</a
-          > instance: it's cookieless, doesn't collect personal data, doesn't store IP addresses,
-          and reports only aggregated numbers (pages, referrers, rough location by country).
-        </p>
-        <p>
-          Cloudflare hosts the pages and serves them from its network.
-        </p>
-        <p>
-          Messages from the contact form and emails to {identity.email} are used only to reply to
-          you. Nothing is shared, sold, or kept beyond what's needed to answer.
-        </p>
-        <p>
-          For any privacy request, email <a href={`mailto:${identity.email}`}>{identity.email}</a>.
-        </p>
+      <section>
+        <Prose measure={false}>
+          <h2>Privacy</h2>
+          <p>
+            This site is static: no accounts, no cookies, and nothing that tracks you across visits.
+          </p>
+          <p>
+            Traffic is measured with a self-hosted <a href="https://umami.is" target="_blank" rel="noopener"
+              >Umami</a
+            > instance: it's cookieless, doesn't collect personal data, doesn't store IP addresses,
+            and reports only aggregated numbers (pages, referrers, rough location by country).
+          </p>
+          <p>
+            Cloudflare hosts the pages and serves them from its network.
+          </p>
+          <p>
+            Messages from the contact form and emails to {identity.email} are used only to reply to
+            you. Nothing is shared, sold, or kept beyond what's needed to answer.
+          </p>
+          <p>
+            For any privacy request, email <a href={`mailto:${identity.email}`}>{identity.email}</a>.
+          </p>
+        </Prose>
       </section>
     </main>
   </div>
