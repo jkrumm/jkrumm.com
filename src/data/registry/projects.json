@@ -442,7 +442,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.48.0"
+    "release": "3.50.0"
   },
   {
     "id": "software-factory",
@@ -471,7 +471,7 @@
     "usedBy": [],
     "facts": [
       "One developer built and runs it, and it builds itself through its own Issues.",
-      "From 22 to 29 November 2026: 577 Issues filed, 583 closed, median 63 minutes.",
+      "From 23 November to 23 December 2026: 6,820 Issues filed, 6,841 closed, median 110 minutes.",
       "It needs an always-on host and at least one Claude Code account.",
       "MIT licensed; no support promised."
     ],
