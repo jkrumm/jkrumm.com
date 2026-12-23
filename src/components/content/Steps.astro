@@ -1,10 +1,9 @@
 ---
 /**
  * Wraps a markdown ordered list into a numbered-steps layout — hanging mono
- * numerals, no connecting rule and no ringed bullet. The step reads as a step
- * because the numeral is data-typed and the ink drops to --faint; spacing does
- * the rest. The slot is a plain markdown `<ol>`, which scoped `<style>` cannot
- * reach directly, so it's styled via `:global()` selectors.
+ * numerals, no connecting rule and no ringed bullet. The slot is a plain markdown
+ * `<ol>`, which scoped `<style>` cannot reach directly, so it is styled via
+ * `:global()` selectors, over basalt's prose list.
  */
 ---
 
@@ -13,9 +12,13 @@
 </div>
 
 <style>
+  .steps {
+    margin-block-start: calc(var(--basalt-space) * 4);
+  }
+
   .steps :global(ol) {
     list-style: none;
-    margin: 0 !important;
+    margin: 0;
     padding: 0;
     counter-reset: steps;
   }
@@ -23,23 +26,24 @@
   .steps :global(li) {
     position: relative;
     counter-increment: steps;
-    margin: 0 !important;
-    padding: 0 0 1.6em 2.6em;
+    margin: 0;
+    padding-block-end: calc(var(--basalt-space) * 6);
+    padding-inline-start: calc(var(--basalt-space) * 10);
   }
 
   .steps :global(li:last-child) {
-    padding-bottom: 0;
+    padding-block-end: 0;
   }
 
   .steps :global(li::before) {
     content: counter(steps, decimal-leading-zero);
     position: absolute;
     top: 0;
-    left: 0;
-    font-family: var(--mono);
-    font-size: 0.85em;
+    inset-inline-start: 0;
+    font-family: var(--basalt-font-mono);
+    font-size: var(--basalt-text-sm);
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'zero' 0;
-    color: var(--faint);
+    color: var(--basalt-ink-muted);
   }
 </style>

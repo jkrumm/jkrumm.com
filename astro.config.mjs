@@ -1,9 +1,8 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
-import expressiveCode from 'astro-expressive-code'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
-import { basaltAstro } from 'basalt-ui/astro'
+import { basaltAstro, basaltShiki } from 'basalt-ui/astro'
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,39 +32,14 @@ export default defineConfig({
     },
   },
 
+  // Code fences: Astro's own Shiki, coloured by the scheme through basalt's prose sheet.
+  markdown: { shikiConfig: basaltShiki },
+
   integrations: [
     react(),
     // Tailwind, basalt's sheet and faces, and the scheme boot script. The site keeps its own scheme key.
     // `crawl` writes robots.txt; llms.txt is the site's own page.
     basaltAstro({ scheme: { key: 'jk-theme' }, crawl: {} }),
-    // Must run before mdx() so MDX code blocks are also processed.
-    expressiveCode({
-      themes: ['github-light', 'github-dark'],
-      // Rename themes to 'light'/'dark' so the default `themeCssSelector`
-      // (`[data-theme='${theme.name}']`) matches this site's [data-theme]
-      // convention on <html>, set by the runtime theme script.
-      customizeTheme(theme) {
-        theme.name = theme.type
-      },
-      // Bound to the site's live tokens so code blocks follow the theme for
-      // free. `--line` was retired with the bento — a code block is a surface
-      // with a ring, not a bordered box, so the border is transparent and the
-      // edge comes from `--shadow-ring` on `.expressive-code` (global.css).
-      styleOverrides: {
-        borderRadius: '8px',
-        borderColor: 'transparent',
-        codeBackground: 'var(--panel)',
-        codeFontFamily: 'var(--mono)',
-        codeFontSize: '13px',
-        uiFontFamily: 'var(--mono)',
-        frames: {
-          editorTabBarBackground: 'var(--panel)',
-          editorActiveTabBackground: 'var(--panel)',
-          editorBackground: 'var(--panel)',
-          terminalBackground: 'var(--panel)',
-        },
-      },
-    }),
     mdx(),
     sitemap(),
   ],

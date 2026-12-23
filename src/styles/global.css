@@ -40,12 +40,8 @@
                        colour in both schemes (a fill is squeezed from both
                        sides), always paired with --on-accent.
      --on-accent       Label on an accent FILL. White in both schemes.
-   STATUS — the Callout LABEL only. There is no tinted status fill anywhere on
-   the site; a callout is a --panel surface with a ring, like a code block.
-     --status-success / --status-warning / --status-error
    CHARTS
-     --chart-1..4      Categorical series. Baked into build-time SVG by
-                       src/utils/chart-palette.ts, not read at runtime.
+     --chart-1..4      Categorical series (the home page's day charts).
    ========================================================================== */
 :root {
   color-scheme: light;
@@ -74,14 +70,10 @@
   --accent-fill: var(--basalt-brand-fill);
   --on-accent: var(--basalt-on-brand);
 
-  /* Status */
+  /* Status: the diagrams' only (diagram.css) */
   --status-success: var(--basalt-good);
-  --status-warning: var(--basalt-warn);
-  --status-error: var(--basalt-bad);
 
-  /* Charts: four categorical series. Observable Plot renders at build time and
-     cannot read a custom property: src/utils/chart-palette.ts hands it
-     sentinels and rewrites them to these names. */
+  /* Charts: four categorical series */
   --chart-1: var(--basalt-chart-1);
   --chart-2: var(--basalt-line);
   --chart-3: var(--basalt-chart-2);
@@ -158,73 +150,87 @@
 }
 
 /* ============================================================================
-   Reset — borderlessness is ENFORCED here, not left to discipline. `border: 0
+   Reset (in `base`, so basalt's layered prose and parts can set their own lines,
+   markers and margins) — borderlessness is ENFORCED here, not left to discipline. `border: 0
    solid` means a border needs an explicit width to exist, so the bento reflex
    can't grow back by accident. The heading scale is killed for the same reason:
    every heading opts back into a size and weight for its role.
    ========================================================================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  border: 0 solid;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
 
-html {
-  scrollbar-gutter: stable;
-  scroll-behavior: smooth;
-  /* Anchored sections clear the top of the viewport by one block step. */
-  scroll-padding-top: var(--space-block);
-}
-
-@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    /* Anchored sections clear the top of the viewport by one block step. */
+    scroll-padding-top: var(--space-block);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: var(--text-md);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: var(--accent-glow);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
   }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink-2);
-  font-family: var(--sans);
-  font-size: var(--text-md);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  -webkit-tap-highlight-color: var(--accent-glow);
-}
-
+/* basalt's sheet condenses every heading; a heading here keeps the width of its place. Outside `base`
+   on purpose, so it outranks that rule. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin: 0;
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-p {
-  margin: 0;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
+  font-stretch: inherit;
 }
 
 /* Every number in the site aligns in a column without needing a table. */
@@ -451,196 +457,23 @@ html.theme-anim *::after {
 }
 
 /* ============================================================================
-   Prose — the long-form reading surface (guide/blog articles).
-
-   Same law as the rest of the site: body is --ink-2 and only headings and
-   <strong> are promoted to --ink; the size ceiling holds at 20px. Reading gets
-   more leading (1.75) and a wider measure than the homepage rows.
+   Articles are basalt's `Prose` (ArticleLayout). Only what keeps them in the
+   site's document is here: headings and <strong> take --ink over body --ink-2,
+   and headings stay on the size ladder, under the article's title.
    ========================================================================== */
-.prose {
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink-2);
-}
-
-.prose > * + * {
-  margin-top: 1.35em;
-}
-
-.prose h2,
-.prose h3,
-.prose h4 {
-  font-family: var(--display);
+.basalt-prose :is(h2, h3, h4, strong) {
   color: var(--ink);
-  /* Normal width, not the site-wide 88% condensed stretch (--basalt-font-
-     head-stretch, inherited from body) — at reading size the condensed cut reads
-     tight and cramped, not "big". A hair of positive tracking plus a slightly
-     taller line-height gives the same big weight room to breathe. */
+}
+
+.basalt-prose :is(h2, h3, h4) {
   font-stretch: 100%;
-  letter-spacing: 0.002em;
-  line-height: 1.4;
 }
 
-.prose h2 {
-  margin-top: 2.4em;
+.basalt-prose h2 {
   font-size: var(--text-lg);
-  font-weight: var(--w-strong);
 }
 
-.prose h3 {
-  margin-top: 2em;
+.basalt-prose h3,
+.basalt-prose h4 {
   font-size: var(--text-md);
-  font-weight: var(--w-strong);
-}
-
-.prose h4 {
-  margin-top: 1.6em;
-  font-size: var(--text-md);
-  font-weight: var(--w-med);
-  color: var(--muted);
-}
-
-.prose strong {
-  color: var(--ink);
-  font-weight: var(--w-med);
-}
-
-.prose a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: text-decoration-color var(--dur-hover) ease;
-}
-
-.prose a:hover,
-.prose a:focus-visible {
-  text-decoration-color: var(--accent);
-}
-
-/* A quote is set by measure and ink, not by a rule. */
-.prose blockquote {
-  margin: 2em 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 1.05em;
-  line-height: 1.6;
-  max-width: 32em;
-}
-
-.prose code {
-  font-family: var(--mono);
-  font-size: 0.87em;
-  background: var(--panel);
-  border-radius: 4px;
-  padding: 0.15em 0.4em;
-  box-shadow: var(--shadow-ring);
-}
-
-.prose pre code {
-  background: none;
-  padding: 0;
-  box-shadow: none;
-}
-
-/* Expressive Code blocks are surfaces, not bordered boxes — the edge is the
-   same ring every other object on the site uses. EC's own border is set to
-   transparent in astro.config.mjs so the two can't fight. */
-.prose .expressive-code .frame {
-  border-radius: 8px;
-  box-shadow: var(--shadow-ring);
-}
-
-.prose ul,
-.prose ol {
-  padding-left: 1.3em;
-  list-style: disc;
-}
-
-.prose ol {
-  list-style: decimal;
-}
-
-.prose li::marker {
-  color: var(--faint);
-}
-
-.prose li + li {
-  margin-top: 0.45em;
-}
-
-/* The one place a rule earns its keep in prose: a deliberate section break. */
-.prose hr {
-  margin: 3em auto;
-  width: 64px;
-  border-top: 1px solid var(--divider);
-}
-
-.prose img {
-  border-radius: 8px;
-  box-shadow: var(--shadow-ring);
-}
-
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.94em;
-}
-
-.prose th {
-  font-family: var(--mono);
-  font-size: 0.8em;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
-  font-weight: var(--w-body);
-  text-align: left;
-  padding: 0.5em 0.8em;
-}
-
-.prose td {
-  padding: 0.5em 0.8em;
-  border-top: 1px solid var(--divider);
-}
-
-/* GFM footnotes (Sätteri default pipeline) */
-.prose sup a[data-footnote-ref] {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: var(--w-med);
-}
-
-.prose .footnotes {
-  margin-top: 3em;
-  padding-top: 1.5em;
-  border-top: 1px solid var(--divider);
-  font-size: 0.88em;
-  color: var(--muted);
-}
-
-.prose .footnotes h2 {
-  font-family: var(--mono);
-  font-size: 0.8em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faint);
-  font-weight: var(--w-body);
-  margin-top: 0;
-  margin-bottom: 1em;
-}
-
-.prose .footnotes ol {
-  padding-left: 1.2em;
-}
-
-.prose .footnotes li {
-  margin-top: 0.5em;
-}
-
-.prose .footnotes a[data-footnote-backref] {
-  color: var(--accent);
-  text-decoration: none;
-  margin-left: 0.3em;
 }

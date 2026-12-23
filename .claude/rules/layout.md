@@ -47,10 +47,10 @@ Invariants, in force order:
   year group of the blog index (`RowList.astro`) and the footer top edge
   (`SiteFooter.astro`). A third is a bug. Not "just for the TOC", not "just for
   the prev/next cards".
-  The budget governs layout and chrome, **not `.prose`**. A reading surface may
+  The budget governs layout and chrome, **not `.basalt-prose`**. A reading surface may
   rule a table, an `<hr>` and the footnotes block, because there the line is
   carrying document semantics rather than faking structure. That exemption stops
-  at `.prose` — it is not a doorway back to bordered components.
+  at `.basalt-prose` — it is not a doorway back to bordered components.
 - **Ring, not border**, where an object genuinely needs an edge (media, code
   blocks, the avatar): `box-shadow: var(--shadow-ring)`. The token is inset in
   dark and outset in light — use it, never hand-write the shadow.
@@ -85,7 +85,7 @@ Invariants, in force order:
   of its visual gap, so those lists set `gap: calc(<token> - 2 * <plate-y>)`;
   the token is what you SEE, not what's in the `gap` declaration.
 - **Accent budget: 3 places** in the chrome — the active-nav dot, `:focus-visible`,
-  `::selection`. Plus links inside `.prose`, and pictures: charts, project scenes, diagrams
+  `::selection`. Plus links inside `.basalt-prose`, and pictures: charts, project scenes, diagrams
   and the timeline use colour because there it carries meaning. No accent chrome, no accent
   borders, and **no accent fills** — the Send button and the theme toggle's
   selected segment are monochrome (inverted ink / the ink ramp) precisely

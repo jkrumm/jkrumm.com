@@ -1857,3 +1857,8 @@ Entry format:
 
 - basalt-ui's sheet ships a `.reveal` utility of its own (a CSS scroll-driven entrance), so an element with the site's
   old class got both animations. The class is `.appear` now; older entries above still say `.reveal`.
+
+## 2026-12-23: article code and prose come from basalt-ui
+
+- Expressive Code and Observable Plot are gone; the older entries about them are history. A `<Story>` sits inside
+  `.basalt-prose`, whose element rules are layered, so the component's own unlayered styles win.

@@ -21,7 +21,7 @@ const { src, alt, caption, credit } = Astro.props;
       <figcaption class="figure__caption">
         {caption}
         {credit && (
-          <span class="figure__credit">
+          <span>
             {caption ? ' — ' : ''}
             {credit}
           </span>
@@ -32,26 +32,8 @@ const { src, alt, caption, credit } = Astro.props;
 </figure>
 
 <style>
-  .figure {
-    margin: 0;
-  }
-
   .figure img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
+    border-radius: var(--basalt-radius-inset);
     box-shadow: var(--shadow-ring);
-  }
-
-  .figure__caption {
-    margin-top: 0.8em;
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--faint);
-  }
-
-  .figure__credit {
-    color: var(--faint);
   }
 </style>

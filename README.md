@@ -57,7 +57,7 @@ src/
   components/
     primitives/             # Section · RowList · DayChart
     chrome/                 # Sidebar · WipGate · SiteFooter · ThemeToggle
-    content/                # MDX blocks: Figure · Callout · Chart · Steps · Table · …
+    content/                # MDX map: basalt's static parts + Figure · PullQuote · Steps · Story
     seo/                    # BaseHead · JsonLd
     sections/               # Projects · Experience · Writing · Contact
   pages/                    # index · guide/* · blog/* · resume · photos

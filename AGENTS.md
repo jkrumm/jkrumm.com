@@ -12,6 +12,9 @@ live here.
   Contact form's fetch submit to email-gateway), `home.ts` (home page: the day charts'
   cursor, the open project's panel), `story.ts` (articles with a scroll diagram) and
   `analytics.ts` (measurement — Umami events, see Analytics below).
+  Articles are basalt's `Prose` with its MDX map (`src/components/content/mdx-components.ts`); code fences are
+  Astro's Shiki (`basaltShiki`), and `basaltAstro()` inlines the copy button's script on the pages that have a block.
+  The site's element reset sits in `@layer base`, so basalt's layered rules win over it.
   basalt-ui's static parts are React components rendered at build time; no page
   hydrates one (no `client:*` directive), so no page ships React.
 - **basalt-ui** (profile `site`): colours, faces and the scheme boot come from it, the layout is the site's own.

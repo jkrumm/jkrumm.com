@@ -19,11 +19,11 @@ dependency for the theming itself.
 
 ## What "done properly" actually means
 
-<Callout type="note">
+<SiteCallout tone="neutral" toneLabel="Note">
   The bar isn't "it has a dark mode." The bar is that a returning dark-mode
   visitor never sees a light frame, a pinned choice always wins over the OS, and
   none of it breaks when Astro soft-swaps the page.
-</Callout>
+</SiteCallout>
 
 <Steps>
 
@@ -74,10 +74,10 @@ module. A plain inline `<script>` is *parser-blocking*: the browser cannot paint
 until it has run. So by the time the first pixel lands, `<html>` already carries
 the right `data-theme`.
 
-<Callout type="warn">
+<SiteCallout tone="warn" toneLabel="Warning">
   It has to sit **before** `<ClientRouter />` in the head. If View Transitions
   initialise first, the snapshot it takes can capture the wrong theme.
-</Callout>
+</SiteCallout>
 
 ### Why `localStorage`, not a cookie
 
@@ -165,10 +165,10 @@ document.addEventListener('astro:after-swap', () => {
 });
 ```
 
-<Callout type="warn">
+<SiteCallout tone="warn" toneLabel="Warning">
   This one is easy to miss because it only shows up when you navigate — a hard
   refresh looks perfect while every in-app link flashes. Test both paths.
-</Callout>
+</SiteCallout>
 
 ## Smooth to switch, instant to load
 
@@ -231,13 +231,13 @@ Two surfaces don't come from your CSS variables and will stay stubbornly light:
   presentation attribute, so those had to be driven through `currentColor` and a
   token instead.
 
-<Callout type="success">
+<SiteCallout tone="good" toneLabel="Success">
   End state: a returning dark-mode visitor gets a dark first paint on a cold load,
   the toggle snaps (never slides) to their choice, switching springs smoothly,
   navigation never flashes, and it all degrades to an honest instant swap under
   reduced motion. No theming dependency — just an inline script, one attribute,
   and a set of tokens.
-</Callout>
+</SiteCallout>
 
 The whole thing is maybe 150 lines across a layout, a stylesheet, and one
 component. Most of that week I mentioned at the top wasn't code — it was noticing

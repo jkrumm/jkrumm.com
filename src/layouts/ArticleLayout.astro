@@ -13,6 +13,7 @@
  * The only scroll-linked effect on the site lives here: a CSS-only reading
  * progress line driven by `animation-timeline: scroll(root block)`, zero JS.
  */
+import { Prose } from 'basalt-ui/static';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/chrome/Sidebar.astro';
 import RowList from '@/components/primitives/RowList.astro';
@@ -146,7 +147,9 @@ const neighbours = [
         }
       </header>
 
-      <slot />
+      <Prose measure={false}>
+        <slot />
+      </Prose>
 
       <footer class="foot">
         {
@@ -275,8 +278,7 @@ const neighbours = [
     font-family: var(--display);
     font-size: var(--text-xl);
     font-weight: var(--w-strong);
-    /* Normal width + a hair of relief, same reasoning as `.prose h2/h3/h4` in
-       global.css — big and open, not condensed. */
+    /* Normal width, like the prose headings (global.css): big and open, not condensed. */
     font-stretch: 100%;
     line-height: 1.3;
     letter-spacing: 0;

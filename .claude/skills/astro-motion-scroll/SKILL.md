@@ -144,7 +144,7 @@ and `scroll-padding-top: var(--space-block)` so anchored sections clear the top.
 - **Mono for data only** — dates, years, versions, stack lines, code. `.mono` and
   `<time>` already carry `tabular-nums` + `'zero' 0`.
 - **Accent budget: 3.** The `aria-current` nav dot, `:focus-visible`,
-  `::selection` — plus links inside `.prose`. Nowhere else.
+  `::selection` — plus links inside `.basalt-prose`. Nowhere else.
 - **One hover vocabulary**, all inside `@media (hover: hover)`: `.plate` (bleed
   plate — negative inline margin equal to the padding, so the hover surface
   extends past the text column and nothing reflows), `.u` (always-on faint
