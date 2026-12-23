@@ -44,7 +44,7 @@ infra/                      # Alchemy stack: Cloudflare Workers (docs/alchemy.md
 src/
   consts.ts                 # identity + SEO source of truth
   data/                     # typed content (edit these, not the layout)
-    profile · experience · projects
+    profile · experience · stack · registry
   content/                  # MDX collections: guide · blog
   styles/global.css         # design tokens, reset, the .shell grid, hover + reveal systems
   scripts/portfolio.ts      # Motion reveals · scroll-spy → sidebar aria-current

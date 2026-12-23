@@ -26,7 +26,7 @@ export const setup: Story = {
   scenes: [
     {
       title: 'Three machines',
-      text: 'I sit at the MacBook, or hold the phone. The Mac mini does the work. The VPS serves the users. Closing the laptop ends a connection and nothing else.',
+      text: 'The MacBook and the phone are what I touch. The Mac mini does the work. The VPS serves the users. Closing the laptop ends a connection and nothing else.',
       at: {
         mac: [14, 120, 136, 110],
         phone: [14, 250, 136, 44],
@@ -88,7 +88,7 @@ export const setup: Story = {
     },
     {
       title: 'And back again',
-      text: 'Production reports back. An alert becomes work, an agent takes it, and the fix travels the same way out. I am not part of that circle.',
+      text: 'Production reports back. An alert becomes work, an agent takes it, and the fix travels the same way out. The circle runs without me.',
       at: {
         mini: [14, 24, 206, 214],
         agents: [32, 88, 170, 56],

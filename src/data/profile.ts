@@ -65,7 +65,7 @@ export const profile = {
   name: 'Johannes Krumm',
   title: 'Tech Lead and Agentic Engineer',
   /** One sentence. The sidebar is a rail, not a bio page. */
-  bio: "I lead a team on the student ERP of Germany's largest university and build a fully autonomous software factory on my own.",
+  bio: "Tech lead of a team on the student ERP of Germany's largest university. Builds a fully autonomous software factory alone, beside the job.",
   /**
    * Sidebar portrait. `null` renders the neutral placeholder tile — swap in a
    * CDN URL (see the `/img` skill) rather than adding a file to `public/`.

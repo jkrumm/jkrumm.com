@@ -14,9 +14,8 @@ Edit typed modules in `src/data/`; the layout doesn't change. Design tokens
 **Career data has one source: `src/data/career/`** (`facts.ts` + generic
 `targets.ts`). The homepage Experience, `/resume`, the
 committed PDF (`public/johannes-krumm-resume.pdf`) and the LinkedIn copy are
-all derived from it; the homepage's project list is the registry
-(`src/data/registry/`, through `ProjectRegistry.astro`) — never hand-edit `experience.ts` / `projects.ts` featured
-rows. Use the **`career` skill** for any résumé, LinkedIn or positioning work.
+all derived from it; the project list on both pages is the registry
+(`src/data/registry/`, through `ProjectRegistry.astro`) — never hand-edit `experience.ts`. Use the **`career` skill** for any résumé, LinkedIn or positioning work.
 After changing anything the `default` target shows, run `bun run resume default`
 and commit the regenerated PDF with it. The print sheet
 (`src/components/resume/ResumeSheet.astro`) is a paper document with its own

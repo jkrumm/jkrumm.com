@@ -52,6 +52,20 @@ function initCharts(signal: AbortSignal): void {
 function initProjects(signal: AbortSignal): void {
   const list = document.querySelector<HTMLElement>('[data-projects]')
   if (!list) return
+
+  // The first project's picture waits until somebody can see it move.
+  list.toggleAttribute('data-waiting', true)
+  const seen = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      list.removeAttribute('data-waiting')
+      seen.disconnect()
+    },
+    { rootMargin: '0px 0px -45% 0px' },
+  )
+  seen.observe(list)
+  signal.addEventListener('abort', () => seen.disconnect())
+
   const beside = window.matchMedia('(min-width: 1081px) and (hover: hover)')
 
   const place = (row: HTMLElement): void => {

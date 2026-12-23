@@ -14,6 +14,7 @@
  * order written here.
  */
 import { byId } from '../registry/read'
+import { stackOf } from '../stack'
 import type { Copy, Education, Pillar, Principle, Project, Role, SkillGroup } from './types'
 
 export const identity = {
@@ -39,7 +40,7 @@ export const pillars: Pillar[] = [
     label: 'Technical leadership',
     text: {
       cv: 'Leads one of five ERP teams, owns three domains, mentored 10+ engineers.',
-      web: 'I lead one of five ERP teams with three domains, and have mentored more than ten engineers.',
+      web: 'One of five ERP teams, three domains. More than ten engineers mentored.',
     },
     tags: ['leadership', 'domain'],
   },
@@ -48,7 +49,7 @@ export const pillars: Pillar[] = [
     label: 'Software architecture',
     text: {
       cv: 'Domain-driven Kafka services, still changeable after five years of new rules.',
-      web: 'I build event-driven, domain-driven services on Kafka that have stayed changeable through five years of new ministry rules.',
+      web: 'Event-driven, domain-driven services on Kafka, still changeable after five years of new ministry rules.',
     },
     tags: ['architecture', 'backend'],
   },
@@ -57,7 +58,7 @@ export const pillars: Pillar[] = [
     label: 'Agentic engineering',
     text: {
       cv: 'A bug agent in production at work, a software factory of his own at home.',
-      web: 'At work, my agent triages production bugs. At home, agents in my software factory build, ship and verify about 200 changes a day.',
+      web: 'At work, an agent triages production bugs. At home, agents build, ship and verify about 200 changes a day.',
     },
     tags: ['agentic'],
   },
@@ -70,7 +71,7 @@ export const principles: Principle[] = [
     lead: 'Simple, never a shortcut',
     text: {
       cv: 'The stable, simple solution that still holds at scale; a shortcut costs later.',
-      web: 'I look for the stable, simple solution that still holds at scale, because a shortcut costs later.',
+      web: 'The stable, simple solution that still holds at scale. A shortcut costs later.',
     },
   },
   {
@@ -78,7 +79,7 @@ export const principles: Principle[] = [
     lead: 'Challenge and teach',
     text: {
       cv: 'Pushes engineers to their best work; strong opinions, changed for a better argument.',
-      web: 'I push engineers to their best work in pairing and review. I hold strong opinions and change them for a better argument.',
+      web: 'Pushes engineers to their best work in pairing and review. Strong opinions, changed for a better argument.',
     },
   },
   {
@@ -86,7 +87,7 @@ export const principles: Principle[] = [
     lead: 'Fast and careful',
     text: {
       cv: 'Fast because monitoring, alerts and automatic triage catch what breaks; no step is skipped.',
-      web: 'I work fast because monitoring, alerts and automatic triage catch what breaks. I skip no step.',
+      web: 'Monitoring, alerts and automatic triage catch what breaks, so work can be fast. No step is skipped.',
     },
   },
   {
@@ -94,7 +95,7 @@ export const principles: Principle[] = [
     lead: 'Agents close the loop',
     text: {
       cv: 'At home, agents triage, fix, review, deploy and verify alone; at work a human signs off.',
-      web: 'At home, agents triage, fix, review, deploy and verify on their own. At work, a human signs off the fix.',
+      web: 'At home, agents triage, fix, review, deploy and verify alone. At work, a human signs off fixes.',
     },
   },
 ]
@@ -108,7 +109,6 @@ export const outside: Copy = {
 /** One line under the "Building in public" label. */
 export const buildingInPublic: Copy = {
   cv: '26,000+ commits in 45+ repositories in the last twelve months: products, infrastructure, agent tooling.',
-  web: 'More than 26,000 commits in over 45 repositories in the last twelve months, across products, infrastructure and agent tooling.',
 }
 
 export const roles: Role[] = [
@@ -123,10 +123,10 @@ export const roles: Role[] = [
       { title: 'Full-Stack Developer', since: '2021-04' },
     ],
     context: {
-      cv: "In-house student ERP of Germany's largest university (~150k students), five teams: NestJS, Kafka, MySQL, Vue, AWS.",
-      web: "Germany's largest university, about 150,000 students, runs on a student ERP that five teams build in-house with NestJS, Kafka, MySQL, Vue and AWS. I lead one of them.",
+      cv: "In-house student ERP of Germany's largest university (~130k students), five teams: NestJS, Kafka, MySQL, Vue, AWS.",
+      web: "Germany's largest university, with about 130,000 students, runs on a student ERP that five teams build in-house with NestJS, Kafka, MySQL, Vue and AWS. Leads one of them.",
       linkedin:
-        "IU runs Germany's largest university (~150k students) on an in-house student ERP built by five teams: NestJS services on Kafka and MySQL, Vue micro-frontends, AWS. I lead one of those teams; we own three domains and five services.",
+        "IU runs Germany's largest university (~130k students) on an in-house student ERP built by five teams: NestJS services on Kafka and MySQL, Vue micro-frontends, AWS. I lead one of those teams; we own three domains and five services.",
     },
     highlights: [
       {
@@ -134,7 +134,7 @@ export const roles: Role[] = [
         lead: 'Core enrolment backend',
         text: {
           cv: 'Technical owner of 3 domains and 5 services; a third of the core backend’s commits.',
-          web: 'For five years I have been the technical owner of three domains and five services, and the first person asked about them. A third of all commits in the core enrolment backend are mine.',
+          web: 'Technical owner of three domains and five services, and the first person asked about them. Wrote a third of all commits in this backend.',
           linkedin:
             'Tech lead of one of the five teams and technical owner of three domains and five services — the person people ask first how they work and why, with the deepest understanding of the business behind them.',
         },
@@ -146,7 +146,7 @@ export const roles: Role[] = [
         lead: 'Ministry rule changes',
         text: {
           cv: 'Turns ministry rule changes into reshaped business processes and the domains that run them.',
-          web: 'When the ministry changes the rules for enrolment and matriculation, I work them out with product managers and architects, reshape the business process and build the domain that runs it.',
+          web: 'Works out new ministry rules for enrolment and matriculation with product managers and architects, reshapes the business process and builds the domain that runs it.',
           linkedin:
             'Technical guide when the ministry changed the rules for enrolment and matriculation: worked them out with product managers and architects over several rounds, improved the business processes around them and built the domain that runs them.',
         },
@@ -158,7 +158,7 @@ export const roles: Role[] = [
         lead: 'Student lifecycle',
         text: {
           cv: 'Leave, programme change, cancellation and contract change, modelled in DDD with domain events.',
-          web: 'Leave of absence, programme change, cancellation and contract change can hit one student at once. I modelled how they interact, in domain-driven design with explicit domain events.',
+          web: 'Leave of absence, programme change, cancellation and contract change can hit one student at once. Modelled how they interact, in domain-driven design with explicit domain events.',
         },
         tags: ['domain', 'architecture', 'backend'],
         rank: 1,
@@ -167,8 +167,8 @@ export const roles: Role[] = [
         id: 'iu-integration',
         lead: 'Kafka and integrations',
         text: {
-          cv: 'Kafka with an outbox; built the SharePoint service, much of the Salesforce bridge.',
-          web: 'Our services talk over Kafka with a transactional outbox and idempotent handlers. I built the SharePoint document service from scratch and large parts of the Salesforce bridge.',
+          cv: 'Kafka with an outbox; built the SharePoint service, parts of the Salesforce bridge.',
+          web: 'The services talk over Kafka with a transactional outbox and idempotent handlers. Built the SharePoint document service from scratch and parts of the Salesforce bridge.',
           linkedin:
             'Event-driven integration on Kafka with a transactional outbox and idempotent handlers; SharePoint through a DAM service I built, Salesforce through the CRM bridge.',
         },
@@ -180,7 +180,7 @@ export const roles: Role[] = [
         lead: 'Rules in the linter',
         text: {
           cv: 'Own ESLint plugin for domain rules, 300+ spec files; Node 20 to 24, NestJS 9 to 11 in one change.',
-          web: 'My own ESLint plugin enforces the domain’s rules, next to more than 300 spec files. I moved the core service from Node 20 to 24 and NestJS 9 to 11 in one change.',
+          web: "A self-written ESLint plugin enforces the domain's rules, next to more than 300 spec files. Moved the core service from Node 20 to 24 and NestJS 9 to 11 in one change.",
         },
         tags: ['backend', 'quality'],
         rank: 2,
@@ -189,8 +189,8 @@ export const roles: Role[] = [
         id: 'iu-improvement',
         lead: 'Monitoring and CI',
         text: {
-          cv: 'Datadog monitoring, runtime upgrades, faster local development, three CI migrations.',
-          web: 'I keep Datadog monitoring, runtimes and local development in shape across our services, through three CI migrations so far.',
+          cv: 'Datadog monitoring, runtime upgrades, CI from Bitbucket to GitLab to GitHub.',
+          web: 'Keeps Datadog monitoring, runtimes and local development in shape across the services. CI has moved from Bitbucket to GitLab to GitHub in that time.',
         },
         tags: ['platform', 'quality'],
         rank: 2,
@@ -200,7 +200,7 @@ export const roles: Role[] = [
         lead: 'Mentoring',
         text: {
           cv: 'Onboarded 10+ engineers; taught them DDD, NestJS and Kafka in pairing, review and refinement.',
-          web: 'I have onboarded more than ten engineers and taught them domain-driven design, NestJS and Kafka in pairing, review and refinement.',
+          web: 'Onboarded more than ten engineers and taught them domain-driven design, NestJS and Kafka in pairing, review and refinement.',
           linkedin:
             'Onboarded more than ten engineers and taught them DDD, NestJS and Kafka — in pairing, in code review and in refinement.',
         },
@@ -212,7 +212,7 @@ export const roles: Role[] = [
         lead: 'Production bug agent',
         text: {
           cv: 'Turns Datadog bugs into root-cause analyses and, after human sign-off, fix merge requests.',
-          web: 'I built and run an agent that groups the production bugs Datadog reports, writes the root-cause analysis and, after a human signs off, opens the merge request with the fix. The team steers it from Teams.',
+          web: 'Built and runs an agent that groups the production bugs Datadog reports, writes the root-cause analysis and, after a human signs off, opens the merge request with the fix. The team steers it from Teams.',
           linkedin:
             'Built and run an agent that watches our core service in Datadog, classifies and groups production bugs, drafts root-cause analyses against the real codebase and — once a human signs off — opens the fix merge request. The team steers it from Teams threads.',
         },
@@ -224,7 +224,7 @@ export const roles: Role[] = [
         lead: 'Agents for the team',
         text: {
           cv: 'Introduced spec-driven Claude Code and seven MCP servers, such as Datadog and Jira.',
-          web: 'I introduced spec-driven development with Claude Code and a workbench of seven MCP servers, including Datadog, Kafka and Jira, so agents debug with the same access as engineers.',
+          web: 'Introduced spec-driven development with Claude Code and a workbench of seven MCP servers, including Datadog, Kafka and Jira, so agents debug with the same access as engineers.',
           linkedin:
             "Built the team's agentic engineering setup: spec-driven Claude Code development and an MCP workbench of seven servers — Datadog, Kafka, the database, Jira, Confluence and more — so agents debug and work on issues with the same monitoring and infrastructure access we have.",
         },
@@ -236,7 +236,7 @@ export const roles: Role[] = [
         lead: 'Vue micro-frontends',
         text: {
           cv: 'Vue micro-frontends for booking and academic profile; built the first statistics view end to end.',
-          web: 'I built Vue micro-frontends for booking and the academic profile, and the first statistics view end to end.',
+          web: 'Booking and the academic profile, plus the first statistics view end to end.',
         },
         tags: ['frontend'],
         rank: 3,
@@ -253,7 +253,7 @@ export const roles: Role[] = [
     positions: [{ title: 'Full-Stack Data Engineer', since: '2018-10' }],
     context: {
       cv: 'Device protection plans sold through retailers. ETL ingestion and analytics: Spring Boot, Informatica, Python, PostgreSQL.',
-      web: 'Protection plans for devices, sold through retailers. I built data ingestion and analytics with Spring Boot, Informatica, Python and PostgreSQL: new retail partners, merchant access, and the device data behind pricing.',
+      web: 'Protection plans for devices, sold through retailers. Built data ingestion and analytics with Spring Boot, Informatica, Python and PostgreSQL: new retail partners, merchant access and the device data behind pricing.',
     },
     highlights: [
       {
@@ -294,7 +294,7 @@ export const roles: Role[] = [
     positions: [{ title: 'Web Developer, part-time', since: '2015-08' }],
     context: {
       cv: 'Web agencies, alongside studies: TYPO3 and PHP sites for clients including dm, SWM and Deloitte.',
-      web: 'Where I started to program for money, beside school and university: TYPO3 and PHP websites for clients including dm, SWM and Deloitte.',
+      web: 'The first paid programming, beside school and university: TYPO3 and PHP websites for clients including dm, SWM and Deloitte.',
     },
     highlights: [],
   },
@@ -310,16 +310,21 @@ export const education: Education[] = [
     end: '2020',
     note: {
       cv: 'Thesis: a Bitcoin payment system in Java that accepts a payment before the first block confirms it.',
-      web: 'For my thesis I built a Bitcoin payment system in Java and Spring Boot. It follows the blockchain, manages a wallet and accepts a payment before the first block confirms it, so nobody waits at the till.',
+      web: 'The thesis is a Bitcoin payment system in Java and Spring Boot. It follows the blockchain, manages a wallet and accepts a payment before the first block confirms it, so nobody waits at the till.',
     },
     href: 'https://github.com/jkrumm/btc-payment-system',
   },
 ]
 
-/** Name, link and web texts are the registry's; a CV wording and the tech stack are written here. */
+const cvStack = (id: string): string[] =>
+  stackOf(id)
+    .slice(0, 3)
+    .map((tech) => tech.name)
+
+/** Name and link are the registry's, the technologies stack.ts's; the CV wording is written here. */
 function registered(
   id: string,
-  own: { cv: string } & Pick<Project, 'year' | 'stack' | 'tags' | 'rank'>,
+  own: { cv: string } & Pick<Project, 'year' | 'tags' | 'rank'>,
 ): Project {
   const project = byId(id)
   const href = project?.site ?? project?.repo
@@ -330,37 +335,33 @@ function registered(
     id,
     name: project.title,
     href,
-    details: project.text,
+    stack: cvStack(id),
     ...rest,
-    text: { cv, web: project.line },
+    text: { cv },
   }
 }
 
 export const projects: Project[] = [
   registered('software-factory', {
     year: '2026',
-    stack: ['Claude Code', 'Bun', 'Postgres'],
     cv: 'A person plans and decides; agents build, review, deploy and verify about 200 changes a day.',
     tags: ['agentic', 'platform', 'architecture'],
     rank: 1,
   }),
   registered('basalt-ui', {
     year: '2026',
-    stack: ['React', 'Base UI', 'Tailwind'],
     cv: 'Beta UI framework that agents build with: charts, app shell, forms, tables on Base UI and Tailwind 4.',
     tags: ['frontend', 'agentic'],
     rank: 1,
   }),
   registered('free-planning-poker', {
     year: '2023',
-    stack: ['Next.js', 'WebSocket', 'Postgres'],
     cv: 'Free, open-source, real-time planning poker for agile teams, with no sign-up.',
     tags: ['frontend', 'backend'],
     rank: 1,
   }),
   registered('rollhook', {
     year: '2026',
-    stack: ['Go', 'TypeScript', 'Docker Compose'],
     cv: 'Zero-downtime rolling deploys for Docker Compose: the old container stops only once the new one is healthy.',
     tags: ['platform'],
     rank: 2,
@@ -371,12 +372,10 @@ export const projects: Project[] = [
     name: 'WeatherOrb',
     href: 'https://weatherorb.com',
     year: '2026',
-    stack: ['Python', 'TypeScript', 'WebGL'],
+    stack: cvStack('weatherorb'),
     text: {
       cv: "One forecast for sky and sea, blended from many weather services' models; still being built.",
     },
-    details:
-      'Built because Windy shows you the models and leaves the judging to you. WeatherOrb blends the models of many weather services into one value per place and hour.',
     tags: ['backend', 'frontend'],
     rank: 3,
   },

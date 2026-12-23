@@ -7,8 +7,8 @@ export const SITE = {
   title: 'Johannes Krumm — Tech Lead, Software Architecture & Agentic Engineering',
   tagline: 'Tech Lead · Software Architecture · Agentic Engineering',
   description:
-    'Johannes Krumm, tech lead in Munich. I lead a team on the student ERP of ' +
-    "Germany's largest university and build a fully autonomous software factory " +
+    'Johannes Krumm, tech lead in Munich: a team on the student ERP of ' +
+    "Germany's largest university, and a fully autonomous software factory " +
     'that ships about 200 changes a day.',
   /** Production origin. Local dev is served under https://jkrumm.test. */
   url: 'https://jkrumm.com',

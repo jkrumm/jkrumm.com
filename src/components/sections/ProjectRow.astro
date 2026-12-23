@@ -1,7 +1,7 @@
 ---
 /**
  * One project of the home page's list: a dense row (name, what it is, one fact
- * on the right) and its panel (picture, text, facts, links).
+ * on the right) and its panel (picture, text, technologies, facts, links).
  *
  * With room beside the list the panel opens there, level with the row, while
  * the rows around it stay readable: src/scripts/home.ts marks the row
@@ -9,7 +9,9 @@
  * on touch, the same panel opens under the row by its button.
  */
 import { byId, type Project } from '@/data/registry/read';
+import TechName from '@/components/primitives/TechName.astro';
 import ProjectScene from '@/components/sections/ProjectScene.astro';
+import { stackOf } from '@/data/stack';
 
 interface Props {
   project: Project;
@@ -30,6 +32,7 @@ const links = [
   { label: 'Code', href: project.repo },
   { label: 'Docs', href: project.docs },
 ].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
+const stack = stackOf(project.id);
 const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
 ---
 
@@ -50,6 +53,17 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
     <div class="words">
       <p class="panel-name" aria-hidden="true">{project.title}</p>
       <p>{project.text}</p>
+      {
+        stack.length > 0 && (
+          <ul class="stack" aria-label="Built on">
+            {stack.map((tech) => (
+              <li>
+                <TechName {...tech} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <ul class="facts">
         {project.facts.slice(0, 3).map((fact) => <li>{fact}</li>)}
       </ul>
@@ -65,7 +79,7 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
       </p>
       {
         builtWith.length > 0 && (
-          <p class="built">Built with {builtWith.map((p) => p.title).join(' and ')}</p>
+          <p class="built">Uses {builtWith.map((p) => p.title).join(' and ')}</p>
         )
       }
     </div>
@@ -146,6 +160,14 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
     color: var(--ink);
   }
 
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    list-style: none;
+    color: var(--ink);
+  }
+
   .facts {
     display: grid;
     gap: 5px;
@@ -171,7 +193,7 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
     overflow: hidden;
   }
 
-  .panel :global(svg) {
+  .panel :global(.scene) {
     background: var(--panel-hover);
   }
 

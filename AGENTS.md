@@ -75,17 +75,23 @@ top down); the home page, llms.txt and the GitHub profile all follow that order.
 no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
 (`JsonLd.astro`, `jsonLd="project"`) from the entry's own fields and nothing else.
 
+## Texts
+
+No sentence on the site starts with "I" (his rule; `scripts/copy.test.ts` checks it). `/resume`
+is the home page's layout and components with every highlight; only its About is its own.
+What a project is built on: `src/data/stack.ts`, shown in its panel, on its page and in the CV.
+
 ## Numbers and diagrams
 
 The home page's numbers are two committed snapshots, never typed: `bun run figures`
-(`src/data/figures.json`: contributions, merged pull requests, what the factory shipped; on
-the mini, with `gh` and `factory`) and `ARGO_TOKEN=… bun run activity`
-(`token-activity.json`). Both write totals only: some of the counted work is in private
+(`src/data/figures.json`: contributions, merged pull requests, what the factory shipped) and
+`bun run activity` (`token-activity.json`; cache reads count, as in ccusage). Both run on the
+mini, with `gh`, `factory` and `argo`, and write totals only: some of the counted work is in private
 repositories, so no project name goes in.
 
 A diagram is one spec in `src/diagrams/` (`story.ts` explains it). `<Story id="…" />` in an
 article moves it with the scroll; `bun run diagrams` writes every scene to
-`public/diagrams/` as light and dark SVG for READMEs. Change the spec, run it, commit both.
+`public/diagrams/` as light and dark SVG for READMEs, without motion. Change the spec, run it, commit both.
 
 ## Generated registry
 

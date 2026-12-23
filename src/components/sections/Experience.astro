@@ -4,22 +4,18 @@
  * in it readable at once. Nothing is folded: the text is short enough.
  *
  * All of it is DERIVED from the career fact base (src/data/career/facts.ts) in
- * fact-base order. /resume reuses this component and hides what it shows itself.
+ * fact-base order. /resume is the same component with every highlight.
  */
 import Section from '@/components/primitives/Section.astro';
 import Timeline from '@/components/sections/Timeline.astro';
 import { education, resumeHref, roles } from '@/data/experience';
 
 interface Props {
-  /** /resume omits the link to itself. */
-  showAction?: boolean;
-  /** /resume has an Education section of its own. */
-  showEducation?: boolean;
-  /** The home page: the strip, and of each employer only what BRIEF names. */
+  /** The home page: of the IU role only what BRIEF names, and the way to the rest. */
   brief?: boolean;
 }
 
-const { showAction = true, showEducation = true, brief = false } = Astro.props;
+const { brief = false } = Astro.props;
 
 /** What the home page shows of the IU role, in this order. The other roles say it in their context line. */
 const BRIEF = [
@@ -43,10 +39,10 @@ const shown = roles.map((role) =>
 <Section
   id="experience"
   label="Experience"
-  actionLabel={showAction ? 'Résumé →' : undefined}
-  actionHref={showAction ? resumeHref : undefined}
+  actionLabel={brief ? 'Résumé →' : undefined}
+  actionHref={brief ? resumeHref : undefined}
 >
-  {brief && <Timeline />}
+  <Timeline />
 
   <ol class="roles">
     {
@@ -84,8 +80,7 @@ const shown = roles.map((role) =>
       ))
     }
     {
-      showEducation &&
-        education.map((item) => (
+      education.map((item) => (
           <li class="entry reveal">
             <div class="when">
               <span class="period mono">{item.period}</span>

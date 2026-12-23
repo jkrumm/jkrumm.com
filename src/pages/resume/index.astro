@@ -1,298 +1,146 @@
 ---
 /**
- * The web résumé — a sibling of the homepage, not a bespoke template. Same
- * `.shell` + `Sidebar` rail and the SAME section components the homepage uses
- * (Experience, Skills), reused via props rather than re-implemented. The rail's
- * `sections` are the résumé's own anchors (About, Experience, Projects, Skills,
- * Education). About, Education and this Projects list are only here: the
- * homepage lists the project registry.
+ * The web résumé: the home page's layout and its own components (Experience,
+ * ProjectRegistry, Skills), so the two cannot drift. Only About is written here.
  *
  * Copy is the `default` target's `web` channel, via getTarget/pick/
- * resolveResume — the same fact base the PDF and the homepage's Experience draw from.
+ * resolveResume, from the fact base the PDF draws from too.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/chrome/Sidebar.astro';
 import SiteFooter from '@/components/chrome/SiteFooter.astro';
-import Section from '@/components/primitives/Section.astro';
 import Experience from '@/components/sections/Experience.astro';
-import Projects from '@/components/sections/Projects.astro';
+import ProjectRegistry from '@/components/sections/ProjectRegistry.astro';
 import Skills from '@/components/sections/Skills.astro';
 import { SITE } from '@/consts';
-import { education } from '@/data/experience';
-import { buildingInPublic, outside, resumePdf } from '@/data/career/facts';
+import { outside, resumePdf } from '@/data/career/facts';
 import { getTarget, pick, resolveResume } from '@/data/career/resolve';
 
-const { identity, target, pillars, principles } = resolveResume(getTarget('default'));
+const { target, principles } = resolveResume(getTarget('default'));
 
 const resumeSections = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
 ];
 ---
 
 <BaseLayout
   title={`Résumé — ${SITE.name}`}
-  description={`${identity.name} — ${target.headline}. ${pick(target.summary, 'web').split('. ')[0]}.`}
+  description={SITE.description}
   ogType="profile"
   jsonLd="page"
 >
-  <div class="shell resume-shell">
-    <Sidebar sections={resumeSections} bio={false}>
-      <a slot="foot" class="u" href={resumePdf} target="_blank">
-        Open PDF
-      </a>
-    </Sidebar>
+  <div class="shell overview">
+    <Sidebar sections={resumeSections} bio={false} />
 
     <main class="stack">
-      <header class="masthead">
-        <p class="masthead__eyebrow mono">Résumé</p>
-        <h1 class="masthead__title">{identity.name}</h1>
-        <p class="masthead__intro">{target.headline}</p>
-        <p class="masthead__actions">
-          <a class="u" href={resumePdf} target="_blank">Open PDF</a>
-          <span class="faint">·</span>
-          <span class="faint">one page, A4</span>
-        </p>
-      </header>
-
-      <Section id="about" label="About">
-        <p class="summary reveal">{pick(target.summary, 'web')}</p>
-
-        <ul class="pillars reveal" data-delay="60">
+      <section id="about" class="about" data-section>
+        <header class="intro">
+          <h1 class="statement">{target.headline}</h1>
+          <p class="summary">{pick(target.summary, 'web')}</p>
+          <p class="actions">
+            <a class="u" href={resumePdf} target="_blank">Open PDF</a>
+            <span>one page, A4</span>
+          </p>
+        </header>
+        <ul class="principles">
           {
-            pillars.map((pillar) => (
+            principles.map((principle) => (
               <li>
-                <h3 class="pillar-label">{pillar.label}</h3>
-                <p>{pick(pillar.text, 'web')}</p>
+                <strong>{principle.lead}</strong>
+                {pick(principle.text, 'web')}
               </li>
             ))
           }
         </ul>
+        <p class="outside">Outside work: {pick(outside, 'web').replace(/^P/, 'p')}</p>
+      </section>
 
-        <div class="principles reveal" data-delay="120">
-          <h3 class="principles-label">How I work</h3>
-          <ul class="principles-list">
-            {
-              principles.map((principle) => (
-                <li>
-                  <strong>{principle.lead}.</strong> {pick(principle.text, 'web')}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </Section>
-
-      <Experience showAction={false} showEducation={false} />
-
-      <Projects intro={pick(buildingInPublic, 'web')} />
-
+      <Experience />
+      <ProjectRegistry />
       <Skills />
-
-      <Section id="education" label="Education">
-        <ol class="edu-list">
-          {
-            education.map((item) => (
-              <li class="edu-entry">
-                <span class="when mono">{item.period}</span>
-                <div class="what">
-                  <h3 class="degree">{item.degree}</h3>
-                  <p class="institution">{item.institution}</p>
-                  {item.note && (
-                    <p class="institution">
-                      {item.note}{' '}
-                      {item.href && (
-                        <a class="u ext" href={item.href} target="_blank" rel="noopener">Code</a>
-                      )}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))
-          }
-          <li class="edu-entry">
-            <span class="when">Outside work</span>
-            <p class="outside">{pick(outside, 'web')}</p>
-          </li>
-        </ol>
-      </Section>
     </main>
 
     <SiteFooter />
   </div>
 </BaseLayout>
 
+<script>
+  import '../../scripts/home.ts';
+</script>
+
 <style>
-  ul,
-  ol {
-    list-style: none;
-  }
-
-  .resume-shell {
-    padding-block: 64px var(--space-section);
-  }
-
-  /* Same masthead grammar as IndexLayout/StubLayout — a quiet eyebrow, no
-     bespoke title block. */
-  .masthead {
-    display: grid;
-    gap: var(--space-row);
-  }
-
-  .masthead__eyebrow {
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-
-  .masthead__title {
-    font-family: var(--display);
-    font-size: var(--text-xl);
-    font-weight: var(--w-strong);
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .masthead__intro {
-    color: var(--muted);
-  }
-
-  .masthead__actions {
-    margin-top: var(--space-row);
-    display: flex;
-    gap: var(--space-row);
-    font-size: var(--text-sm);
-  }
-
-  .faint {
-    color: var(--faint);
-  }
-
-  .summary {
-    color: var(--ink-2);
-    max-width: 64ch;
-    text-wrap: pretty;
-  }
-
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-block);
-  }
-
-  .pillars li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-row);
-  }
-
-  .pillar-label {
-    font-family: var(--display);
-    font-size: var(--text-sm);
-    font-weight: var(--w-med);
-    color: var(--ink);
-  }
-
-  .pillars p {
-    font-size: var(--text-sm);
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-
-  .principles {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-row);
-  }
-
-  .principles-label {
-    font-family: var(--display);
-    font-size: var(--text-sm);
-    font-weight: var(--w-med);
-    color: var(--ink);
-  }
-
-  .principles-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-row);
-  }
-
-  .principles-list li {
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-
-  .principles-list strong {
-    color: var(--ink);
-    font-weight: var(--w-strong);
-  }
-
-  .edu-list {
+  .about {
     display: flex;
     flex-direction: column;
     gap: var(--space-group);
   }
 
-  .edu-entry {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: var(--space-block);
-  }
-
-  .when {
-    font-size: var(--text-sm);
-    color: var(--faint);
-    line-height: 1.5;
-    padding-top: 1px;
-    white-space: nowrap;
-  }
-
-  .what {
+  .intro {
     display: flex;
     flex-direction: column;
-    gap: var(--space-row);
+    gap: 10px;
   }
 
-  .degree {
+  .statement {
     font-family: var(--display);
-    font-size: var(--text-md);
-    font-weight: var(--w-med);
+    font-size: var(--text-2xl);
+    font-weight: var(--w-strong);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    line-height: 1.4;
+    text-wrap: balance;
   }
 
-  .institution {
+  .summary {
+    max-width: 68ch;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
     font-size: var(--text-sm);
+    color: var(--faint);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 28px;
+    list-style: none;
+    font-size: var(--text-sm);
+    line-height: 1.5;
     color: var(--muted);
+  }
+
+  .principles strong {
+    display: block;
+    font-weight: var(--w-strong);
+    color: var(--ink);
   }
 
   .outside {
     font-size: var(--text-sm);
-    color: var(--muted);
+    color: var(--faint);
   }
 
-  @media (max-width: 900px) {
-    .resume-shell {
-      padding-block: 40px var(--space-section);
+  @media (max-width: 1080px) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 720px) {
-    .pillars {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .principles {
+      grid-template-columns: minmax(0, 1fr);
     }
-  }
 
-  @media (max-width: 560px) {
-    .edu-entry {
-      grid-template-columns: 1fr;
-      gap: 4px;
+    .statement {
+      font-size: var(--text-xl);
     }
   }
 </style>

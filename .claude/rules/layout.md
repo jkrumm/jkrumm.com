@@ -34,10 +34,9 @@ head (no JS). Guide/blog indexes and stub pages pass the site nav
 (`src/data/profile.ts` → `siteNavItems`) with a static `aria-current="page"` on
 the current destination — no scroll-spy there. `ReadingHeader.astro` is
 deleted — its last caller, `/resume`, is rebuilt on the shell + rail like every
-other surface. `/resume` reuses the homepage's `Experience`/`Skills`
-sections directly (props only — `showAction`/`showEducation` on
-`Experience`; the home page passes `brief`) rather than re-implementing them; its About, Projects
-(`Projects.astro`) and Education sections are its own.
+other surface. `/resume` is the homepage's `.overview` shell and its `Experience`,
+`ProjectRegistry` and `Skills` (the home page passes `brief` to `Experience`); only its
+About is its own.
 
 Invariants, in force order:
 
@@ -96,11 +95,8 @@ Invariants, in force order:
   `@media (hover: hover)` — `.plate` (bleed plate: negative inline margin equal
   to the padding, so text never reflows), `.u` (always-on faint underline that
   darkens), `.dim-group` (siblings recede, hovered item returns to full ink). No
-  scale, no translate, no per-row shadow, no colour inversion. The project
-  preview (`Projects.astro` `.preview` on /resume) is a fourth, scoped vocabulary member:
-  opacity + a few px of translate only, an asymmetric `transition-delay` for hover-intent,
-  no pointer events, never a layout shift. On the home page a project's panel opens beside
-  the list, level with its row (`ProjectRow.astro`, `home.ts`), so the other rows stay
+  scale, no translate, no per-row shadow, no colour inversion. A project's panel opens beside
+  the list (home page and /resume), level with its row (`ProjectRow.astro`, `home.ts`), so the other rows stay
   readable; without room, or on touch, the row's button opens it in the flow.
 
 Deleted with the bento — do not import, reference, or reintroduce:

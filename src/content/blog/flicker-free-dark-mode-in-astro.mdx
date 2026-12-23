@@ -95,9 +95,9 @@ fiddling. Reach for a cookie only if you later add SSR.
 
 All the colours are CSS custom properties in a single `:root`. Dark mode is just a
 second block that redefines the same token names — so flipping one attribute on
-`<html>` re-cascades the whole site. I use an attribute rather than a `.dark`
-class to keep it orthogonal to everything else, and I set `color-scheme` so native
-UI (scrollbars, form controls) themes too.
+`<html>` re-cascades the whole site. An attribute rather than a `.dark` class keeps it
+orthogonal to everything else, and `color-scheme` makes native UI (scrollbars,
+form controls) follow too.
 
 ```css
 :root {
@@ -172,7 +172,7 @@ document.addEventListener('astro:after-swap', () => {
 
 ## Smooth to switch, instant to load
 
-I wanted the colour change to *crossfade* when you click the toggle — but a
+The colour change should *crossfade* when you click the toggle — but a
 permanent CSS transition on your colours is a trap: it also animates the very
 first paint (a slow fade-in from white) and fights other animations on the page.
 
@@ -211,8 +211,8 @@ to wherever your saved theme is. So mount is instant; only a real click or
 keypress springs.
 
 **The motion should be felt, not seen.** The thumb rides a critically-damped
-[Motion](https://motion.dev) spring — physical, but with zero overshoot. I tried a
-hover *lift* on the icons and cut it: it read as jumpy. Hover is a colour change;
+[Motion](https://motion.dev) spring — physical, but with zero overshoot. A
+hover *lift* on the icons was tried and cut: it read as jumpy. Hover is a colour change;
 motion is reserved for press and selection. Restraint is the whole game.
 
 For keyboard users it behaves like a native radiogroup — <Kbd>Tab</Kbd> reaches

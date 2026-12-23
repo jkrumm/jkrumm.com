@@ -1,0 +1,57 @@
+---
+/**
+ * A technology's mark and name. One without a brand mark in simple-icons gets a
+ * hand-drawn box outline, so a name never stands beside a gap.
+ */
+import type { SimpleIcon } from 'simple-icons';
+
+interface Props {
+  name: string;
+  icon?: SimpleIcon;
+}
+const { name, icon } = Astro.props;
+---
+
+<span class="tech">
+  {
+    icon ? (
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+    ) : (
+      <svg class="mark outline" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+        <path d="M12 12 4 7.5" />
+        <path d="M12 12v9" />
+        <path d="m12 12 8-4.5" />
+      </svg>
+    )
+  }
+  <span>{name}</span>
+</span>
+
+<style>
+  .tech {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* The mark takes the text's colour, one step quieter than the name. */
+  .mark {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    fill: currentColor;
+    opacity: 0.7;
+  }
+
+  .outline {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

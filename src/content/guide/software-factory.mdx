@@ -19,7 +19,7 @@ Only three kinds of things wait for me:
 - An approval I set myself.
 - An errand that needs hands, such as a login.
 
-Until 26 November, stalled work asked me for help, and stalls caused 146 of 226 questions in that month. The factory now handles stalls itself, and I step in 2.1 times per 100 changes.
+Until 26 November, stalled work asked me for help, and stalls caused 146 of 226 questions in that month. The factory now handles stalls itself. Once work is planned, it needs me about twice per 100 changes.
 
 ## What the machine allows
 
@@ -29,17 +29,14 @@ When a subscription is used up, the factory waits. It never falls back to a paid
 
 ## Landing without collisions
 
-I first tried a merge queue, and with five leads it blocked itself. The same day, I replaced it with one merge window per repository.
-
-CI has to be green before anything lands.
-
+A change may only land when CI was green on top of the newest master. With five leads merging, each rebase was out of date before CI finished, and some pull requests went round five times. Now each repository has one merge window: the lead inside it rebases, waits for CI and merges while the others wait.
 ## It repairs itself forward
 
 Changes are never rolled back automatically. A failed check goes back to the lead that made the change, which fixes forward, and the third failure stops that lead for a closer look.
 
 The one exception is the factory's own deploy, which rolls back when its health check fails.
 
-Loops look for waste every 5 minutes and for code problems every 15 minutes, and another runs a weekly retrospective. A loop whose findings are mostly dropped is muted for 14 days.
+One loop checks the factory itself every 5 minutes, one goes through the code of every project once a week, and another runs a weekly retrospective. A loop whose findings are mostly dropped is muted for 14 days.
 
 ## What I got wrong
 
@@ -57,7 +54,7 @@ The factory runs on one Mac mini and Claude Max subscriptions.
 |-|-|
 | Changes shipped | 5,826 |
 | Pull requests merged | 3,409 |
-| Passed first check in production | 93% |
+| Passed the first check after the merge | 93% |
 | Agents at once, peak | 33 |
 
 The code is public at [github.com/jkrumm/software-factory](https://github.com/jkrumm/software-factory), and the factory has [its own guide](https://software-factory.jkrumm.com). The machines are described in [my setup](/guide/personal-stack).

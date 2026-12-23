@@ -7,6 +7,9 @@
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Sidebar from '@/components/chrome/Sidebar.astro';
+import TechName from '@/components/primitives/TechName.astro';
+import ProjectScene from '@/components/sections/ProjectScene.astro';
+import { stackOf } from '@/data/stack';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { siteNavItems } from '@/data/profile';
 
@@ -56,6 +59,7 @@ const links = [
   project.docs && { label: 'Docs', href: project.docs },
 ].filter((link) => !!link);
 
+const stack = stackOf(project.id);
 const figures = project.figures.filter((figure) => figure.text !== null);
 const meta = [project.state, project.licence, project.release && `release ${project.release}`].filter(
   (item) => !!item,
@@ -83,7 +87,26 @@ const meta = [project.state, project.licence, project.release && `release ${proj
         <p class="head__meta mono">{meta.join(' · ')}</p>
       </header>
 
+      <div class="picture" data-active>
+        <ProjectScene id={project.id} />
+      </div>
+
       <p class="text">{project.text}</p>
+
+      {
+        stack.length > 0 && (
+          <section class="block" aria-labelledby="stack">
+            <h2 id="stack" class="label mono">Built on</h2>
+            <ul class="techs">
+              {stack.map((tech) => (
+                <li>
+                  <TechName {...tech} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       {
         project.facts.length > 0 && (
@@ -116,7 +139,7 @@ const meta = [project.state, project.licence, project.release && `release ${proj
       {
         uses.length > 0 && (
           <section class="block" aria-labelledby="uses">
-            <h2 id="uses" class="label mono">Built with</h2>
+            <h2 id="uses" class="label mono">Uses</h2>
             <ul class="list">
               {uses.map((link) => (
                 <li>
@@ -217,6 +240,26 @@ const meta = [project.state, project.licence, project.release && `release ${proj
   .head__meta {
     font-size: var(--text-sm);
     color: var(--faint);
+  }
+
+  .picture {
+    max-width: 480px;
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: var(--shadow-ring);
+    overflow: hidden;
+  }
+
+  .picture:empty {
+    display: none;
+  }
+
+  .techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    list-style: none;
+    color: var(--ink-2);
   }
 
   .text {

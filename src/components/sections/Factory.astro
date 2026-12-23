@@ -33,10 +33,10 @@ const stats: Stat[] = [
   { value: full(shipped), label: 'changes shipped' },
   { value: full(figures.merged), label: 'pull requests merged' },
   { value: short(contributions), label: 'GitHub contributions' },
-  { value: short(tokenTotal), label: 'tokens, without cache reads' },
+  { value: short(tokenTotal), label: 'tokens, cache reads included' },
   { value: String(Math.max(...factory.map((day) => day.peak))), label: 'agents at once, at the peak' },
-  { value: `${Math.round(figures.passes * 100)}%`, label: 'pass their first check in production' },
-  { value: figures.acts.toFixed(1), label: 'times I step in per 100 changes' },
+  { value: `${Math.round(figures.passes * 100)}%`, label: 'pass their first check after the merge' },
+  { value: figures.acts.toFixed(1), label: 'times I step in per 100 changes, once planned' },
 ];
 
 const COLORS: Record<TokenFamily, string> = {

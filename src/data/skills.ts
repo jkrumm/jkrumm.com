@@ -5,7 +5,7 @@
  * named export, render its `path` in an inline `<svg>`. A `Skill` with no
  * `icon` (no real simple-icons brand mark, or the only match is a different
  * "same name" brand — e.g. `siHermes` is Hermès the fashion house, not Hermes
- * Agent) falls back to a hand-drawn generic outline glyph in Skills.astro, so
+ * Agent) falls back to a hand-drawn generic outline glyph in TechName.astro, so
  * nothing ever renders as a missing-icon gap.
  *
  * The PDF's text skill groups (src/data/career/facts.ts `skills`) must keep

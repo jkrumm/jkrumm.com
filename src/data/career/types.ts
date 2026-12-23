@@ -5,7 +5,8 @@
  * Facts live once; PHRASING lives per channel. Every piece of prose is a
  * `Copy`: `cv` is required (terse, one line, résumé grammar — no "I", starts
  * with a verb or a noun phrase) and is the fallback for the other channels.
- * `web` is first person and a little warmer; `linkedin` is first person,
+ * `web` may run to two sentences and never starts one with "I" (scripts/copy.test.ts);
+ * `linkedin` is first person,
  * may run longer and carries plain-text only (LinkedIn renders no markup).
  */
 export type Channel = 'cv' | 'web' | 'linkedin'
@@ -81,10 +82,6 @@ export interface Project {
   stack: string[]
   /** The one-liner every channel shows. */
   text: Copy
-  /** Web only: the longer paragraph in /resume's hover preview. */
-  details?: string
-  /** Web only: preview screenshot (CDN URL). Absent = text-only preview. */
-  image?: string
   tags: Tag[]
   rank: 1 | 2 | 3
 }

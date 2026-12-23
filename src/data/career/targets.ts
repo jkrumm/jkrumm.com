@@ -11,7 +11,7 @@ export const targets: Target[] = [
     headline: 'Tech Lead · Software Architecture · Agentic Engineering',
     summary: {
       cv: "Tech lead on the student ERP of Germany's largest university: owner of three domains and five services, from the ministry's rule to the domain model. Built the agent that triages production bugs and prepares the fix. On the side, alone: a fully autonomous software factory that ships about 200 changes a day.",
-      web: "I lead one of five teams that build the student ERP of IU International University, Germany's largest university with about 150,000 students. At work I also built the agent that triages production bugs and prepares the fix for a human to sign off. On my own I build a fully autonomous software factory that ships about 200 changes a day.",
+      web: "Leads one of five teams that build the student ERP of IU International University, Germany's largest university with about 130,000 students. At work, also built the agent that triages production bugs and prepares fixes for human sign-off. Alone, beside the job, runs a fully autonomous software factory that ships about 200 changes a day.",
     },
     focus: [
       'architecture',

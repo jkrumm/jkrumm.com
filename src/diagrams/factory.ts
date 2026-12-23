@@ -7,7 +7,7 @@ export const factory: Story = {
   nodes: {
     queue: { label: 'Queue', sub: 'what is ready, in order', tone: 'zone' },
     leads: { label: 'Leads', sub: 'one agent owns one Issue', tone: 'zone' },
-    you: { label: 'Me', sub: 'I say what I want', tone: 'accent' },
+    you: { label: 'Me', sub: 'what should be built', tone: 'accent' },
     plan: { label: 'Plan', sub: 'one row per change' },
     a: { label: 'Change 1' },
     b: { label: 'Change 2' },
@@ -26,12 +26,12 @@ export const factory: Story = {
     closed: { label: 'Closed', sub: 'it works', tone: 'good' },
     alerts: { label: 'Alerts', sub: 'from production' },
     selfwatch: { label: 'Self-watch', sub: 'every 5 minutes' },
-    hygiene: { label: 'Hygiene', sub: 'every 15 minutes' },
+    hygiene: { label: 'Code sweep', sub: 'each project, weekly' },
     retro: { label: 'Retro', sub: 'every week' },
   },
   scenes: [
     {
-      title: 'I plan',
+      title: 'Planning',
       text: 'It starts with a conversation. An agent reads the project first and asks only what nothing else can answer. The result is a plan with one row per change.',
       at: {
         you: [165, 40, 150, 58],
@@ -98,7 +98,7 @@ export const factory: Story = {
     },
     {
       title: 'It finds its own work',
-      text: 'The factory looks at itself, at its code and at production, and files what it finds as Issues. They go through the same queue. I step in about twice per hundred changes.',
+      text: 'The factory looks at itself, at its code and at production, and files what it finds as Issues. They go through the same queue. About twice per hundred changes, it needs me.',
       at: {
         alerts: [14, 30, 160, 58],
         selfwatch: [14, 116, 160, 58],

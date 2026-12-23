@@ -5,7 +5,8 @@
  *   bun run diagrams           → public/diagrams/<id>-<scene>.{light,dark}.svg
  *   bun run diagrams --check   → exit 1 when a file is not what the spec draws
  *
- * Colours are the site's own tokens, read from global.css. In a README:
+ * The files stand still: only the page's own diagrams move. Colours are the
+ * site's own tokens, read from global.css. In a README:
  *
  *   <picture>
  *     <source media="(prefers-color-scheme: dark)" srcset="https://jkrumm.com/diagrams/setup-5.dark.svg">
@@ -17,7 +18,8 @@ import { markup, WIDTH } from '../src/diagrams/story'
 
 const OUT = new URL('../public/diagrams/', import.meta.url)
 const css = await Bun.file(new URL('../src/styles/global.css', import.meta.url)).text()
-const look = await Bun.file(new URL('../src/styles/diagram.css', import.meta.url)).text()
+const styles = await Bun.file(new URL('../src/styles/diagram.css', import.meta.url)).text()
+const look = styles.slice(0, styles.indexOf('@media (prefers-reduced-motion'))
 
 /** The colour tokens of one theme block, and nothing else of it. */
 function colours(selector: string): string {
