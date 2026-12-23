@@ -9,12 +9,17 @@
     "dist/**",
     ".astro/**",
     "out/**",
-    "dist-print/**",
     "public/**",
     "bun.lock",
     "*.md",
     "*.mdx",
     "src/content/**",
-    "src/data/registry/**"
+    "src/data/registry/**",
+    ".basalt/**",
+    ".claude/**",
+    "src/styles/tokens.css",
+    ".oxlintrc.basalt.json",
+    ".stylelintrc.basalt.json",
+    "src/styles/tokens.json"
   ]
 }

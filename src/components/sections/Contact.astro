@@ -21,7 +21,7 @@ const mailto = `mailto:${identity.email}`;
 
 <Section id="contact" label="Contact">
   <div class="split">
-  <p class="lede reveal">
+  <p class="lede appear">
     Best reached on <a class="u ext" href={SOCIAL.linkedin} target="_blank" rel="me noopener"
       >LinkedIn</a
     > or <a class="u ext" href={SOCIAL.github} target="_blank" rel="me noopener">GitHub</a>, by
@@ -29,7 +29,7 @@ const mailto = `mailto:${identity.email}`;
   </p>
 
   <form
-    class="form reveal"
+    class="form appear"
     data-delay="60"
     data-contact-form
     data-endpoint={CONTACT_ENDPOINT}
@@ -159,6 +159,7 @@ const mailto = `mailto:${identity.email}`;
      staying inside the palette, and it flips with the scheme for free. */
   button {
     font-family: var(--display);
+    font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-sm);
     font-weight: var(--w-med);
     color: var(--bg);

@@ -27,7 +27,7 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
   <div class="columns">
     {
       columns.map(({ label, base, entries }) => (
-        <div class="column reveal">
+        <div class="column appear">
           <h3 class="kind">{label}</h3>
           <ul>
             {entries.map((entry) => (
@@ -94,6 +94,7 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
 
   .title {
     font-family: var(--display);
+    font-stretch: var(--basalt-font-head-stretch);
     font-weight: var(--w-med);
     line-height: 1.4;
     color: var(--ink);

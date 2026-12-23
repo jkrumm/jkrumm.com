@@ -33,12 +33,12 @@ function init(): void {
   // deliberately removed: re-animating on every boundary crossing read as jank
   // and could leave content displaced (translateY) mid-animation. Playing once
   // keeps motion smooth and lets content settle at its true position.
-  // The 8px travel must stay in sync with `html.js .reveal` in global.css —
+  // The 8px travel must stay in sync with `html.js .appear` in global.css —
   // that rule paints the hidden start state, this animates out of it.
   if (!prefersReducedMotion()) {
     const MAX_STAGGER = 220 // cap so the last element never lags far behind
     const stopReveals = inView(
-      '.reveal',
+      '.appear',
       (el) => {
         const target = el as HTMLElement
         if (target.dataset.revealed) return // guard: inView re-fires on re-entry

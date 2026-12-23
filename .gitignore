@@ -37,5 +37,7 @@ docs/diagrams/wireframe.*
 
 # résumé renders + private career targets (see .claude/skills/career)
 out/
-dist-print/
 .career/
+.basalt/sources.css
+shots-*/
+.basalt/last-shot.json

@@ -113,6 +113,7 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
 
   .statement {
     font-family: var(--display);
+    font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-2xl);
     font-weight: var(--w-strong);
     line-height: 1.15;
@@ -147,11 +148,12 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
     color: var(--faint);
   }
 
+  /* basalt draws a heading's digits in the body face; the letters beside them follow. */
   .stat dd {
     margin: 0;
-    font-family: var(--display);
+    font-family: var(--sans);
     font-size: var(--text-num);
-    font-weight: var(--w-strong);
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--ink);

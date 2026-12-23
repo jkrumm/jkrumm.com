@@ -10,7 +10,7 @@ it codifies what already works in `jkrumm.com` and the traps this exact stack
 (Astro 7 static + `<ClientRouter />` + Motion vanilla `animate`/`inView`/`scroll`)
 sets for you.
 
-**Stack facts.** Static Astro 7, Bun runtime. No UI framework — static markup
+**Stack facts.** Static Astro 7, Bun runtime. No hydrated island: basalt-ui parts render at build time — static markup
 plus one imperative script (`src/scripts/portfolio.ts`: reveals, scroll-spy, the
 Contact form's fetch submit). Motion `13.4.0` is the only client dep; import vanilla APIs from `motion` (`animate`,
 `inView`, `scroll`), never `motion/react`. **The page uses DOCUMENT scroll** —

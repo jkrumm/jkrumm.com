@@ -3,10 +3,10 @@
  *
  *   bun run resume                 # every target → public/ (default) + out/resume/
  *   bun run resume default         # just the listed targets
- *   SKIP_BUILD=1 bun run resume    # reuse the last print build in dist-print/
+ *   SKIP_BUILD=1 bun run resume    # reuse the last print build in node_modules/.cache/resume-print/
  *
  * Pipeline: `astro build` with RESUME_PRINT=1 (the only build that emits
- * /resume/print/*) into its own `dist-print/` — never `dist/`, because private
+ * /resume/print/*) into its own `node_modules/.cache/resume-print/` — never `dist/`, because private
  * job targets carry contact details and `dist/` is what gets deployed. Then a
  * loopback-only static server over it (not `astro preview`: Astro 7's preview
  * refuses to start while any other Astro server — e.g. the dev server — is
@@ -35,7 +35,8 @@ import { resumePdf } from '../src/data/career/facts'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const DIST = `${ROOT}dist-print`
+// Under node_modules/.cache: no linter or formatter reads a build there.
+const DIST = `${ROOT}node_modules/.cache/resume-print`
 const PUBLIC_PDF = `${ROOT}public${resumePdf}`
 const OUT = `${ROOT}out/resume`
 const PX_PER_MM = 96 / 25.4

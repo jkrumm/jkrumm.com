@@ -4,18 +4,10 @@
  * not the app's live CSS cascade, so a build-time render can never react to a
  * runtime `[data-theme]` flip on its own.
  *
- * Fix: feed Plot these literal sentinel hex values (they double as the LIGHT
- * design tokens, so a chart still looks correct if the swap step is ever
- * skipped), then rewrite every sentinel to its `var(--chart-N)` / ink-ramp
- * equivalent in the already-rendered SVG string via `swapToCssVars`. The
- * browser then resolves the real color from whichever theme is active at
- * paint time, same as any other themed element.
- *
- * PALETTE is the single source of truth: it drives both the sentinel values
- * handed to Plot (RANGE/ACCENT/FAINT) and the CSS-var swap, so they
- * cannot drift apart. ACCENT/FAINT (and the INK swap row) mirror global.css's light
- * --accent/--faint/--ink; STEEL/CLAY/MOSS are chart-only categorical series
- * hues with no other CSS-token counterpart.
+ * Fix: feed Plot these sentinel hex values, then rewrite each one in the
+ * rendered SVG string to its CSS variable via `swapToCssVars`. The browser
+ * resolves the real colour from basalt's tokens at paint time. The sentinels
+ * are placeholders, never shown: only their being distinct matters.
  */
 
 // [sentinel hex fed to Plot, CSS var it resolves to at paint time]

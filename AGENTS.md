@@ -12,7 +12,12 @@ live here.
   Contact form's fetch submit to email-gateway), `home.ts` (home page: the day charts'
   cursor, the open project's panel), `story.ts` (articles with a scroll diagram) and
   `analytics.ts` (measurement — Umami events, see Analytics below).
-  **No UI framework** (no React/Vue) — don't introduce one.
+  basalt-ui's static parts are React components rendered at build time; no page
+  hydrates one (no `client:*` directive), so no page ships React.
+- **basalt-ui** (profile `site`): colours, faces and the scheme boot come from it, the layout is the site's own.
+  `src/styles/tokens.css` and `tokens.json` are generated (`basalt-ui sync`); `global.css` maps them to the site's
+  names. A new class name must not be a Tailwind utility (`outline`, `reveal`, `block`): basalt's sheet is on every page.
+  `.oxlintrc.json` adds basalt's rules for `basalt-ui lint`; plain `bun lint` reads `.oxlintrc.base.json`. Findings older than the move are held in `.basalt/baseline.json` and only go down (`basalt-ui lint --stats`).
 - **Alchemy v2** deploys to Cloudflare Workers static assets (no adapter, no
   SSR). `infra/` is its own workspace package; `alchemy`, `effect` and friends
   are pinned exactly there. Wiring and gotchas: `docs/alchemy.md`.
@@ -20,20 +25,16 @@ live here.
 - **Motion** (`motion.dev`) — the only client dependency. Vanilla
   `animate`/`inView`/`scroll` from `motion` (never `motion/react`).
 - **Astro Fonts API** + `@astrojs/sitemap` + hand-rolled SEO (`BaseHead`/JSON-LD).
-- **Fonts** — `--font-mono` (JetBrains Mono, real code only), `--font-display`
-  (Hubot Sans, headings/nav/labels/chrome — variable, loaded as a true range
-  `weights: ['200 900']` not discrete instances; tuned via `--font-display-stretch:
-  88%` and `--font-display-weight-offset: -100` in `global.css`), `--font-sans`
-  (Nunito Sans, body text). Live-tune via the dev-only **Font Lab** toolbar app
-  (`src/dev-toolbar/font-lab.ts`) — width/weight sliders drive the same tokens
-  production reads.
+- **Fonts**: basalt's three faces through `<BasaltFonts />`: `--display` (Hubot Sans, headings, nav, labels; set
+  `font-stretch: var(--basalt-font-head-stretch)` beside it), `--sans` (Nunito Sans, body and every digit of a
+  heading), `--mono` (JetBrains Mono, data only).
 
 ## Validate
 
 - `bun run build` = `astro check` + `astro build`. Must stay green (0
   errors/warnings) on any source change.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
-  (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), the infra
+  (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), basalt-ui's lint, sync check and doctor (`bun run lint:basalt`), the infra
   typecheck (`bun run typecheck:infra`), `bun run test` (the registry's and
   the diagrams' tests, and `bun run diagrams --check`), then `bun run build`.
   `bun run format` fixes formatting. `scripts/` is excluded from
@@ -131,3 +132,19 @@ Read the matching rule before changing files under its paths:
 - `.claude/rules/layout.md`: the `.shell` grid, borderless invariants, spacing and accent budgets (`src/**/*.astro`, `src/styles/**`).
 - `.claude/rules/analytics.md`: Umami events and tracking rules.
 - `.claude/rules/content.md`: career data, activity snapshots, article images and the CDN (`src/data/**`, `src/content/**`, `public/**`).
+
+<!-- basalt:begin 3.51.0 -->
+
+## basalt-ui (managed — do not hand-edit)
+
+Refreshed by `basalt-ui sync`, profile `site`. Edit `DESIGN.md`, not this block.
+
+**Precedence** (highest wins): `DESIGN.md` > the `basalt-*` rules > the `basalt-site` and `basalt-landing` skills > any other design advice. Posture follows the page kind: `basalt-site` rule. On a path under `marketing` in `.basalt/manifest.json` the order is DESIGN.md, then the owner's verdicts, then the `basalt-*` rules.
+
+**Installed:** the `basalt-*` rules in `.claude/rules/` (Claude Code loads each by its paths; any other agent reads the one whose paths match before it edits); the `/basalt-site` and `/basalt-landing` skills in `.claude/skills/` (Claude Code); the `basalt-site-reviewer` subagent.
+
+**Run the local bin** (`./node_modules/.bin/basalt-ui`; in a workspace the app package's), never `bunx`, `init` included. **The edit hook.** `.basalt/hook.mjs` lints each edit in Claude Code as it is written and refuses an edit of a managed file. `bun run check` is the gate.
+
+**A defect in basalt-ui:** send it with a minimal reproduction (file, command, output) to the tracker in `bugs.url` of `node_modules/basalt-ui/package.json`. Never patch it locally: no edit under `node_modules`, no local copy of a part, a waiver only where no shipped part fits, its reason citing `upstream:<id>`.
+
+<!-- basalt:end -->

@@ -1,11 +1,13 @@
 ---
-import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import BasaltFonts from 'basalt-ui/astro/BasaltFonts.astro';
 import WipGate from '@/components/chrome/WipGate.astro';
 import BaseHead from '@/components/seo/BaseHead.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { SITE } from '@/consts';
 import type { Project } from '@/data/registry/schema';
+import colors from '@/styles/tokens.json';
+import '@/styles/tokens.css';
 import '@/styles/global.css';
 
 interface Props {
@@ -60,7 +62,7 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
     <meta name="generator" content={Astro.generator} />
 
     <!-- Set theme + `.js` before first paint: no FOUC on hard refresh. -->
-    <script is:inline>
+    <script is:inline define:vars={{ canvas: { light: colors.schemes.light.canvas, dark: colors.schemes.dark.canvas } }}>
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
@@ -83,9 +85,8 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
           d.setAttribute('data-theme', resolved);
           d.style.colorScheme = resolved;
           var m = document.querySelector('meta[name="theme-color"]');
-          // Literal dark/light --bg — runs pre-paint, before any stylesheet is
-          // parsed, so it can't read the CSS var. Keep in sync with global.css.
-          if (m) m.setAttribute('content', resolved === 'dark' ? '#27272a' : '#f2f2f5');
+          // Runs before any stylesheet is parsed, so the canvas comes from tokens.json.
+          if (m) m.setAttribute('content', resolved === 'dark' ? canvas.dark : canvas.light);
         }
         apply(forced() || stored() || 'system');
         window.__theme = {
@@ -111,9 +112,7 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
 
     {import.meta.env.PROD && <script is:inline set:html={wipBypass} />}
 
-    <Font cssVariable="--font-mono" preload />
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-sans" preload />
+    <BasaltFonts />
 
     <BaseHead title={title} description={description} ogType={ogType} />
     {jsonLd && <JsonLd type={jsonLd} project={project} />}

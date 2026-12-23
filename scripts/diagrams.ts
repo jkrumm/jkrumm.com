@@ -6,7 +6,7 @@
  *   bun run diagrams --check   → exit 1 when a file is not what the spec draws
  *
  * The files stand still: only the page's own diagrams move. Colours are the
- * site's own tokens, read from global.css. In a README:
+ * site's own tokens: basalt's from tokens.css, their names here from global.css. In a README:
  *
  *   <picture>
  *     <source media="(prefers-color-scheme: dark)" srcset="https://jkrumm.com/diagrams/setup-5.dark.svg">
@@ -18,22 +18,40 @@ import { markup, WIDTH } from '../src/diagrams/story'
 
 const OUT = new URL('../public/diagrams/', import.meta.url)
 const css = await Bun.file(new URL('../src/styles/global.css', import.meta.url)).text()
+const basalt = await Bun.file(new URL('../src/styles/tokens.css', import.meta.url)).text()
 const styles = await Bun.file(new URL('../src/styles/diagram.css', import.meta.url)).text()
 const look = styles.slice(0, styles.indexOf('@media (prefers-reduced-motion'))
 
-/** The colour tokens of one theme block, and nothing else of it. */
-function colours(selector: string): string {
-  const block = css.slice(
-    css.indexOf(`\n${selector} {`),
-    css.indexOf('\n}', css.indexOf(`\n${selector} {`)),
-  )
-  const found = [...block.matchAll(/^\s*(--[\w-]+):\s*((?:#|color-mix)[^;]+);/gm)]
-  if (found.length === 0) throw new Error(`diagrams: no colours under ${selector} in global.css`)
-  return found.map(([, name, value]) => `${name}:${value}`).join(';')
+/** Every custom property a rule block declares. */
+function declared(sheet: string, selector: string): Map<string, string> {
+  const at = sheet.indexOf(selector)
+  const block = sheet.slice(sheet.indexOf('{', at) + 1, sheet.indexOf('}', at))
+  const found = [...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)]
+  if (at < 0 || found.length === 0) throw new Error(`diagrams: no tokens under ${selector}`)
+  return new Map(found.map(([, name = '', value = '']) => [name, value]))
 }
 
-const light = colours(':root')
-const themes = { light, dark: `${light};${colours("[data-theme='dark']")}` }
+/** The tokens the diagram's look reads, each with the ones its own value reads. */
+function colours(scheme: 'light' | 'dark'): string {
+  const known = new Map([
+    ...declared(css, '\n:root {'),
+    ...declared(basalt, `:root[data-theme='${scheme}'] {`),
+  ])
+  const used = new Map<string, string>()
+  const take = (text: string): void => {
+    for (const [, name = ''] of text.matchAll(/var\((--[\w-]+)/g)) {
+      const value = known.get(name)
+      if (value === undefined || used.has(name)) continue
+      used.set(name, value)
+      take(value)
+    }
+  }
+  take(`${look} var(--panel)`)
+  used.delete('--sans')
+  return [...used].map(([name, value]) => `${name}:${value}`).join(';')
+}
+
+const themes = { light: colours('light'), dark: colours('dark') }
 const checking = process.argv.includes('--check')
 const stale: string[] = []
 let count = 0

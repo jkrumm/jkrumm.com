@@ -177,15 +177,15 @@ const meta = [project.state, project.licence, project.release && `release ${proj
             <ul class="list">
               {links.map((link) => (
                 <li>
-                  <a href={link.href} class="u" target="_blank" rel="noopener">
-                    {link.label} <span aria-hidden="true">↗</span>
+                  <a href={link.href} class="u ext" target="_blank" rel="noopener">
+                    {link.label}
                   </a>
                 </li>
               ))}
               {project.packages.map((pkg) => (
                 <li>
-                  <a href={packageHref(pkg)} class="u mono" target="_blank" rel="noopener">
-                    {pkg.registry}: {pkg.name} <span aria-hidden="true">↗</span>
+                  <a href={packageHref(pkg)} class="u ext mono" target="_blank" rel="noopener">
+                    {pkg.registry}: {pkg.name}
                   </a>
                 </li>
               ))}
@@ -224,6 +224,7 @@ const meta = [project.state, project.licence, project.release && `release ${proj
 
   .head__title {
     font-family: var(--display);
+    font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-xl);
     font-weight: var(--w-strong);
     line-height: 1.3;

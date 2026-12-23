@@ -7,10 +7,10 @@
    site-wide budget is two hairlines: the rule beside each year group of
    the blog index, and the footer top edge. A third is a bug.
 
-   Colour values are ported from basalt-ui v1.2.0 (see docs/basalt-astro.md for
-   what was adopted, what was kept, and why). Per-theme hex values live once, at
-   the :root (light) and [data-theme='dark'] blocks — the map below documents
-   ROLES only, so a value never lives in two places.
+   Colours and faces come from basalt-ui: `tokens.css` is generated
+   (`.basalt/manifest.json` holds the flags, `basalt-ui sync` rewrites it) and
+   the names below only say what each one is for on this site. A colour literal
+   here is a bug. Layout, spacing and the size ladder are the site's own.
 
    SURFACES
      --bg              Page canvas — furthest-back surface
@@ -50,66 +50,55 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces — adopted from basalt as a SET; the ramp's contrast is
-     derive-guaranteed, so mixing in half of another ramp breaks it. */
-  --bg: #f2f2f5;
-  --panel: #fafafd;
-  --panel-hover: color-mix(in srgb, #262629 5%, transparent);
+  /* Surfaces */
+  --bg: var(--basalt-canvas);
+  --panel: var(--basalt-card);
+  --panel-hover: var(--basalt-hover);
 
   /* Lines */
-  --divider: color-mix(in srgb, #262629 12%, transparent);
-  --ring: color-mix(in srgb, #262629 10%, transparent);
+  --divider: var(--basalt-hairline);
+  --ring: var(--basalt-hairline);
 
   /* Depth */
   --shadow-ring: 0 0 0 1px var(--ring);
 
-  /* Ink */
-  --ink: #262629;
-  --ink-2: #404043;
-  --muted: #525255;
-  --faint: #737376;
+  /* Ink. --ink-2 is the site's own step between basalt's first two. */
+  --ink: var(--basalt-ink);
+  --ink-2: color-mix(in srgb, var(--basalt-ink) 65%, var(--basalt-ink-muted));
+  --muted: var(--basalt-ink-muted);
+  --faint: var(--basalt-ink-faint);
 
   /* Accent */
-  --accent: #0084d1;
-  --accent-glow: color-mix(in srgb, var(--accent) 16%, transparent);
-  --accent-fill: #0077bd;
-  --on-accent: #ffffff;
+  --accent: var(--basalt-brand);
+  --accent-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+  --accent-fill: var(--basalt-brand-fill);
+  --on-accent: var(--basalt-on-brand);
 
   /* Status */
-  --status-success: #2f7a4f;
-  --status-warning: #b5750f;
-  --status-error: #b53f3f;
+  --status-success: var(--basalt-good);
+  --status-warning: var(--basalt-warn);
+  --status-error: var(--basalt-bad);
 
-  /* Charts — four categorical series. Observable Plot renders to static SVG at
-     BUILD time (linkedom, no CSSOM), so it cannot read a custom property: it is
-     handed sentinel hexes and Chart.astro rewrites them to these vars in the
-     emitted markup. That indirection is the only reason a chart can follow the
-     theme at all — see src/utils/chart-palette.ts. --chart-1 tracks --accent. */
-  --chart-1: #0084d1;
-  --chart-2: #908983;
-  --chart-3: #a8763f;
-  --chart-4: #5a8c6e;
+  /* Charts: four categorical series. Observable Plot renders at build time and
+     cannot read a custom property: src/utils/chart-palette.ts hands it
+     sentinels and rewrites them to these names. */
+  --chart-1: var(--basalt-chart-1);
+  --chart-2: var(--basalt-line);
+  --chart-3: var(--basalt-chart-2);
+  --chart-4: var(--basalt-chart-5);
 
   /* ── Typography ────────────────────────────────────────────────────────
-     Families come from Astro's font pipeline (astro.config.mjs →
-     fonts[].cssVariable). --font-mono is for DATA ONLY: dates, years,
-     versions, stack lines, code. Never for decoration. */
-  --mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  --sans: var(--font-sans), system-ui, sans-serif;
-  --display: var(--font-display), system-ui, sans-serif;
-
-  /* Hubot Sans is variable on both wdth and wght. Width is dialed to 88% once
-     here (font-stretch inherits); fonts without a wdth axis ignore it. The
-     weight offset is a Font Lab knob — it nudges every --w-* token at once, so
-     the ladder stays proportional. Default 0: the weights below are literal. */
-  --font-display-stretch: 88%;
-  --font-display-weight-offset: 0;
+     basalt's three faces (`<BasaltFonts />` in BaseLayout). --mono is for DATA
+     ONLY: dates, years, versions, stack lines, code. Never for decoration. */
+  --mono: var(--basalt-font-mono);
+  --sans: var(--basalt-font-sans);
+  --display: var(--basalt-font-head);
 
   /* Weight ladder. Three steps, and hierarchy is carried by these plus the ink
      ramp — never by size (the size ceiling is 24px, site-wide). */
   --w-body: 400;
-  --w-med: calc(500 + var(--font-display-weight-offset));
-  --w-strong: calc(620 + var(--font-display-weight-offset));
+  --w-med: 500;
+  --w-strong: 620;
 
   /* Size ladder. Fixed list — anything not on it is a bug. */
   --text-xs: 13px;
@@ -162,47 +151,10 @@
   --dur-hover: 150ms;
 }
 
-/* ============================================================================
-   Dark theme — overrides colour only; layout/type/spacing/motion inherit.
-   Applied via [data-theme='dark'] on <html> by the pre-paint inline script in
-   BaseLayout.astro.
-
-   Note the two deliberate NON-inversions: --accent-fill and --on-accent are
-   identical in both schemes. A fill is squeezed from both sides — it must clear
-   a contrast floor against its white label in light AND against the dark canvas
-   — so it holds still while the ink-role --accent inverts around it.
-   ========================================================================== */
+/* Dark: basalt's tokens switch by themselves. The ring is the one construction
+   that differs, an inset edge instead of an outer hairline. */
 [data-theme='dark'] {
-  color-scheme: dark;
-
-  --bg: #27272a;
-  --panel: #2b2b2e;
-  --panel-hover: color-mix(in srgb, #ffffff 7%, transparent);
-
-  --divider: color-mix(in srgb, #ffffff 12%, transparent);
-  /* The dark ring is an INSET white mix, a different construction from the
-     light outset hairline — the two can't share one expression. */
-  --ring: color-mix(in srgb, #ffffff 9%, transparent);
   --shadow-ring: inset 0 0 0 1px var(--ring);
-
-  --ink: #e5e5e9;
-  --ink-2: #dddde1;
-  --muted: #d4d4d8;
-  --faint: #a1a1a4;
-
-  --accent: #8ec5ff;
-  --accent-glow: color-mix(in srgb, var(--accent) 22%, transparent);
-
-  --status-success: #56c07a;
-  --status-warning: #e0a83a;
-  --status-error: #e06c6c;
-
-  /* Lifted off the dark canvas, not the light values dimmed — a chart rendered
-     in the light palette on --bg #27272a reads as a foreign widget pasted in. */
-  --chart-1: #8ec5ff;
-  --chart-2: #a8a29e;
-  --chart-3: #d8a25f;
-  --chart-4: #7fb894;
 }
 
 /* ============================================================================
@@ -238,7 +190,6 @@ body {
   font-family: var(--sans);
   font-size: var(--text-md);
   line-height: 1.6;
-  font-stretch: var(--font-display-stretch);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: var(--accent-glow);
@@ -251,8 +202,8 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
 p {
@@ -448,6 +399,7 @@ time,
    internal anchor by accident. */
 .ext::after {
   content: '↗';
+  font-family: ui-sans-serif, system-ui, sans-serif;
   display: inline-block;
   margin-left: 0.3em;
   font-size: 0.85em;
@@ -457,25 +409,25 @@ time,
 /* ============================================================================
    Scroll-reveal — progressive enhancement.
    Content is visible by default. The pre-paint inline script adds `.js` to
-   <html>, which hides `.reveal` so Motion can animate it in. If JS never runs,
+   <html>, which hides `.appear` so Motion can animate it in. If JS never runs,
    nothing is ever hidden. Motion writes inline opacity/transform, overriding
    the hidden state.
 
-   Unlike the old bento, a `.reveal` may now wrap anything — there is no
+   Unlike the old bento, a `.appear` may now wrap anything — there is no
    line-coloured backdrop left to flash through.
    ========================================================================== */
-.reveal {
+.appear {
   opacity: 1;
   transform: none;
 }
 
-html.js .reveal {
+html.js .appear {
   opacity: 0;
   transform: translateY(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal {
+  html.js .appear {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -521,8 +473,8 @@ html.theme-anim *::after {
 .prose h4 {
   font-family: var(--display);
   color: var(--ink);
-  /* Normal width, not the site-wide 88% condensed stretch (--font-display-
-     stretch, inherited from body) — at reading size the condensed cut reads
+  /* Normal width, not the site-wide 88% condensed stretch (--basalt-font-
+     head-stretch, inherited from body) — at reading size the condensed cut reads
      tight and cramped, not "big". A hair of positive tracking plus a slightly
      taller line-height gives the same big weight room to breathe. */
   font-stretch: 100%;
@@ -604,6 +556,11 @@ html.theme-anim *::after {
 .prose ul,
 .prose ol {
   padding-left: 1.3em;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
 }
 
 .prose li::marker {

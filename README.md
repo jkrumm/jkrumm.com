@@ -12,11 +12,11 @@ hairline budget is two.
 - **[Astro 7](https://astro.build)** (static output) — zero client JS except one small behavior script.
 - **[Bun](https://bun.sh)** — package manager + task runner.
 - **[Motion](https://motion.dev)** — `inView` powers the once-only scroll reveals. The article progress line is CSS-only (`animation-timeline: scroll()`), no JS.
-- **Astro Fonts API** — JetBrains Mono (code), Hubot Sans (headings/UI), Nunito Sans (body), self-hosted and subset at build time (no CLS).
+- **[Basalt UI](https://basalt-ui.com)** — colours, faces (Hubot Sans, Nunito Sans, JetBrains Mono, self-hosted) and the dark mode boot. The layout is the site's own.
 - **`@astrojs/sitemap`** + hand-rolled `BaseHead` / JSON-LD for SEO.
 
-No UI framework (React/Vue) — the design is static markup plus one imperative
-script, so none is needed.
+The components are Astro's and basalt-ui's static parts, rendered at build time: no page
+ships React.
 
 ## Develop
 
@@ -46,7 +46,8 @@ src/
   data/                     # typed content (edit these, not the layout)
     profile · experience · stack · registry
   content/                  # MDX collections: guide · blog
-  styles/global.css         # design tokens, reset, the .shell grid, hover + reveal systems
+  styles/tokens.css         # basalt-ui's tokens, generated
+  styles/global.css         # their roles here, reset, the .shell grid, hover + reveal systems
   scripts/portfolio.ts      # Motion reveals · scroll-spy → sidebar aria-current
   layouts/
     BaseLayout.astro        # <head>, fonts, pre-paint theme script, ClientRouter, SEO
