@@ -1,3 +1,4 @@
 {
-  "entry": ["src/dev-toolbar/*.ts"]
+  "entry": ["src/dev-toolbar/*.ts", "scripts/**/*.test.ts"],
+  "ignoreDependencies": ["@alchemy.run/frontend-frameworks"]
 }

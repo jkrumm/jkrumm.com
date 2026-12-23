@@ -54,8 +54,8 @@ src/
     IndexLayout.astro       # guide/blog listing — stats in the rail
     StubLayout.astro        # placeholder pages
   components/
-    primitives/             # Section · RowList · MetaLink
-    chrome/                 # Sidebar · ReadingHeader · SiteFooter · ThemeToggle
+    primitives/             # Section · RowList · DayChart
+    chrome/                 # Sidebar · WipGate · SiteFooter · ThemeToggle
     content/                # MDX blocks: Figure · Callout · Chart · Steps · Table · …
     seo/                    # BaseHead · JsonLd
     sections/               # Projects · Experience · Writing · Contact

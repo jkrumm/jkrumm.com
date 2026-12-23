@@ -1,7 +1,7 @@
 ---
 paths:
   - src/scripts/analytics.ts
-  - src/components/BaseHead.astro
+  - src/components/seo/BaseHead.astro
   - src/consts.ts
 ---
 

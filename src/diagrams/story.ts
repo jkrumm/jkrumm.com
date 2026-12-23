@@ -155,7 +155,7 @@ export function frame(story: Story, progress: number): Frame {
   return { nodes, edges }
 }
 
-export function edgesOf(story: Story): string[] {
+function edgesOf(story: Story): string[] {
   return [...new Set(story.scenes.flatMap((scene) => scene.edges ?? []))]
 }
 
