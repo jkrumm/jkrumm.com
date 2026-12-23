@@ -177,6 +177,11 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    /* Seven numbers in two columns: the last takes the row. */
+    .stat:last-child {
+      grid-column: 1 / -1;
+    }
+
     .charts {
       grid-template-columns: minmax(0, 1fr);
     }

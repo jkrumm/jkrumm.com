@@ -48,7 +48,7 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
           <rect class="plate" x={px - name.length * 2.7 - 5} y={py - 7} width={name.length * 5.4 + 10} height="14" rx="3" />
           <text class="tag" x={px} y={py + 3.2} text-anchor="middle">{name}</text>
           <g transform={`translate(${x - 10} ${y - 14})`}>
-            <g class="deal" style={`--i:${i}`}>
+            <g>
               <g class="flip" style={`--i:${i}`}>
                 <rect class="card" width="20" height="28" rx="3" />
                 <text class="pip" x="10" y="18.5" text-anchor="middle">{card}</text>
@@ -402,19 +402,15 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
       animation-play-state: paused !important;
     }
 
-    /* Dealt face down, then turned in one wave. */
-    :global([data-active]) .deal {
-      animation: deal 380ms calc(150ms + var(--i) * 80ms) var(--ease-reveal) both;
-    }
-
+    /* The cards lie face down from the first frame, then turn in one wave: the table is never empty. */
     :global([data-active]) .back {
       transform-origin: 10px 14px;
-      animation: turn-away 180ms calc(1500ms + var(--step)) ease-in both;
+      animation: turn-away 180ms calc(700ms + var(--step)) ease-in both;
     }
 
     :global([data-active]) .flip {
       transform-origin: 10px 14px;
-      animation: turn-in 220ms calc(1680ms + var(--step)) ease-out both;
+      animation: turn-in 220ms calc(880ms + var(--step)) ease-out both;
     }
 
 
@@ -423,7 +419,7 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
     }
 
     :global([data-active]) .chalk.late {
-      animation-delay: 2700ms;
+      animation-delay: 1900ms;
     }
 
     :global([data-active]) .slide {
@@ -479,10 +475,6 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
     }
   }
 
-  @keyframes deal {
-    from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: none; }
-  }
   @keyframes turn-away {
     from { opacity: 1; transform: scaleX(1); }
     99% { opacity: 1; }

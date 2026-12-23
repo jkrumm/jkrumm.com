@@ -26,7 +26,7 @@ const panelId = `panel-${project.id}`;
 const version = project.release ? `v${project.release.replace(/^v/, '')}` : null;
 const figures = project.figures.flatMap((f) => (f.text ? [`${f.text} ${f.label}`] : []));
 /** One thing on the right: the state unless live, else the numbers, else the version. */
-const meta = project.state !== 'live' ? project.state : figures.length > 0 ? figures.join(' · ') : version;
+const meta = project.state !== 'live' ? [project.state] : figures.length > 0 ? figures : version ? [version] : [];
 const links = [
   { label: 'Site', href: project.site },
   { label: 'Code', href: project.repo },
@@ -40,7 +40,7 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
   <div class="cell">
     <div class="head">
       <Name class="name"><a href={`/projects/${project.id}`} aria-describedby={panelId}>{project.title}</a></Name>
-      {meta && <span class="meta mono">{meta}</span>}
+      {meta.length > 0 && <span class="meta mono">{meta.map((part) => <span>{part}</span>)}</span>}
     </div>
     <p class="line">{project.line}</p>
     <button type="button" class="more" aria-expanded="false" aria-controls={panelId} aria-label={`Details on ${project.title}`} data-more>
@@ -129,6 +129,10 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
     font-size: var(--text-xs);
     color: var(--faint);
     white-space: nowrap;
+  }
+
+  .meta span + span::before {
+    content: ' · ';
   }
 
   .line {
@@ -265,6 +269,13 @@ const builtWith = project.uses.flatMap((id) => byId(id) ?? []);
     }
 
     .panel-name {
+      display: none;
+    }
+  }
+
+  /* A phone keeps the name on one line: the first number stays. */
+  @media (max-width: 640px) {
+    .meta span + span {
       display: none;
     }
   }

@@ -61,7 +61,7 @@ function initProjects(signal: AbortSignal): void {
       list.removeAttribute('data-waiting')
       seen.disconnect()
     },
-    { rootMargin: '0px 0px -45% 0px' },
+    { rootMargin: '0px 0px -12% 0px' },
   )
   seen.observe(list)
   signal.addEventListener('abort', () => seen.disconnect())
