@@ -24,14 +24,14 @@ Always-apply rules for any scroll/animation work. The **how** lives in the
   "root everything in `#jk-scroll`" rule is **retired**: that container is
   deleted, and reinstating a `{ root: scroller }` / `{ container: scroller }`
   argument means the observer silently never fires. Do not bring it back.
-- **Hidden state in CSS, not JS.** Apply reveal-hidden state via `html.js .reveal`
+- **Hidden state in CSS, not JS.** Apply reveal-hidden state via `html.js .appear`
   before first paint — never hide in JS (causes FOUC). Content must be fully
   readable with JS disabled.
-- **A `.reveal` may wrap anything.** The old "only over an opaque cell" rule is
+- **A `.appear` may wrap anything.** The old "only over an opaque cell" rule is
   **retired** with the line-coloured bento backdrop — there is nothing left for
   opacity 0 to flash through and no hairline gap for `translateY` to expose. Put
-  `.reveal` wherever it reads best: a section, a list, a single row. The travel is
-  **8px** (`y: [8, 0]` in `portfolio.ts`, `translateY(8px)` in `html.js .reveal`);
+  `.appear` wherever it reads best: a section, a list, a single row. The travel is
+  **8px** (`y: [8, 0]` in `portfolio.ts`, `translateY(8px)` in `html.js .appear`);
   those two numbers must stay in sync — the CSS paints the hidden start state, the
   JS animates out of it.
 - **Motion budget.** Everywhere: reveals and scroll-spy (`portfolio.ts`). Home page: the

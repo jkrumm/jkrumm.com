@@ -54,11 +54,11 @@ This is the thing off-the-shelf scroll libraries get wrong here. See
   `matchMedia('(prefers-reduced-motion: reduce)')` AND keep the CSS opt-out. A
   media query alone can't stop an already-running JS tween — you need both.
 - **Hidden state in CSS, never JS.** Prevents FOUC (see §4).
-- **A `.reveal` may wrap anything.** The old "inner content of an opaque cell
+- **A `.appear` may wrap anything.** The old "inner content of an opaque cell
   only" constraint died with the line-coloured bento — nothing flashes through at
   opacity 0 and there are no hairline gaps for `translateY` to expose. Travel is
   **8px**, and the two places that number lives (`y: [8, 0]` in `portfolio.ts`,
-  `translateY(8px)` under `html.js .reveal`) must stay in sync.
+  `translateY(8px)` under `html.js .appear`) must stay in sync.
 - **The motion budget is two behaviours.** Reveals and scroll-spy. The only
   scroll-linked effect site-wide is the **CSS-only** article progress line
   (`animation-timeline: scroll(root block)` in `ArticleLayout.astro`). Adding a
@@ -75,7 +75,7 @@ support in `references/view-transitions.md`.
 
 ## 3. Scroll reveals (vanilla)
 
-The working pattern (`portfolio.ts`): `inView('.reveal', el => animate(el,
+The working pattern (`portfolio.ts`): `inView('.appear', el => animate(el,
 {opacity:[0,1], y:[8,0]}, {duration:0.55, ease:[0.2,0.7,0.2,1]}), { amount: 0.2 })`,
 called from `init()` on `astro:page-load`, its `stop()` pushed to `teardown`. No
 `root` — document scroll. A `data-revealed` flag makes it fire once. Optional
@@ -85,8 +85,8 @@ code: `references/reveal-lifecycle.ts`.
 ## 4. Progressive-enhancement reveal system (no FOUC)
 
 Content is **visible by default**. The `<head>` inline script adds `.js` to
-`<html>` **before first paint**; only then does CSS (`html.js .reveal`) hide
-`.reveal` elements, so Motion can animate them in. If JS never runs, nothing is
+`<html>` **before first paint**; only then does CSS (`html.js .appear`) hide
+`.appear` elements, so Motion can animate them in. If JS never runs, nothing is
 ever hidden. Motion writes inline `opacity`/`transform` that override the hidden
 state. The hidden state lives in `global.css`, never in JS. Reduced-motion users
 get an `!important` opt-out that shows everything un-animated.

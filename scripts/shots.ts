@@ -13,7 +13,7 @@
  * that isn't there. `Emulation.setDeviceMetricsOverride` is the only way to get
  * an honest small viewport.
  *
- * Reveals: the page hides `.reveal` under `html.js` until Motion sees it
+ * Reveals: the page hides `.appear` under `html.js` until Motion sees it
  * intersect, so a screenshot only shows what has been in view. We set a tall
  * viewport, scroll to the bottom and back, then wait — that trips every
  * observer before the capture.

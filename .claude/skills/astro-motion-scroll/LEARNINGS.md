@@ -1852,3 +1852,8 @@ Entry format:
   script animate, so reveals never fire. Pass `behavior: 'instant'`.
 - **Gotcha:** an edge between two far boxes must leave at the side once there is room
   (32 px), or it runs behind the boxes stacked between them.
+
+## 2026-12-23: the reveal class is `.appear`
+
+- basalt-ui's sheet ships a `.reveal` utility of its own (a CSS scroll-driven entrance), so an element with the site's
+  old class got both animations. The class is `.appear` now; older entries above still say `.reveal`.

@@ -66,7 +66,7 @@ Invariants, in force order:
   **body copy** (body is the secondary tier on purpose — promoting it flattens
   the hierarchy); `--muted` is supporting text; `--faint` is meta (dates, years,
   stack lines, captions).
-- **`--font-mono` is for DATA only** — dates, years, versions, stack lines, code.
+- **`--mono` is for DATA only** — dates, years, versions, stack lines, code.
   Never decoration. Anything numeric takes the `.mono` class or a `<time>`, both
   of which already carry `tabular-nums` + `'zero' 0`.
 - **Spacing: four tokens, by nesting depth.** `--space-section` 96 between

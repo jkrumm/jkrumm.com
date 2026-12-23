@@ -95,14 +95,14 @@
 
 /* ---- Reveal system (progressive enhancement, no FOUC) -----------------------
    Content is VISIBLE by default. The <head> inline script adds `.js` to <html>
-   before first paint; only then are `.reveal` elements hidden, so Motion can
+   before first paint; only then are `.appear` elements hidden, so Motion can
    animate them in. If JS never runs, nothing is ever hidden. The hidden state
    lives HERE (CSS), never in JS — that is what prevents the flash. */
-.reveal {
+.appear {
   opacity: 1;
   transform: none;
 }
-html.js .reveal {
+html.js .appear {
   opacity: 0;
   transform: translateY(20px);
 }
@@ -111,7 +111,7 @@ html.js .reveal {
    The behavior layer ALSO checks matchMedia and skips animating — belt AND
    braces, because a media query alone can't stop an already-running JS tween. */
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal {
+  html.js .appear {
     opacity: 1 !important;
     transform: none !important;
   }

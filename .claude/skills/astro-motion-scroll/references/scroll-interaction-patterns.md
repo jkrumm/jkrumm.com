@@ -115,7 +115,7 @@ layer; or `animation-timeline: scroll()`. **#1 vestibular trigger** — always
 `@media (prefers-reduced-motion: reduce){ transform:none }`. `perspective` breaks
 `position:fixed` descendants; `background-attachment:fixed` is broken on iOS.
 
-### 2g. Staggered reveal-on-scroll  ← already the site's `.reveal` system
+### 2g. Staggered reveal-on-scroll  ← already the site's `.appear` system
 IntersectionObserver / Motion `inView` toggles a class; `opacity`+`transform`
 transition, staggered by delay. **2026 zero-JS:** `animation-timeline: view();
 animation-range: entry` with a shifted range per `:nth-child`. Elements must be in
@@ -188,7 +188,7 @@ split would be a plain `gap`), columns `clamp(56px,7%,88px) minmax(0,1fr)`.
 - **Right `.role-chapters`** — a flex column of `.role-detail` cells, each a
   self-contained role card (period·title·company + scope + highlights + stack),
   `min-height: max(300px, var(--chapter-min))`, content `place-items:center start`.
-  **These are the scroll runway.** Each wraps its content in `.reveal` (reuses the
+  **These are the scroll runway.** Each wraps its content in `.appear` (reuses the
   global `inView` system). Knob `--chapter-min:34svh` — keep it > 1/3 of the stage
   so 3 chapters always exceed the full-stage beam (else `track ≤ 0`, scrub dies on
   tall viewports).

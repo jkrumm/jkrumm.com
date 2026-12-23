@@ -30,14 +30,14 @@ function init(): void {
   // boundary (double-motion jank) and left content displaced (translateY) when
   // re-triggering mid-scroll. Reveal once, let it settle at its true position.
   //
-  // Hidden state is applied in CSS (`html.js .reveal`), NOT here — that avoids
+  // Hidden state is applied in CSS (`html.js .appear`), NOT here — that avoids
   // FOUC. This code only animates FROM hidden TO shown. Motion writes inline
   // opacity/transform, which wins over the CSS hidden state. The 8px travel must
   // match `translateY(8px)` in global.css.
   if (!prefersReducedMotion()) {
     const MAX_STAGGER = 220 // ms cap so the last element never lags far behind
     const stopReveals = inView(
-      '.reveal',
+      '.appear',
       (el) => {
         const target = el as HTMLElement
         if (target.dataset.revealed) return // guard: inView re-fires on re-entry
