@@ -37,12 +37,12 @@
         "text": "20k"
       },
       {
-        "label": "votes",
+        "label": "estimates",
         "url": "https://next.free-planning-poker.com/api/stats",
-        "path": "totals.votes",
+        "path": "totals.estimates",
         "floor": 1000,
-        "value": 149000,
-        "text": "149k"
+        "value": 173000,
+        "text": "173k"
       }
     ],
     "repo": "https://github.com/jkrumm/free-planning-poker",
@@ -166,7 +166,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/rollhook",
     "licence": "GPL-3.0",
-    "release": "1.31.0"
+    "release": "1.32.3"
   },
   {
     "id": "shutterflow",
@@ -294,13 +294,13 @@
       }
     ],
     "topics": [
-      "excalidraw",
-      "drawing",
-      "diagrams",
-      "react",
-      "cli",
       "ai-agents",
       "basalt-ui",
+      "cli",
+      "diagrams",
+      "drawing",
+      "excalidraw",
+      "react",
       "whiteboard"
     ],
     "uses": [
@@ -316,7 +316,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui-draw",
     "licence": "Apache-2.0",
-    "release": null
+    "release": "0.4.0"
   },
   {
     "id": "basalt-ui-obsidian",
@@ -356,7 +356,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui-obsidian",
     "licence": "Apache-2.0",
-    "release": null
+    "release": "1.4.0"
   },
   {
     "id": "basalt-server",
@@ -394,7 +394,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-server",
     "licence": "Apache-2.0",
-    "release": null
+    "release": "4.5.0"
   },
   {
     "id": "basalt-ui",
@@ -442,7 +442,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": null
+    "release": "3.48.0"
   },
   {
     "id": "software-factory",
