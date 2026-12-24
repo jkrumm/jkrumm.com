@@ -98,10 +98,8 @@
   --text-md: 16px;
   --text-lg: 20px;
   --text-xl: 24px;
-  /* Two sizes above the ceiling, both on the home page's top only: the
-     statement and the 30-day numbers. */
+  /* One size above the ceiling, on the home page's top only: the statement. */
   --text-2xl: 32px;
-  --text-num: 32px;
 
   /* ── Layout ────────────────────────────────────────────────────────────
      --page-top is BOTH the page's top padding and the sidebar's sticky

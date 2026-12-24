@@ -59,9 +59,9 @@ Invariants, in force order:
   font-weight: inherit }`). Every heading opts back into a size and weight for
   its role.
 - **Size ladder, fixed**: `--text-xs` 13 / `--text-sm` 14 / `--text-md` 16 /
-  `--text-lg` 20 / `--text-xl` 24. Two sizes stand above
-  it, on the home page's top only: `--text-2xl` 32 (the statement) and `--text-num` 32
-  (the 30-day numbers). Hierarchy is carried by **weight** (`--w-body` 400 /
+  `--text-lg` 20 / `--text-xl` 24. Above it stand only the
+  home page's top: `--text-2xl` 32 (the statement) and the 30-day numbers at 32, which
+  `SiteFacts` sets. Hierarchy is carried by **weight** (`--w-body` 400 /
   `--w-med` / `--w-strong`) and the **ink ramp**, never by size.
 - **Ink ramp**: `--ink` is titles, headings and `<strong>` only; `--ink-2` is
   **body copy** (body is the secondary tier on purpose — promoting it flattens
