@@ -28,7 +28,7 @@ live here.
 - **Bun** — package manager + runtime.
 - **No animation library, no router.** Reveals are basalt's `reveal` class, the theme switch its
   `ThemeSwitch`, page changes the browser's view transition; every script starts once per page.
-- **Astro Fonts API** + `@astrojs/sitemap` + hand-rolled SEO (`BaseHead`/JSON-LD).
+- **Astro Fonts API** + `@astrojs/sitemap` + SEO: `BaseHead` draws basalt's `SiteHead` (robots, RSS, Umami beside it), JSON-LD is hand-rolled.
 - **Fonts**: basalt's three faces through `<BasaltFonts />`: `--display` (Hubot Sans, headings, nav, labels; set
   `font-stretch: var(--basalt-font-head-stretch)` beside it), `--sans` (Nunito Sans, body and every digit of a
   heading), `--mono` (JetBrains Mono, data only).
@@ -142,7 +142,7 @@ Read the matching rule before changing files under its paths:
 - `.claude/rules/analytics.md`: Umami events and tracking rules.
 - `.claude/rules/content.md`: career data, activity snapshots, article images and the CDN (`src/data/**`, `src/content/**`, `public/**`).
 
-<!-- basalt:begin 3.55.0 -->
+<!-- basalt:begin 3.57.0 -->
 
 ## basalt-ui (managed — do not hand-edit)
 

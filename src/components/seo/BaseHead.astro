@@ -1,4 +1,5 @@
 ---
+import SiteHead from 'basalt-ui/astro/SiteHead.astro';
 import { SITE, UMAMI } from '@/consts';
 import colors from '@/styles/tokens.json';
 
@@ -9,50 +10,29 @@ interface Props {
   description: string;
   /** Open Graph type for this page. */
   ogType?: 'website' | 'profile' | 'article';
-  /** Open Graph / Twitter image, resolved against `Astro.site`. Falls back to `SITE.ogImage`. */
-  image?: string;
-  /** Canonical path or URL. Falls back to the current pathname. */
-  canonical?: string;
-  /** Mark the page as noindex (still followed). */
-  noindex?: boolean;
 }
 
-const { title, description, ogType = 'website', image, canonical, noindex = false } =
-  Astro.props;
+const { title, description, ogType = 'website' } = Astro.props;
 
-const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
-const ogImage = new URL(image ?? SITE.ogImage, Astro.site).toString();
-
-const robotsContent = [
-  noindex ? 'noindex, follow' : 'index, follow',
-  'max-snippet:-1',
-  'max-image-preview:large',
-  'max-video-preview:-1',
-].join(', ');
+// `themeColor={false}`: one light tag instead of SiteHead's pair, because BaseLayout's script writes
+// the picked scheme into it.
 ---
 
-<title>{title}</title>
-<meta name="description" content={description} />
-<link rel="canonical" href={canonicalURL} />
+<SiteHead
+  title={title}
+  description={description}
+  type={ogType}
+  articleJsonLd={false}
+  siteName={SITE.name}
+  locale={SITE.locale}
+  image={{ src: SITE.ogImage, width: 1200, height: 630 }}
+  themeColor={false}
+  darkReaderLock={false}
+  viewportFit={false}
+/>
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('/rss.xml', Astro.site)} />
-<meta name="robots" content={robotsContent} />
-<!-- The light canvas; the pre-paint script in BaseLayout sets the resolved scheme's. -->
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="theme-color" content={colors.schemes.light.canvas} />
-
-<meta property="og:type" content={ogType} />
-<meta property="og:site_name" content={SITE.name} />
-<meta property="og:url" content={canonicalURL} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:locale" content={SITE.locale} />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
 
 {
   /* Production builds only — dev and preview traffic never reaches Umami. */

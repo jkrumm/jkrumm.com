@@ -48,8 +48,8 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
 <!doctype html>
 <html lang={SITE.locale}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* First: it opens with the charset. */}
+    <BaseHead title={title} description={description} ogType={ogType} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
@@ -62,7 +62,7 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
         // touching localStorage, so a scripts/shots.ts run is deterministic.
         var forced = /[?&]__theme=(light|dark)\b/.exec(location.search);
         if (forced) d.setAttribute('data-theme', forced[1]);
-        // The meta is parsed after this script, hence the second call.
+        // Painted once the document is parsed, and on every scheme change.
         function paint() {
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', canvas[d.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light')]);
@@ -87,7 +87,6 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
 
     <BasaltFonts />
 
-    <BaseHead title={title} description={description} ogType={ogType} />
     {jsonLd && <JsonLd type={jsonLd} project={project} />}
   </head>
   <body>
