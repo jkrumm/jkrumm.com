@@ -1,11 +1,10 @@
 # jkrumm.com
 
-Personal portfolio for Johannes Krumm — a borderless two-column document on
-native scroll: a sticky identity rail on the left, one content column on the
-right (Projects → Experience → Writing → Contact), plus guide/blog reading and
-listing surfaces on the same grid. Separation comes from a whitespace ladder, a
-four-step ink ramp and right-aligned tabular metadata — the site's entire
-hairline budget is two.
+Personal portfolio for Johannes Krumm: a two-column page that uses the browser's own
+scrolling. A sticky identity rail sits on the left and one content column on the
+right (Projects → Experience → Writing → Contact), plus guide and blog reading and
+listing pages on the same grid. Sections are separated by spacing, four shades of
+text and right-aligned dates, with at most two thin rules on the whole site.
 
 ## Stack
 
