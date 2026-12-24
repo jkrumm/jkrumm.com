@@ -37,7 +37,7 @@ const view = (project: Project, child: boolean) => {
 ---
 
 <Section id="projects" label="Projects">
-  <SiteIndex>
+  <SiteIndex markResting>
     {
       lists.map(({ label, nodes }) => (
         <SiteIndexGroup label={label}>
@@ -51,7 +51,7 @@ const view = (project: Project, child: boolean) => {
                     <span class={index > 0 ? 'hidden @regular:inline' : undefined}>{part}</span>
                   ))}
                 </span>
-                <div class="picture">
+                <div slot="media" class="picture">
                   <ProjectScene id={project.id} />
                 </div>
                 {/* Under its row the name stands right above already. */}

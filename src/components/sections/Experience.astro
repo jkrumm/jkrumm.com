@@ -44,8 +44,9 @@ const shown = roles.map((role) =>
   actionHref={brief ? resumeHref : undefined}
 >
   {/* The axis has no room in a narrow column, and the list under it says the same. */}
-  <div class="@container">
-   <div class="reveal hidden @wide:block">
+  {/* One box for both: a hidden timeline then takes no gap above the list. */}
+  <div class="experience @container">
+  <div class="reveal hidden @wide:block">
     <SiteTimeline
       label={`Programming since ${FROM}: jobs, studies and projects on one axis`}
       locale="en-GB"
@@ -54,7 +55,6 @@ const shown = roles.map((role) =>
       lanes={[work, study]}
       pins={built}
     />
-   </div>
   </div>
 
   <ol class="roles">
@@ -119,12 +119,19 @@ const shown = roles.map((role) =>
         ))
     }
   </ol>
+  </div>
 </Section>
 
 <style>
   ol,
   ul {
     list-style: none;
+  }
+
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-group);
   }
 
   .roles {

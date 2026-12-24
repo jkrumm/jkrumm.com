@@ -6,7 +6,7 @@
  * Every number is read from `src/data/figures.json` (`bun run figures`) and the
  * token snapshot (`bun run activity`). None is typed here, and none is rounded up.
  */
-import { SiteDayBars, SiteDayBarsGroup, type SiteDayBarsSeries } from 'basalt-ui/static';
+import { SiteDayBars, SiteDayBarsGroup, SiteFacts, type SiteDayBarsSeries } from 'basalt-ui/static';
 import figuresJson from '@/data/figures.json';
 import tokenJson from '@/data/token-activity.json';
 import { hero } from '@/data/copy';
@@ -24,12 +24,7 @@ const shipped = sum(factory.map((day) => day.shipped));
 const contributions = sum(recent.map((day) => day.commits));
 const tokenTotal = sum(recent.map((day) => day.tokens));
 
-interface Stat {
-  value: string;
-  label: string;
-}
-
-const stats: Stat[] = [
+const stats = [
   { value: full(shipped), label: 'changes shipped' },
   { value: full(figures.merged), label: 'pull requests merged' },
   { value: short(contributions), label: 'GitHub contributions' },
@@ -62,19 +57,13 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     <p class="lede">{hero.lede}</p>
   </header>
 
-  <dl class="stats" aria-label="The last 30 days">
-    {
-      stats.map((stat) => (
-        <div class="stat">
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
-      ))
-    }
-  </dl>
+  <div role="group" aria-label="The last 30 days">
+    <SiteFacts facts={stats} density="dense" valueSize="large" />
+  </div>
 
   <SiteDayBarsGroup className="charts">
     <SiteDayBars
+      draw
       title="GitHub contributions per day"
       locale="en-GB"
       dates={dates}
@@ -83,6 +72,7 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
       resting={`${full(sum(days.map((day) => day.commits)))} since ${since}`}
     />
     <SiteDayBars
+      draw
       title="Tokens per day"
       locale="en-GB"
       dates={dates}
@@ -126,38 +116,6 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     color: var(--ink-2);
   }
 
-  .stats {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    column-gap: calc(var(--basalt-space) * 5);
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: calc(var(--basalt-space) * 0.5);
-    min-width: 0;
-  }
-
-  .stat dt {
-    font-size: var(--text-xs);
-    line-height: var(--basalt-leading-snug);
-    color: var(--faint);
-  }
-
-  /* basalt draws a heading's digits in the body face; the letters beside them follow. */
-  .stat dd {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: var(--text-num);
-    font-weight: 700;
-    line-height: var(--basalt-leading-tight);
-    letter-spacing: var(--basalt-tracking-head);
-    color: var(--ink);
-  }
-
   .factory :global(.charts) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -165,23 +123,7 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     row-gap: var(--space-group);
   }
 
-  @container page (max-width: 1080px) {
-    .stats {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      row-gap: var(--space-block);
-    }
-  }
-
   @container page (max-width: 640px) {
-    .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Seven numbers in two columns: the last takes the row. */
-    .stat:last-child {
-      grid-column: 1 / -1;
-    }
-
     .factory :global(.charts) {
       grid-template-columns: minmax(0, 1fr);
     }

@@ -1882,3 +1882,10 @@ Entry format:
   animates on both. The row open at rest carries neither, so its picture waits for a pointer.
 - Test a production preview with `?preview`: without it the WIP gate covers the page and every pointer probe
   silently misses.
+
+## 2026-12-24: basalt-ui 3.58.0 gives the parts their rest state and draw-in
+
+- `SiteIndex markResting` stamps `data-active` on the row open at rest once the list is in view, so its
+  `ProjectScene` plays without a pointer. `SiteDayBars draw` draws the bars in once.
+- A part hidden in a narrow column must not sit alone in a wrapper inside a flex column: the empty wrapper
+  still takes a gap (`Experience.astro`).
