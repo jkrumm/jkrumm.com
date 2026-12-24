@@ -13,7 +13,7 @@ hairline budget is two.
 - **[Bun](https://bun.sh)** — package manager + task runner.
 - **No animation library** — scroll reveals and the article progress line are CSS scroll-driven animations; page changes are the browser's view transitions.
 - **[Basalt UI](https://basalt-ui.com)** — colours, faces (Hubot Sans, Nunito Sans, JetBrains Mono, self-hosted), the theme switch and the dark mode boot. The layout is the site's own.
-- **`@astrojs/sitemap`** + hand-rolled `BaseHead` / JSON-LD for SEO.
+- **`@astrojs/sitemap`** for SEO: `BaseHead` draws basalt-ui's `SiteHead`, JSON-LD is hand-rolled.
 
 The components are Astro's and basalt-ui's static parts, rendered at build time: no page
 ships React.

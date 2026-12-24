@@ -37,6 +37,6 @@ The home page's own sentences are in `src/data/copy.ts`, the strip above Experie
   rendition, never `@jpg` — Cloudflare ignores `Vary: Accept`, so a
   format-negotiated URL can get cache-poisoned to AVIF for old clients.
 - `public/` stays for the favicon, small SVG diagrams, and the current OG
-  image (`og.png`, wired via `SITE.ogImage` in `src/consts.ts`, resolved
-  absolute in `BaseHead.astro`). Migrating `og.png` to the CDN
+  image (`og.png`, wired via `SITE.ogImage` in `src/consts.ts`, passed by
+  `BaseHead.astro` to basalt's `SiteHead`, which resolves it absolute). Migrating `og.png` to the CDN
   (`rs:fill:1200:630/f:jpg`) is an optional follow-up, not done yet.
