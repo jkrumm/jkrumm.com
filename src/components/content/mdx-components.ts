@@ -12,11 +12,6 @@ import Story from './Story.astro'
 
 export const components = {
   ...siteMdxComponents({ copyLabel: 'Copy code', copiedLabel: 'Copied' }),
-  // Plain headings: basalt's anchored ones lose the `class` under Astro's MDX, which shows the
-  // screen-reader-only footnotes label.
-  h2: 'h2',
-  h3: 'h3',
-  h4: 'h4',
   Figure,
   PullQuote,
   Steps,

@@ -1870,3 +1870,8 @@ Entry format:
 - `ThemeSwitch` stamps no `data-theme` for system: any selector on that attribute needs a
   `prefers-color-scheme` twin (the dark `--shadow-ring`).
 - Back-button restores keep the old scheme; `BaseLayout.astro` presses the stored button on `pageshow`.
+
+## 2026-12-24: basalt's `reveal` survives the minifier since 3.55.0
+
+- Up to 3.54.0 the minifier folded its `animation` shorthand and timeline, so no reveal ran in a production
+  build. To check a bump, grep `dist/_astro/*.css` for `.reveal{animation-name`.

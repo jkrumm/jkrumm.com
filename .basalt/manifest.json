@@ -1,7 +1,7 @@
 {
   "format": 1,
   "profile": "site",
-  "version": "3.51.1",
+  "version": "3.55.0",
   "roots": {
     ".": "site"
   },
@@ -9,8 +9,8 @@
   "managed": {
     ".claude/agents/basalt-site-reviewer.md": "243f6184e4e8ccea9a860c156e3245a129dc5f530116c54c7dddfc6b0f2ce304",
     ".claude/rules/basalt-site.md": "10839c00af5f69eea5a0897ef7b2d43031ad5f58e3af6fc4ebbaa73853202ca0",
-    ".claude/rules/basalt-tokens.md": "5090f620f52d77dc6acb3c4dc5a6d57318c648ca78ecc5abf7bc9ac1434dbec4",
-    ".claude/skills/basalt-landing/SKILL.md": "cab2113dd9a5731dbbb66e917e0f4afaf934bdb3108089a6a81b948855e803c0",
+    ".claude/rules/basalt-tokens.md": "d554f120900eabeedd84cdd3ebd75eb63b6f2657c4957738c3f3d657e709d94f",
+    ".claude/skills/basalt-landing/SKILL.md": "5e2dbbd2e5e22704a159d071ecdd7285fdcb1d5e081042e895bbbce41a85fc87",
     ".claude/skills/basalt-site/references/article.md": "a806e29e1b704ea40756394609b1ea56ac496962df9224d81e9066db2b0d798c",
     ".claude/skills/basalt-site/references/content.md": "b81282338cf026c35acbc9a81ae89d0d8346a9ea088c396db7eabf59dc101b98",
     ".claude/skills/basalt-site/references/docs.md": "89d71b818d1049446995a558d027f377b81e32873612a4d9a8cc2516c72641fa",
