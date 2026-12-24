@@ -15,6 +15,7 @@
     "*.mdx",
     "src/content/**",
     "src/data/registry/**",
+    "docs/plan/**",
     ".basalt/**",
     ".claude/**",
     "src/styles/tokens.css",
