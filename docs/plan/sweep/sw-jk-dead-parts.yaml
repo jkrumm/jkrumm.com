@@ -26,6 +26,8 @@ paths:
   - ".claude/rules"
   - "package.json"
   - "bun.lock"
+  - ".claude/skills/astro-motion-scroll/SKILL.md"
+  - ".claude/skills/career/SKILL.md"
 facts:
   why: |-
     About 330 lines without a reader or written twice, each checked by a second search over the repository.
@@ -33,7 +35,7 @@ facts:
     The files under paths; in src/data only career/, experience.ts, profile.ts, skills.ts and figures.json; in .claude/rules only content.md and layout.md; comments in src/layouts, src/pages/resume and astro.config.mjs.
   change: |-
     - Figure, PullQuote and Steps serve the draft styleguide alone, and their overrides hide basalt-ui's own parts. Delete them, write the styleguide with basalt's Figure, Pull and Steps, and update content.md:31-35, README.md:59 and the waiver in .basalt/record.txt.
-    - Dead: the foot slot of Sidebar.astro (113-119, 295-304); .bleed in global.css:314 and :353 with its two mentions; .big, pulse and keep in ProjectScene.astro; the class at ProjectRegistry.astro:50; the attribute data-section; the unread constants and fields of consts.ts:11, 47, 70-73, career/types.ts:53, 100, 107, 117 and experience.ts; the option pinned in content.config.ts:16 and :29.
+    - Dead: the foot slot of Sidebar.astro (113-119, 295-304); .bleed in global.css:314 and :353 with its mentions, .claude/skills/astro-motion-scroll/SKILL.md:68 among them; .big, pulse and keep in ProjectScene.astro; the class at ProjectRegistry.astro:50; the attribute data-section; the unread constants and fields of consts.ts:11, 47, 70, 72 and 73 (71, linkedin, is read), career/types.ts:53, 100, 107, 117 and experience.ts (Target.label also stands in the example of .claude/skills/career/SKILL.md:69); the option pinned in content.config.ts:16 and :29.
     - figures.ts:44 and :79-82: the yearly totals (one request per year) and the mean have no reader. Keep the merge that saves days older than 30: nothing else holds them.
     - Once instead of often: the published filter and the neighbour and related lists of blog and guide (seven files), and FAMILY_ORDER, which Factory.astro:46 repeats.
     - The direct pin of @astrojs/markdown-satteri, which nothing imports.
