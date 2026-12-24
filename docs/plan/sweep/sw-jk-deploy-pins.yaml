@@ -1,0 +1,19 @@
+title: "The deploy workflow runs its actions by commit, not by tag"
+kind: chore
+prio: 20
+paths:
+  - ".github/workflows/deploy.yml"
+facts:
+  why: |-
+    deploy.yml:44, 49, 85 and 88 use actions/checkout and oven-sh/setup-bun by tag in the jobs that later hold the Cloudflare token.
+  change: |-
+    Pin both by commit with the version as a comment, as free-planning-poker's ci.yml does (checkout 3d3c42e5aac5ba805825da76410c181273ba90b1 v7.0.1, setup-bun 0c5077e51419868618aeaa5fe8019c62421857d6 v2.2.0), after checking that each commit is the one its release tag names.
+  acceptance: |-
+    - No external action by tag is left in .github (rg quoted).
+    - The deploy of this commit is green and `make version` prints it.
+  evidence: |-
+    Read at commit 6dfbe5c on 2026-12-24 by one agent and judged by a second (verdict: confirmed); static reading, nothing was run. Re-check each line before acting; drop a step whose line no longer holds and say so.
+  decided: |-
+    Permissions, triggers and concurrency stay: the sweep's.
+  not: |-
+    The secrets.
