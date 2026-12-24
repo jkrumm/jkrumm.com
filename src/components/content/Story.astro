@@ -46,7 +46,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
   .story {
     --out: clamp(0px, calc((100vw - 1044px) / 2), 220px);
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(210px, 1fr);
+    grid-template-columns: minmax(0, 1.75fr) minmax(calc(var(--basalt-space) * 52.5), 1fr);
     gap: calc(var(--basalt-space) * 10);
     width: calc(100% + var(--out));
     margin-block: var(--space-group);
@@ -54,6 +54,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
 
   .stage {
     position: sticky;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- centres the 540px sticky picture in the window */
     top: max(24px, calc(50vh - 270px));
     align-self: start;
   }
@@ -64,6 +65,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
     height: auto;
     border-radius: var(--basalt-radius-inset);
     background: var(--panel);
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- the site's own ring: inset in dark, outset in light */
     box-shadow: var(--shadow-ring);
   }
 
@@ -85,7 +87,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
     line-height: var(--basalt-text-base-lh);
     color: var(--ink-2);
     opacity: 0.32;
-    transition: opacity 250ms ease;
+    transition: opacity var(--basalt-dur-base) var(--basalt-ease);
   }
 
   /* The first and last step stand level with the picture, without a gap before or after. */
@@ -123,7 +125,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
     color: var(--ink);
   }
 
-  @media (max-width: 800px) {
+  @container page (max-width: 800px) {
     .story {
       display: block;
       width: 100%;
@@ -132,7 +134,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
     .stage {
       top: 0;
       z-index: 2;
-      margin-inline: calc(-1 * var(--page-inset));
+      margin-inline: calc(var(--basalt-space) * -6);
       padding: calc(var(--basalt-space) * 2.5) var(--page-inset) calc(var(--basalt-space) * 3);
       background: var(--bg);
     }

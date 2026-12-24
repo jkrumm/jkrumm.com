@@ -1,4 +1,5 @@
 /* How a diagram looks: Story.astro on the page, scripts/diagrams.ts in the exported files. */
+/* stylelint-disable declaration-property-value-disallowed-list -- a drawing: sizes in viewBox units, and its export reads these names */
 .diagram text {
   font-family: var(--sans);
 }

@@ -15,7 +15,8 @@ document with its own pt-based type system. None of these invariants apply to it
 Reading surfaces override `--content-w` to `--reading-w` (720px); the guide/blog
 indexes use the shell unchanged. The home page is `.shell.overview`: a 944px column on a
 tighter rhythm, with things side by side. Below 900px the grid
-collapses to one column and the rail becomes the first static block.
+collapses to one column and the rail becomes the first static block. Width queries are
+`@container page` (the container is `body`); it cannot style `body` or `:root`, so overrides sit on `.shell`.
 `align-self: start` on the rail is load-bearing: a stretched grid item cannot
 `position: sticky`.
 

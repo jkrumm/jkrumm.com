@@ -125,14 +125,14 @@ const view = (project: Project, child: boolean) => {
   .tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
+    gap: calc(var(--basalt-space) * 1) calc(var(--basalt-space) * 3.5);
     list-style: none;
     color: var(--ink);
   }
 
   .facts {
     display: grid;
-    gap: 5px;
+    gap: calc(var(--basalt-space) * 1);
     list-style: none;
     color: var(--muted);
   }
@@ -140,7 +140,7 @@ const view = (project: Project, child: boolean) => {
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: calc(var(--basalt-space) * 1) calc(var(--basalt-space) * 4);
   }
 
   .built {
@@ -149,7 +149,7 @@ const view = (project: Project, child: boolean) => {
   }
 
   /* A phone keeps the name on one line: the first number stays. */
-  @media (max-width: 640px) {
+  @container page (max-width: 640px) {
     .meta span + span {
       display: none;
     }

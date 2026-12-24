@@ -17,7 +17,8 @@ interface Drawn {
 function follow(root: HTMLElement, story: Story): void {
   const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')]
   const cut = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const stacked = window.matchMedia('(max-width: 800px)')
+  // Stacked is the stylesheet's call (Story.astro): there the story is no longer a grid.
+  const stacked = (): boolean => getComputedStyle(root).display === 'block'
 
   const nodes = new Map<string, Drawn>()
   for (const group of root.querySelectorAll<SVGGElement>('[data-node]')) {
@@ -56,10 +57,11 @@ function follow(root: HTMLElement, story: Story): void {
 
   let shown = -1
   const update = (): void => {
-    const line = window.innerHeight * (stacked.matches ? 0.68 : 0.5)
+    const narrow = stacked()
+    const line = window.innerHeight * (narrow ? 0.68 : 0.5)
     const centres = steps.map((step) => {
       const box = step.getBoundingClientRect()
-      return stacked.matches ? box.top + 60 : box.top + box.height / 2
+      return narrow ? box.top + 60 : box.top + box.height / 2
     })
     let progress = 0
     for (let i = 0; i < centres.length - 1; i++) {

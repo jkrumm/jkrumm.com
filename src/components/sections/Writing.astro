@@ -53,14 +53,14 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
 <style>
   .columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 20px 44px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--basalt-space) * 85)), 1fr));
+    gap: calc(var(--basalt-space) * 5) calc(var(--basalt-space) * 11);
   }
 
   .column {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: calc(var(--basalt-space) * 1);
     min-width: 0;
   }
 
@@ -73,30 +73,30 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: calc(var(--basalt-space) * 0.5);
   }
 
   .row {
     display: flex;
     flex-direction: column;
-    margin-inline: -12px;
-    padding: 7px 12px;
-    border-radius: 8px;
-    transition: background var(--dur-hover) ease;
+    margin-inline: calc(var(--basalt-space) * -3);
+    padding: calc(var(--basalt-space) * 1.5) calc(var(--basalt-space) * 3);
+    border-radius: var(--basalt-radius-ctrl);
+    transition: background var(--dur-hover) var(--basalt-ease);
   }
 
   .head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    gap: calc(var(--basalt-space) * 4);
   }
 
   .title {
     font-family: var(--display);
     font-stretch: var(--basalt-font-head-stretch);
     font-weight: var(--w-med);
-    line-height: 1.4;
+    line-height: var(--basalt-leading-ui);
     color: var(--ink);
   }
 
@@ -108,7 +108,7 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
 
   .about {
     font-size: var(--text-sm);
-    line-height: 1.45;
+    line-height: var(--basalt-leading-body);
     color: var(--muted);
     text-wrap: pretty;
   }

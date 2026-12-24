@@ -45,6 +45,15 @@
         "--format",
         "json"
       ]
+    },
+    {
+      "out": "src/styles/basalt.tokens.css",
+      "format": "css",
+      "flags": [
+        "--extra",
+        "src/basalt.tokens.ts"
+      ]
     }
-  ]
+  ],
+  "extra": "src/basalt.tokens.ts"
 }

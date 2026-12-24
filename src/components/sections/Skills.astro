@@ -49,12 +49,12 @@ import { skillGroups } from '@/data/skills';
   .groups {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: calc(var(--basalt-space) * 1.5);
   }
 
   .entry {
     display: grid;
-    grid-template-columns: 116px minmax(0, 1fr);
+    grid-template-columns: calc(var(--basalt-space) * 29) minmax(0, 1fr);
     align-items: baseline;
     gap: var(--space-block);
   }
@@ -64,8 +64,8 @@ import { skillGroups } from '@/data/skills';
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-sm);
     color: var(--faint);
-    line-height: 1.5;
-    padding-top: 1px;
+    line-height: var(--basalt-leading-body);
+    padding-top: 0;
   }
 
   .items {
@@ -73,8 +73,8 @@ import { skillGroups } from '@/data/skills';
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    column-gap: 16px;
-    row-gap: 4px;
+    column-gap: calc(var(--basalt-space) * 4);
+    row-gap: calc(var(--basalt-space) * 1);
   }
 
   .skill {
@@ -82,10 +82,10 @@ import { skillGroups } from '@/data/skills';
     color: var(--ink-2);
   }
 
-  @media (max-width: 560px) {
+  @container page (max-width: 560px) {
     .entry {
       grid-template-columns: 1fr;
-      gap: 4px;
+      gap: calc(var(--basalt-space) * 1);
     }
   }
 </style>

@@ -14,7 +14,8 @@
   ],
   "ignoreFiles": [
     "src/styles/tokens.css",
-    "src/styles/tokens.json"
+    "src/styles/tokens.json",
+    "src/styles/basalt.tokens.css"
   ],
   "rules": {
     "color-no-hex": [

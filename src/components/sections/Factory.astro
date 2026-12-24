@@ -107,7 +107,7 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
   .intro {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: calc(var(--basalt-space) * 2.5);
   }
 
   .statement {
@@ -115,8 +115,8 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-2xl);
     font-weight: var(--w-strong);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: var(--basalt-leading-tight);
+    letter-spacing: var(--basalt-tracking-head);
     color: var(--ink);
     text-wrap: balance;
   }
@@ -130,20 +130,20 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     margin: 0;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    column-gap: 20px;
+    column-gap: calc(var(--basalt-space) * 5);
   }
 
   .stat {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    gap: 2px;
+    gap: calc(var(--basalt-space) * 0.5);
     min-width: 0;
   }
 
   .stat dt {
     font-size: var(--text-xs);
-    line-height: 1.35;
+    line-height: var(--basalt-leading-snug);
     color: var(--faint);
   }
 
@@ -153,26 +153,26 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
     font-family: var(--sans);
     font-size: var(--text-num);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: var(--basalt-leading-tight);
+    letter-spacing: var(--basalt-tracking-head);
     color: var(--ink);
   }
 
   .factory :global(.charts) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
+    column-gap: calc(var(--basalt-space) * 8);
     row-gap: var(--space-group);
   }
 
-  @media (max-width: 1080px) {
+  @container page (max-width: 1080px) {
     .stats {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       row-gap: var(--space-block);
     }
   }
 
-  @media (max-width: 640px) {
+  @container page (max-width: 640px) {
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

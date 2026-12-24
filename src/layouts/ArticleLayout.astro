@@ -195,11 +195,12 @@ const neighbours = [
     left: 0;
     right: 0;
     height: 2px;
-    z-index: 30;
+    z-index: var(--basalt-z-panel);
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: left;
     animation-name: reading-progress-grow;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- a scroll-driven progress line follows the scroll one to one */
     animation-timing-function: linear;
     animation-fill-mode: forwards;
     animation-timeline: scroll(root block);
@@ -221,7 +222,7 @@ const neighbours = [
      above is passed the same value so both edges line up. */
   .article-shell {
     --content-w: var(--reading-w);
-    padding-block: 64px var(--space-section);
+    padding-block: calc(var(--basalt-space) * 16) var(--space-section);
   }
 
   /* --------------------------- Contents (mobile) --------------------------- */
@@ -236,23 +237,23 @@ const neighbours = [
   .mobile-toc__summary {
     cursor: pointer;
     font-size: var(--text-xs);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--basalt-tracking-label);
     text-transform: uppercase;
     color: var(--faint);
   }
 
   .mobile-toc__list {
     display: grid;
-    gap: 6px;
+    gap: calc(var(--basalt-space) * 1.5);
     margin-top: var(--space-row);
     list-style: none;
     font-size: var(--text-sm);
-    line-height: 1.45;
+    line-height: var(--basalt-leading-body);
     color: var(--muted);
   }
 
   .mobile-toc__item--sub {
-    padding-left: 12px;
+    padding-left: calc(var(--basalt-space) * 3);
   }
 
   .mobile-toc__list a {
@@ -269,7 +270,7 @@ const neighbours = [
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: calc(var(--basalt-space) * 2);
     font-size: var(--text-sm);
     color: var(--faint);
   }
@@ -280,7 +281,7 @@ const neighbours = [
     font-weight: var(--w-strong);
     /* Normal width, like the prose headings (global.css): big and open, not condensed. */
     font-stretch: 100%;
-    line-height: 1.3;
+    line-height: var(--basalt-leading-snug);
     letter-spacing: 0;
     color: var(--ink);
   }
@@ -289,7 +290,7 @@ const neighbours = [
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: calc(var(--basalt-space) * 2);
     font-size: var(--text-sm);
     color: var(--faint);
   }
@@ -308,7 +309,7 @@ const neighbours = [
 
   .foot__label {
     font-size: var(--text-xs);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--basalt-tracking-label);
     text-transform: uppercase;
     color: var(--faint);
   }
@@ -323,9 +324,9 @@ const neighbours = [
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
+    gap: calc(var(--basalt-space) * 4);
     min-height: 44px;
-    padding-block: 8px;
+    padding-block: calc(var(--basalt-space) * 2);
   }
 
   .neighbour__title {
@@ -346,10 +347,10 @@ const neighbours = [
     color: var(--muted);
   }
 
-  @media (max-width: 900px) {
+  @container page (max-width: 900px) {
     .article-shell {
       --content-w: 100%;
-      padding-block: 40px var(--space-section);
+      padding-block: calc(var(--basalt-space) * 10) var(--space-section);
     }
 
     .mobile-toc {

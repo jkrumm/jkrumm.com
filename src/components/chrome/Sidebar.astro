@@ -138,9 +138,10 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
   .avatar {
     width: 56px;
     height: 56px;
-    border-radius: 12px;
+    border-radius: var(--basalt-radius-inset);
     overflow: hidden;
     background: var(--panel);
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- the site's own ring: inset in dark, outset in light */
     box-shadow: var(--shadow-ring);
   }
 
@@ -160,13 +161,13 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
     font-size: var(--text-md);
     font-weight: var(--w-med);
     color: var(--faint);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--basalt-tracking-label);
   }
 
   .identity {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: calc(var(--basalt-space) * 0.5);
   }
 
   /* Plain ink, no arrow, no "Back" — the name is the way home on every
@@ -194,8 +195,8 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
     font-family: var(--display);
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-lg);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    line-height: var(--basalt-leading-snug);
+    letter-spacing: var(--basalt-tracking-head);
   }
 
   .name {
@@ -210,7 +211,7 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
 
   .bio {
     font-size: var(--text-sm);
-    line-height: 1.55;
+    line-height: var(--basalt-leading-body);
     color: var(--muted);
   }
 
@@ -225,7 +226,7 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
   .nav {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: calc(var(--basalt-space) * 0.5);
     flex-shrink: 1;
     min-height: 0;
     overflow-y: auto;
@@ -238,20 +239,20 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
 
   /* A TOC sub-item (an h3 inside an article) indents one step. */
   .nav a.sub {
-    padding-left: 12px;
+    padding-left: calc(var(--basalt-space) * 3);
   }
 
   .nav a {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-block: 4px;
+    gap: calc(var(--basalt-space) * 2);
+    padding-block: calc(var(--basalt-space) * 1);
     font-family: var(--display);
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-md);
     font-weight: var(--w-med);
     color: var(--muted);
-    transition: color var(--dur-hover) ease;
+    transition: color var(--dur-hover) var(--basalt-ease);
   }
 
   /* The active marker is a 6px dot — one of the only three places accent is
@@ -259,9 +260,9 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
   .dot {
     width: 6px;
     height: 6px;
-    border-radius: 999px;
+    border-radius: 9999px;
     background: transparent;
-    transition: background var(--dur-hover) ease;
+    transition: background var(--dur-hover) var(--basalt-ease);
   }
 
   /* Matches BOTH `aria-current="true"` (scroll-spy, set by portfolio.ts) and
@@ -281,14 +282,14 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
   .links {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 16px;
-    row-gap: 4px;
+    column-gap: calc(var(--basalt-space) * 4);
+    row-gap: calc(var(--basalt-space) * 1);
   }
 
   .links a {
     font-size: var(--text-sm);
     color: var(--muted);
-    transition: color var(--dur-hover) ease;
+    transition: color var(--dur-hover) var(--basalt-ease);
   }
 
   /* Optional per-page action (e.g. /resume's "Download PDF") — a slot rather
@@ -311,7 +312,7 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
 
   /* ── Mobile: the rail unrolls. Nav becomes a horizontal scroller that bleeds
      to the viewport edge; labels always stay visible (no pill, no popover). ── */
-  @media (max-width: 900px) {
+  @container page (max-width: 900px) {
     .bio {
       max-width: 48ch;
     }
@@ -322,12 +323,12 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
        article TOC) doesn't apply once the rail is a static, unbounded block. */
     .nav {
       flex-direction: row;
-      gap: 16px;
+      gap: calc(var(--basalt-space) * 4);
       width: 100%;
       overflow-x: auto;
       overflow-y: visible;
       min-height: auto;
-      margin-inline: calc(-1 * var(--page-inset));
+      margin-inline: calc(var(--basalt-space) * -6);
       padding-inline: var(--page-inset);
     }
 

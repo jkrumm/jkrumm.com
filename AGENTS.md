@@ -21,7 +21,7 @@ live here.
 - **basalt-ui** (profile `site`): colours, faces and the scheme boot come from it, the layout is the site's own.
   `src/styles/tokens.css` and `tokens.json` are generated (`basalt-ui sync`); `global.css` maps them to the site's
   names. A new class name must not be a Tailwind utility (`outline`, `reveal`, `block`): basalt's sheet is on every page.
-  `.oxlintrc.json` adds basalt's rules for `basalt-ui lint`; plain `bun lint` reads `.oxlintrc.base.json`. Findings older than the move are held in `.basalt/baseline.json` and only go down (`basalt-ui lint --stats`).
+  `.oxlintrc.json` adds basalt's rules for `basalt-ui lint`; plain `bun lint` reads `.oxlintrc.base.json`. There is no baseline: a new finding fails, and a value no token holds takes a waiver that says why. The site's own line heights are `--basalt-leading-*` (`src/basalt.tokens.ts`, `basalt-ui sync`). Every width query is `@container page` (`body`, `global.css`), never `@media`.
 - **Alchemy v2** deploys to Cloudflare Workers static assets (no adapter, no
   SSR). `infra/` is its own workspace package; `alchemy`, `effect` and friends
   are pinned exactly there. Wiring and gotchas: `docs/alchemy.md`.

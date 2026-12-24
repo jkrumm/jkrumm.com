@@ -2,6 +2,7 @@
  * The numbers of the home page's "Factory" section: `src/data/figures.json`
  * (written by scripts/figures.ts) joined with the token snapshot, one row per day.
  */
+import { createFormat } from 'basalt-ui'
 import { FAMILY_ORDER, type TokenActivityData, type TokenFamily } from './token-activity'
 
 export interface Figures {
@@ -44,8 +45,8 @@ export function daily(figures: Figures, tokens: TokenActivityData): Day[] {
     })
 }
 
-const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
-const plain = new Intl.NumberFormat('en-US')
+const format = createFormat({ locale: 'en-US' })
 
-export const short = (value: number): string => compact.format(value)
-export const full = (value: number): string => plain.format(Math.round(value))
+export const short = (value: number): string =>
+  format.number(value, { notation: 'compact', maximumFractionDigits: 1 })
+export const full = (value: number): string => format.number(Math.round(value))

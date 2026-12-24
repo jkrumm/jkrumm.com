@@ -65,9 +65,9 @@ const rows: { label: string; value: string; href?: string }[] = [
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 6px 24px;
+    gap: calc(var(--basalt-space) * 1.5) calc(var(--basalt-space) * 6);
     margin-top: var(--space-section);
-    padding-block: 18px 40px;
+    padding-block: calc(var(--basalt-space) * 4) calc(var(--basalt-space) * 10);
     /* Permitted hairline 2 of 2. */
     border-top: 1px solid var(--divider);
     font-size: var(--text-xs);
@@ -77,13 +77,13 @@ const rows: { label: string; value: string; href?: string }[] = [
   dl {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 24px;
+    gap: calc(var(--basalt-space) * 1.5) calc(var(--basalt-space) * 6);
     margin: 0;
   }
 
   .row {
     display: flex;
-    gap: 8px;
+    gap: calc(var(--basalt-space) * 2);
   }
 
   dd {

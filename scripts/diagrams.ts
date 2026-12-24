@@ -20,7 +20,9 @@ const OUT = new URL('../public/diagrams/', import.meta.url)
 const css = await Bun.file(new URL('../src/styles/global.css', import.meta.url)).text()
 const basalt = await Bun.file(new URL('../src/styles/tokens.css', import.meta.url)).text()
 const styles = await Bun.file(new URL('../src/styles/diagram.css', import.meta.url)).text()
-const look = styles.slice(0, styles.indexOf('@media (prefers-reduced-motion'))
+const look = styles
+  .slice(0, styles.indexOf('@media (prefers-reduced-motion'))
+  .replace(/\/\* stylelint-[\s\S]*?\*\/\n/g, '')
 
 /** Every custom property a rule block declares. */
 function declared(sheet: string, selector: string): Map<string, string> {

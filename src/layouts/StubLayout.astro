@@ -34,7 +34,7 @@ const { title, description, category, heading, note } = Astro.props;
 
 <style>
   .stub-shell {
-    padding-block: 64px var(--space-section);
+    padding-block: calc(var(--basalt-space) * 16) var(--space-section);
   }
 
   .stub {
@@ -44,7 +44,7 @@ const { title, description, category, heading, note } = Astro.props;
 
   .stub__eyebrow {
     font-size: var(--text-xs);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--basalt-tracking-label);
     text-transform: uppercase;
     color: var(--faint);
   }
@@ -54,7 +54,7 @@ const { title, description, category, heading, note } = Astro.props;
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-xl);
     font-weight: var(--w-strong);
-    letter-spacing: -0.01em;
+    letter-spacing: var(--basalt-tracking-head);
     color: var(--ink);
   }
 
@@ -63,9 +63,9 @@ const { title, description, category, heading, note } = Astro.props;
     color: var(--ink-2);
   }
 
-  @media (max-width: 900px) {
+  @container page (max-width: 900px) {
     .stub-shell {
-      padding-block: 40px var(--space-section);
+      padding-block: calc(var(--basalt-space) * 10) var(--space-section);
     }
   }
 </style>

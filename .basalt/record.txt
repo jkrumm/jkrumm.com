@@ -1,4 +1,22 @@
 # Every waived rule and every seam use in this app, one line each.
 # Written by `basalt-ui lint --stats`: commit it, never edit it by hand.
+waiver color-no-hex src/components/resume/ResumeSheet.astro -- paper, set in pt
+waiver color-no-hex src/components/sections/ProjectScene.astro -- a drawing: sizes in viewBox units, fixed colors of cards and table, motion timed step by step
+waiver declaration-property-value-allowed-list src/components/chrome/Sidebar.astro -- the site's own ring: inset in dark, outset in light
+waiver declaration-property-value-allowed-list src/components/content/Figure.astro -- the site's own ring: inset in dark, outset in light
+waiver declaration-property-value-allowed-list src/components/content/Story.astro -- the site's own ring: inset in dark, outset in light
+waiver declaration-property-value-allowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt
+waiver declaration-property-value-allowed-list src/components/sections/Contact.astro -- a form field's underline, drawn without a border
+waiver declaration-property-value-allowed-list src/components/sections/Contact.astro -- a form field's underline, drawn without a border
+waiver declaration-property-value-allowed-list src/pages/projects/[id].astro -- the site's own ring: inset in dark, outset in light
+waiver declaration-property-value-disallowed-list src/components/content/Story.astro -- centres the 540px sticky picture in the window
+waiver declaration-property-value-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt
+waiver declaration-property-value-disallowed-list src/components/sections/Contact.astro -- the honeypot field sits off screen
+waiver declaration-property-value-disallowed-list src/components/sections/ProjectScene.astro -- a drawing: sizes in viewBox units, fixed colors of cards and table, motion timed step by step
+waiver declaration-property-value-disallowed-list src/layouts/ArticleLayout.astro -- a scroll-driven progress line follows the scroll one to one
+waiver declaration-property-value-disallowed-list src/styles/diagram.css -- a drawing: sizes in viewBox units, and its export reads these names
+waiver declaration-property-value-disallowed-list src/styles/global.css -- the arrow scales with the link it follows
+waiver function-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt
 waiver media-feature-name-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme
+waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, differs per scheme
 waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme

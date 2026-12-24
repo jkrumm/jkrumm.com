@@ -66,7 +66,7 @@
 
   /* Accent */
   --accent: var(--basalt-brand);
-  --accent-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+  --accent-glow: color-mix(in srgb, var(--basalt-brand) 18%, transparent);
   --accent-fill: var(--basalt-brand-fill);
   --on-accent: var(--basalt-on-brand);
 
@@ -145,6 +145,7 @@
 
 /* Dark: basalt's tokens switch by themselves. The ring is the one construction
    that differs, an inset edge instead of an outer hairline. */
+/* stylelint-disable-next-line selector-disallowed-list -- a shape, not a color, differs per scheme */
 [data-theme='dark'] {
   --shadow-ring: inset 0 0 0 1px var(--ring);
 }
@@ -189,11 +190,13 @@
 
   body {
     margin: 0;
+    /* What every width query on the site reads (`@container page`): the window less its scrollbar. */
+    container: page / inline-size;
     background: var(--bg);
     color: var(--ink-2);
     font-family: var(--sans);
     font-size: var(--text-md);
-    line-height: 1.6;
+    line-height: var(--basalt-leading-prose);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: var(--accent-glow);
@@ -254,7 +257,7 @@ time,
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--basalt-radius-chip);
 }
 
 ::selection {
@@ -331,8 +334,8 @@ time,
 }
 
 /* ── Below 900px: one column, rail becomes the first static block ────────── */
-@media (max-width: 900px) {
-  :root {
+@container page (max-width: 900px) {
+  .shell {
     --page-top: 64px;
     --space-section: 72px;
     --content-w: 100%;
@@ -362,7 +365,7 @@ time,
   .shell > .sidebar {
     grid-column: full;
     position: static;
-    margin-bottom: 48px;
+    margin-bottom: calc(var(--basalt-space) * 12);
     max-height: none;
   }
 }
@@ -379,10 +382,10 @@ time,
       returns to full ink.
    ========================================================================== */
 .plate {
-  margin-inline: -12px;
-  padding-inline: 12px;
-  border-radius: 8px;
-  transition: background var(--dur-hover) ease;
+  margin-inline: calc(var(--basalt-space) * -3);
+  padding-inline: calc(var(--basalt-space) * 3);
+  border-radius: var(--basalt-radius-ctrl);
+  transition: background var(--dur-hover) var(--basalt-ease);
 }
 
 .u {
@@ -390,7 +393,7 @@ time,
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--divider);
-  transition: text-decoration-color var(--dur-hover) ease;
+  transition: text-decoration-color var(--dur-hover) var(--basalt-ease);
 }
 
 @media (hover: hover) {
@@ -417,7 +420,8 @@ time,
   content: '↗';
   font-family: ui-sans-serif, system-ui, sans-serif;
   display: inline-block;
-  margin-left: 0.3em;
+  margin-left: var(--basalt-space);
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the arrow scales with the link it follows */
   font-size: 0.85em;
   color: var(--faint);
 }

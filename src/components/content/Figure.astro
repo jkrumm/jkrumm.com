@@ -34,6 +34,7 @@ const { src, alt, caption, credit } = Astro.props;
 <style>
   .figure img {
     border-radius: var(--basalt-radius-inset);
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- the site's own ring: inset in dark, outset in light */
     box-shadow: var(--shadow-ring);
   }
 </style>

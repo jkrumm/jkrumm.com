@@ -82,7 +82,7 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
 
 <style>
   .index-shell {
-    padding-block: 64px var(--space-section);
+    padding-block: calc(var(--basalt-space) * 16) var(--space-section);
   }
 
   .masthead {
@@ -92,7 +92,7 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
 
   .masthead__eyebrow {
     font-size: var(--text-xs);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--basalt-tracking-label);
     text-transform: uppercase;
     color: var(--faint);
   }
@@ -102,7 +102,7 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
     font-stretch: var(--basalt-font-head-stretch);
     font-size: var(--text-xl);
     font-weight: var(--w-strong);
-    letter-spacing: -0.01em;
+    letter-spacing: var(--basalt-tracking-head);
     color: var(--ink);
   }
 
@@ -117,7 +117,7 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: calc(var(--basalt-space) * 2);
     font-size: var(--text-sm);
     color: var(--faint);
   }
@@ -126,7 +126,7 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
     display: inline-flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: calc(var(--basalt-space) * 2);
   }
 
   .foot__teaser {
@@ -140,9 +140,9 @@ const { title, description, category, heading, intro, stats, crossTeaser, crossL
     color: var(--ink);
   }
 
-  @media (max-width: 900px) {
+  @container page (max-width: 900px) {
     .index-shell {
-      padding-block: 40px var(--space-section);
+      padding-block: calc(var(--basalt-space) * 10) var(--space-section);
     }
   }
 </style>

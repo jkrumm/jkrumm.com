@@ -55,7 +55,7 @@ const { groups, label } = Astro.props;
   .group__label {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: calc(var(--basalt-space) * 4);
     margin-bottom: var(--space-row);
     font-size: var(--text-sm);
     color: var(--faint);
@@ -77,9 +77,9 @@ const { groups, label } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
+    gap: calc(var(--basalt-space) * 4);
     min-height: 44px;
-    padding-block: 8px;
+    padding-block: calc(var(--basalt-space) * 2);
   }
 
   .row__title {
@@ -89,7 +89,7 @@ const { groups, label } = Astro.props;
   }
 
   .row__lead {
-    margin-right: 12px;
+    margin-right: calc(var(--basalt-space) * 3);
     font-size: var(--text-sm);
     font-weight: var(--w-body);
     color: var(--faint);
