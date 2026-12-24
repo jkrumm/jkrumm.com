@@ -145,15 +145,15 @@ function initDetailsOpen(): void {
   document.addEventListener('toggle', onToggle, true)
 }
 
-// ---- Preview hover: `[data-track-hover="<id>"]`, dwell ≥600ms -------------
+// ---- Preview hover: a `SiteIndex` row, dwell ≥600ms; the id ends its link --
 function initPreviewHover(): void {
-  const targets = [...document.querySelectorAll<HTMLElement>('[data-track-hover]')]
+  const targets = [...document.querySelectorAll<HTMLElement>('[data-slot="site-index-row"]')]
   if (!targets.length) return
   const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>()
 
   const onEnter = (e: PointerEvent): void => {
     const el = e.currentTarget as HTMLElement
-    const id = el.dataset.trackHover
+    const id = el.querySelector('a')?.getAttribute('href')?.split('/').pop()
     if (!id) return
     timers.set(
       el,

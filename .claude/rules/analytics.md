@@ -23,6 +23,6 @@ names, small flat data objects. Events: `scroll-depth` {path, depth} at
 `mailto:` link · `resume-download` for the résumé PDF link · `theme-change`
 {theme} when a click changes `data-theme` on `<html>` (absent = `system`)
 · `details-open` {name} for any `<details>` opened (`data-track` or the summary
-text) · `preview-hover` {id} for `[data-track-hover="<id>"]` hovered ≥600ms ·
+text) · `preview-hover` {id} for a project row (`[data-slot="site-index-row"]`) hovered ≥600ms ·
 `nav-click` {label} for `[data-nav-link]` clicks · `contact-submit` on the
 Contact section's form submit. Every navigation loads a document, so Umami counts pageviews itself.

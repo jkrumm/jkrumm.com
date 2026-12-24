@@ -7,8 +7,9 @@
  * fact-base order. /resume is the same component with every highlight.
  */
 import Section from '@/components/primitives/Section.astro';
-import Timeline from '@/components/sections/Timeline.astro';
+import { SiteTimeline } from 'basalt-ui/static';
 import { education, resumeHref, roles } from '@/data/experience';
+import { built, FROM, study, TO, work } from '@/data/timeline';
 
 interface Props {
   /** The home page: of the IU role only what BRIEF names, and the way to the rest. */
@@ -42,7 +43,19 @@ const shown = roles.map((role) =>
   actionLabel={brief ? 'Résumé →' : undefined}
   actionHref={brief ? resumeHref : undefined}
 >
-  <Timeline />
+  {/* The axis has no room in a narrow column, and the list under it says the same. */}
+  <div class="@container">
+   <div class="reveal hidden @wide:block">
+    <SiteTimeline
+      label={`Programming since ${FROM}: jobs, studies and projects on one axis`}
+      locale="en-GB"
+      from={`${FROM}-01`}
+      to={`${TO}-01`}
+      lanes={[work, study]}
+      pins={built}
+    />
+   </div>
+  </div>
 
   <ol class="roles">
     {

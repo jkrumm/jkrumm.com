@@ -96,8 +96,8 @@ Invariants, in force order:
   to the padding, so text never reflows), `.u` (always-on faint underline that
   darkens), `.dim-group` (siblings recede, hovered item returns to full ink). No
   scale, no translate, no per-row shadow, no colour inversion. A project's panel opens beside
-  the list (home page and /resume), level with its row (`ProjectRow.astro`, `home.ts`), so the other rows stay
-  readable; without room, or on touch, the row's button opens it in the flow.
+  the list (home page and /resume), level with its row (basalt's `SiteIndex`, `ProjectRegistry.astro`), so the
+  other rows stay readable; without room, or on touch, the row's button opens it in the flow.
 
 Deleted with the bento — do not import, reference, or reintroduce:
 `PageBox`, `SectionShell`, `Grid`, `Cell`, `SectionHeader`, `Chip`,

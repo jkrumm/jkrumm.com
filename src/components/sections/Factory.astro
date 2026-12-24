@@ -6,7 +6,7 @@
  * Every number is read from `src/data/figures.json` (`bun run figures`) and the
  * token snapshot (`bun run activity`). None is typed here, and none is rounded up.
  */
-import DayChart from '@/components/primitives/DayChart.astro';
+import { SiteDayBars, SiteDayBarsGroup, type SiteDayBarsSeries } from 'basalt-ui/static';
 import figuresJson from '@/data/figures.json';
 import tokenJson from '@/data/token-activity.json';
 import { hero } from '@/data/copy';
@@ -39,6 +39,8 @@ const stats: Stat[] = [
   { value: figures.acts.toFixed(1), label: 'times I step in per 100 changes, once planned' },
 ];
 
+// The part takes a series ref; the site's chart names already are basalt's series variables.
+const ref = (color: string) => color as SiteDayBarsSeries['series'];
 const COLORS: Record<TokenFamily, string> = {
   claude: 'var(--chart-3)',
   deepseek: 'var(--chart-1)',
@@ -52,8 +54,6 @@ const dates = days.map((day) => day.date);
 const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
   new Date(dates[0] ?? tokens.since),
 );
-/** What the cursor reads: one short row per day. */
-const readings = days.map((day) => [day.date, full(day.commits), short(day.tokens)]);
 ---
 
 <section id="factory" class="factory" data-section>
@@ -73,29 +73,28 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
     }
   </dl>
 
-  <div class="charts" data-days={JSON.stringify(readings)}>
-    <DayChart
-      id="commits"
+  <SiteDayBarsGroup className="charts">
+    <SiteDayBars
       title="GitHub contributions per day"
+      locale="en-GB"
       dates={dates}
-      series={[{ key: 'commits', label: 'Contributions', color: 'var(--chart-4)', values: days.map((day) => day.commits) }]}
-      top={full}
+      series={[{ label: 'Contributions', series: ref('var(--chart-4)'), values: days.map((day) => day.commits) }]}
+      format={full}
       resting={`${full(sum(days.map((day) => day.commits)))} since ${since}`}
     />
-    <DayChart
-      id="tokens"
+    <SiteDayBars
       title="Tokens per day"
+      locale="en-GB"
       dates={dates}
       series={FAMILIES.map((family) => ({
-        key: family,
         label: FAMILY_LABEL[family],
-        color: COLORS[family],
+        series: ref(COLORS[family]),
         values: days.map((day) => day.families[family]),
       }))}
-      top={short}
+      format={short}
       resting={`${short(sum(days.map((day) => day.tokens)))} since ${since}`}
     />
-  </div>
+  </SiteDayBarsGroup>
 </section>
 
 <style>
@@ -159,12 +158,11 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
     color: var(--ink);
   }
 
-  .charts {
+  .factory :global(.charts) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 32px;
     row-gap: var(--space-group);
-    touch-action: pan-y;
   }
 
   @media (max-width: 1080px) {
@@ -184,7 +182,7 @@ const readings = days.map((day) => [day.date, full(day.commits), short(day.token
       grid-column: 1 / -1;
     }
 
-    .charts {
+    .factory :global(.charts) {
       grid-template-columns: minmax(0, 1fr);
     }
 

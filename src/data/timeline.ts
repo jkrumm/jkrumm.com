@@ -7,33 +7,10 @@
  */
 import { education, roles } from './career/facts'
 
-export interface Span {
-  label: string
-  note: string
-  start: number
-  end: number
-}
+import type { SiteTimelinePin, SiteTimelineSpan } from 'basalt-ui/static'
 
-export interface Built {
-  label: string
-  note: string
-  at: number
-  href: string
-  /** Which of three heights its label hangs at, and on which side of its pin. */
-  row: 0 | 1 | 2
-  left?: boolean
-}
-
-/** `2021-04` → 2021.25 */
-const decimal = (month: string): number => {
-  const [year, m = '1'] = month.split('-')
-  return Number(year) + (Number(m) - 1) / 12
-}
-
-const now = new Date()
-export const NOW = now.getUTCFullYear() + now.getUTCMonth() / 12
 export const FROM = 2015
-export const TO = Math.ceil(NOW + 0.01)
+export const TO = new Date().getUTCFullYear() + 1
 
 /** The language of each job, in the words of the time. */
 const NOTES: Record<string, string> = {
@@ -43,49 +20,39 @@ const NOTES: Record<string, string> = {
 }
 const SHORT: Record<string, string> = { agencies: 'Web agencies', iu: 'IU University' }
 
-export const work: Span[] = roles
+/** A role's end month is its last one: the bar runs to the month after. */
+const nextMonth = (month: string): string => {
+  const [year = 0, m = 1] = month.split('-').map(Number)
+  return new Date(Date.UTC(year, m, 1)).toISOString().slice(0, 7)
+}
+
+export const work: SiteTimelineSpan[] = roles
   .map((role) => ({
     label: SHORT[role.id] ?? role.company,
     note: NOTES[role.id] ?? '',
-    start: decimal(role.start),
-    end: role.end ? decimal(role.end) + 1 / 12 : NOW,
+    start: role.start,
+    ...(role.end ? { end: nextMonth(role.end) } : { open: true }),
   }))
-  .sort((a, b) => a.start - b.start)
+  .sort((a, b) => a.start.localeCompare(b.start))
 
-export const study: Span[] = education.map((item) => ({
+export const study: SiteTimelineSpan[] = education.map((item) => ({
   label: item.degree,
-  note: '',
-  start: Number(item.start) + 0.75,
-  end: Number(item.end) + 0.75,
+  start: `${item.start}-10`,
+  end: `${item.end}-10`,
 }))
 
 const repo = (name: string): string => `https://github.com/jkrumm/${name}`
 
-export const built: Built[] = [
+export const built: SiteTimelinePin[] = [
   {
     label: 'Bitcoin payments',
     note: 'bachelor thesis, Java',
-    at: 2020.84,
+    at: '2020-11',
     href: repo('btc-payment-system'),
-    row: 0,
-    left: true,
   },
-  { label: 'Trading bot', note: 'Python', at: 2020.96, href: repo('algorithmic-trading'), row: 0 },
-  {
-    label: 'Free Planning Poker',
-    note: '',
-    at: 2023.15,
-    href: '/projects/free-planning-poker',
-    row: 0,
-  },
-  { label: 'Basalt UI', note: '', at: 2025.93, href: '/projects/basalt-ui', row: 0, left: true },
-  { label: 'RollHook', note: '', at: 2026.15, href: '/projects/rollhook', row: 1, left: true },
-  {
-    label: 'Software Factory',
-    note: '',
-    at: 2026.83,
-    href: '/projects/software-factory',
-    row: 2,
-    left: true,
-  },
+  { label: 'Trading bot', note: 'Python', at: '2020-12', href: repo('algorithmic-trading') },
+  { label: 'Free Planning Poker', at: '2023-02', href: '/projects/free-planning-poker' },
+  { label: 'Basalt UI', at: '2025-12', href: '/projects/basalt-ui' },
+  { label: 'RollHook', at: '2026-02', href: '/projects/rollhook' },
+  { label: 'Software Factory', at: '2026-11', href: '/projects/software-factory' },
 ]

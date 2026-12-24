@@ -2,78 +2,156 @@
 /**
  * The projects of the home page and /resume, read from the registry: Products,
  * then the Stack they stand on, in the record's order (`ordered` in read.ts). A
- * project's children stand indented under it. Rows left, the open project's panel right.
+ * project's children stand indented under it. Each row's preview is basalt's `SiteIndex` panel.
  */
+import { SiteIndex, SiteIndexGroup, SiteIndexRow } from 'basalt-ui/static';
 import Section from '@/components/primitives/Section.astro';
-import ProjectRow from '@/components/sections/ProjectRow.astro';
-import { groups } from '@/data/registry/read';
+import TechName from '@/components/primitives/TechName.astro';
+import ProjectScene from '@/components/sections/ProjectScene.astro';
+import { byId, groups, type Project } from '@/data/registry/read';
+import { stackOf } from '@/data/stack';
 
 const { products, stack } = groups();
 const lists = [
   { label: 'Products', nodes: products },
   { label: 'Stack', nodes: stack },
 ];
-const first = products[0]?.project.id;
+
+const view = (project: Project, child: boolean) => {
+  const version = project.release ? `v${project.release.replace(/^v/, '')}` : null;
+  const figures = project.figures.flatMap((f) => (f.text ? [`${f.text} ${f.label}`] : []));
+  return {
+    project,
+    child,
+    /** One thing on the right: the state unless live, else the numbers, else the version. */
+    meta: project.state !== 'live' ? [project.state] : figures.length > 0 ? figures : version ? [version] : [],
+    links: [
+      { label: 'Site', href: project.site },
+      { label: 'Code', href: project.repo },
+      { label: 'Docs', href: project.docs },
+    ].flatMap(({ label, href }) => (href ? [{ label, href }] : [])),
+    tech: stackOf(project.id),
+    builtWith: project.uses.flatMap((id) => byId(id) ?? []),
+  };
+};
 ---
 
 <Section id="projects" label="Projects">
-  <div class="projects" data-projects>
+  <SiteIndex>
     {
       lists.map(({ label, nodes }) => (
-        <div class="group">
-          <h3 class="group-label">{label}</h3>
-          <ul>
-            {nodes.map(({ project, children }) => (
-              <li>
-                <ProjectRow project={project} active={project.id === first} />
-                {children.length > 0 && (
-                  <ul>
-                    {children.map((child) => (
+        <SiteIndexGroup label={label}>
+          {nodes
+            .flatMap(({ project, children }) => [view(project, false), ...children.map((c) => view(c, true))])
+            .map(({ project, child, meta, links, tech, builtWith }) => (
+              <SiteIndexRow href={`/projects/${project.id}`} title={project.title} line={project.line} child={child}>
+                <span slot="fact" class="meta">
+                  {meta.map((part, index) => (
+                    // A narrow list keeps the name on one line: the first number stays.
+                    <span class={index > 0 ? 'hidden @regular:inline' : undefined}>{part}</span>
+                  ))}
+                </span>
+                <div class="picture">
+                  <ProjectScene id={project.id} />
+                </div>
+                {/* Under its row the name stands right above already. */}
+                <p class="panel-name" aria-hidden="true">
+                  {project.title}
+                </p>
+                <p>{project.text}</p>
+                {tech.length > 0 && (
+                  <ul class="tech" aria-label="Built on">
+                    {tech.map((item) => (
                       <li>
-                        <ProjectRow project={child} child />
+                        <TechName {...item} />
                       </li>
                     ))}
                   </ul>
                 )}
-              </li>
+                <ul class="facts">
+                  {project.facts.slice(0, 3).map((fact) => (
+                    <li>{fact}</li>
+                  ))}
+                </ul>
+                <p class="links">
+                  {links.map((link) => (
+                    <a
+                      class="ext u"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${project.title}: ${link.label}`}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                  <a class="u" href={`/projects/${project.id}`} aria-label={`${project.title}: all details`}>
+                    All details
+                  </a>
+                </p>
+                {builtWith.length > 0 && <p class="built">Uses {builtWith.map((p) => p.title).join(' and ')}</p>}
+              </SiteIndexRow>
             ))}
-          </ul>
-        </div>
+        </SiteIndexGroup>
       ))
     }
-  </div>
+  </SiteIndex>
 </Section>
 
 <style>
-  ul {
+  .panel-name {
+    display: none;
+    font-family: var(--display);
+    font-stretch: var(--basalt-font-head-stretch);
+    font-size: var(--text-lg);
+    font-weight: var(--w-strong);
+    color: var(--ink);
+  }
+
+  @container site-index (min-width: 56rem) {
+    .panel-name {
+      display: block;
+    }
+  }
+
+  .picture :global(.scene) {
+    background: var(--panel-hover);
+  }
+
+  .meta span + span::before {
+    content: ' · ';
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    color: var(--ink);
   }
 
-  .projects {
-    --panel-w: 360px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  .facts {
+    display: grid;
+    gap: 5px;
+    list-style: none;
+    color: var(--muted);
   }
 
-  .group {
+  .links {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 
-  .group-label {
+  .built {
     font-size: var(--text-xs);
     color: var(--faint);
   }
 
-  @media (min-width: 1081px) and (hover: hover) {
-    .group {
-      margin-right: calc(var(--panel-w) + 44px);
+  /* A phone keeps the name on one line: the first number stays. */
+  @media (max-width: 640px) {
+    .meta span + span {
+      display: none;
     }
   }
 </style>

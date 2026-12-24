@@ -404,72 +404,72 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
     }
 
     /* The cards lie face down from the first frame, then turn in one wave: the table is never empty. */
-    :global([data-active]) .back {
+    :global(:is([data-active], [data-open])) .back {
       transform-origin: 10px 14px;
       animation: turn-away 180ms calc(700ms + var(--step)) ease-in both;
     }
 
-    :global([data-active]) .flip {
+    :global(:is([data-active], [data-open])) .flip {
       transform-origin: 10px 14px;
       animation: turn-in 220ms calc(880ms + var(--step)) ease-out both;
     }
 
 
-    :global([data-active]) .late {
+    :global(:is([data-active], [data-open])) .late {
       animation: appear 400ms 1500ms ease both;
     }
 
-    :global([data-active]) .chalk.late {
+    :global(:is([data-active], [data-open])) .chalk.late {
       animation-delay: 1900ms;
     }
 
-    :global([data-active]) .slide {
+    :global(:is([data-active], [data-open])) .slide {
       animation: slide 520ms calc(150ms + var(--i) * 650ms) var(--ease-reveal) both;
     }
 
-    :global([data-active]) .leave,
-    :global([data-active]) .old {
+    :global(:is([data-active], [data-open])) .leave,
+    :global(:is([data-active], [data-open])) .old {
       animation: vanish 500ms 1700ms ease both;
     }
 
-    :global([data-active]) .arrive {
+    :global(:is([data-active], [data-open])) .arrive {
       animation: slide 520ms 300ms var(--ease-reveal) both;
     }
 
-    :global([data-active]) .new {
+    :global(:is([data-active], [data-open])) .new {
       stroke-dasharray: 160;
       animation: send-line 600ms 1300ms ease both;
     }
 
-    :global([data-active]) .cull {
+    :global(:is([data-active], [data-open])) .cull {
       animation: cull 500ms calc(500ms + var(--step)) ease both;
     }
 
-    :global([data-active]) .bar {
+    :global(:is([data-active], [data-open])) .bar {
       transform-box: fill-box;
       transform-origin: center;
       animation: speak 900ms calc(var(--i) * -130ms) ease-in-out infinite alternate;
     }
 
-    :global([data-active]) .type {
+    :global(:is([data-active], [data-open])) .type {
       animation: type 1800ms 500ms steps(38) both;
     }
 
-    :global([data-active]) .run {
+    :global(:is([data-active], [data-open])) .run {
       animation: run 7s calc(var(--i) * -2.33s) linear infinite;
     }
 
-    :global([data-active]) .send,
-    :global([data-active]) .trace {
+    :global(:is([data-active], [data-open])) .send,
+    :global(:is([data-active], [data-open])) .trace {
       stroke-dasharray: 1;
       animation: trace 700ms calc(200ms + var(--i, 2) * 180ms) ease both;
     }
 
-    :global([data-active]) .rise {
+    :global(:is([data-active], [data-open])) .rise {
       animation: rise 420ms calc(150ms + var(--i) * 160ms) var(--ease-reveal) both;
     }
 
-    :global([data-active]) .dot {
+    :global(:is([data-active], [data-open])) .dot {
       transform-box: fill-box;
       transform-origin: center;
       animation: pop 380ms calc(var(--i) * 110ms) var(--ease-reveal) both;

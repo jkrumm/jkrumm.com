@@ -22,8 +22,8 @@ Always-apply rules for any scroll/animation work. The **how** lives in the
   `view()` timeline, so clip with `overflow: clip`.
 - **Nothing is hidden at rest.** Reveals are basalt's `reveal` class (a CSS scroll-driven animation);
   without scripts, support or motion the content stands there.
-- **Motion budget.** Everywhere: reveals (`reveal`, CSS) and scroll-spy (`portfolio.ts`). Home page: the
-  charts draw once, and one project picture moves, the open one (`ProjectScene.astro`).
+- **Motion budget.** Everywhere: reveals (`reveal`, CSS) and scroll-spy (`portfolio.ts`). Home page: one
+  project picture moves, the open one (`ProjectScene.astro`).
   Articles: the CSS-only progress line, and `<Story>` diagrams, the site's only
   scroll-linked JS (`story.ts`; he asked for pictures that change with the scroll,
   22 December 2026). It writes SVG attributes, listens only while a diagram is on screen and

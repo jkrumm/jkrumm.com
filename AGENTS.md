@@ -7,11 +7,12 @@ live here.
 
 ## Stack
 
-- **Astro 7**, `output: 'static'` — static markup, zero client JS except four
+- **Astro 7**, `output: 'static'` — static markup, zero client JS except three
   scripts: `src/scripts/portfolio.ts` (every page: scroll-spy, the
-  Contact form's fetch submit to email-gateway), `home.ts` (home page: the day charts'
-  cursor, the open project's panel), `story.ts` (articles with a scroll diagram) and
-  `analytics.ts` (measurement — Umami events, see Analytics below).
+  Contact form's fetch submit to email-gateway), `story.ts` (articles with a scroll diagram) and
+  `analytics.ts` (measurement — Umami events, see Analytics below). The home page's project previews,
+  day charts' cursor and timeline are basalt's `SiteIndex`, `SiteDayBars` and `SiteTimeline`; their script
+  is the one `basaltAstro()` inlines. The 30-day numbers stay hand-built in `Factory.astro`.
   Articles are basalt's `Prose` with its MDX map (`src/components/content/mdx-components.ts`); code fences are
   Astro's Shiki (`basaltShiki`), and `basaltAstro()` inlines the copy button's script on the pages that have a block.
   The site's element reset sits in `@layer base`, so basalt's layered rules win over it.

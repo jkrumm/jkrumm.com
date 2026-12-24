@@ -1875,3 +1875,10 @@ Entry format:
 
 - Up to 3.54.0 the minifier folded its `animation` shorthand and timeline, so no reveal ran in a production
   build. To check a bump, grep `dist/_astro/*.css` for `.reveal{animation-name`.
+
+## 2026-12-24: project previews, day charts and timeline are basalt parts
+
+- `SiteIndex` marks `[data-active]` (hover, focus, beside the list) and `[data-open]` (button); `ProjectScene`
+  animates on both. The row open at rest carries neither, so its picture waits for a pointer.
+- Test a production preview with `?preview`: without it the WIP gate covers the page and every pointer probe
+  silently misses.

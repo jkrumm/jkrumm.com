@@ -55,7 +55,7 @@ src/
     IndexLayout.astro       # guide/blog listing — stats in the rail
     StubLayout.astro        # placeholder pages
   components/
-    primitives/             # Section · RowList · DayChart
+    primitives/             # Section · RowList · TechName
     chrome/                 # Sidebar · WipGate · SiteFooter
     content/                # MDX map: basalt's static parts + Figure · PullQuote · Steps · Story
     seo/                    # BaseHead · JsonLd
