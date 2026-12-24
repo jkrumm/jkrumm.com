@@ -1,4 +1,4 @@
 {
-  "entry": ["scripts/**/*.test.ts"],
+  "entry": ["scripts/**/*.test.ts", "src/basalt.tokens.ts", "src/scripts/portfolio.ts"],
   "ignoreDependencies": ["@alchemy.run/frontend-frameworks"]
 }
