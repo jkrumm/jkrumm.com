@@ -2,7 +2,7 @@
 /**
  * One small moving picture per project, at the top of its panel: what the thing
  * does, without words. Drawn by hand on a 340 wide canvas in the site's own
- * colours; it moves only while its panel is the open one (`[data-active]`) and
+ * colours; it moves only while its panel is the open one (`[data-active]`, `[data-open]`) and
  * not at all under reduced motion, where the last frame is the picture.
  *
  * A project without a picture here has a panel that starts with its text.
@@ -399,10 +399,6 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global([data-waiting]) .scene * {
-      animation-play-state: paused !important;
-    }
-
     /* The cards lie face down from the first frame, then turn in one wave: the table is never empty. */
     :global(:is([data-active], [data-open])) .back {
       transform-origin: 10px 14px;

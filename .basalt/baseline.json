@@ -54,7 +54,6 @@
   },
   "src/components/sections/ProjectScene.astro": {
     "stylelint/color-no-hex": 7,
-    "stylelint/declaration-no-important": 1,
     "stylelint/declaration-property-value-disallowed-list": 22
   },
   "src/components/sections/Skills.astro": {
