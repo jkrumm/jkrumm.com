@@ -79,6 +79,11 @@ top down); the home page, llms.txt and the GitHub profile all follow that order.
 no other agent material. Project pages emit `SoftwareSourceCode` JSON-LD
 (`JsonLd.astro`, `jsonLd="project"`) from the entry's own fields and nothing else.
 
+## Sitemap
+
+`lastmod` comes from `src/utils/sitemap.ts`: an article's frontmatter date, the last commit under
+`src` for `/` and `/resume`, none elsewhere.
+
 ## Texts
 
 No sentence on the site starts with "I" (his rule; `scripts/copy.test.ts` checks it). `/resume`

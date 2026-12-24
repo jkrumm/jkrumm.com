@@ -7,12 +7,11 @@ export const SCHEME_KEY = 'jk-theme'
 
 export const SITE = {
   name: 'Johannes Krumm',
-  title: 'Johannes Krumm — Tech Lead, Software Architecture & Agentic Engineering',
+  title: 'Johannes Krumm, tech lead in Munich',
   tagline: 'Tech Lead · Software Architecture · Agentic Engineering',
   description:
-    'Johannes Krumm, tech lead in Munich: a team on the student ERP of ' +
-    "Germany's largest university, and a fully autonomous software factory " +
-    'that ships about 200 changes a day.',
+    "Tech lead in Munich, building a student ERP at Germany's largest university " +
+    'and a software factory that ships about 200 changes a day.',
   /** Production origin. Local dev is served under https://jkrumm.test. */
   url: 'https://jkrumm.com',
   locale: 'en',

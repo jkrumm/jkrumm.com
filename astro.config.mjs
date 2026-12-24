@@ -4,6 +4,9 @@ import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import { basaltAstro, basaltShiki } from 'basalt-ui/astro'
 import { SCHEME_KEY } from './src/consts'
+import { sitemapDates } from './src/utils/sitemap'
+
+const lastmods = sitemapDates()
 
 // https://astro.build/config
 export default defineConfig({
@@ -42,7 +45,9 @@ export default defineConfig({
     // `crawl` writes robots.txt; llms.txt is the site's own page.
     basaltAstro({ scheme: { key: SCHEME_KEY }, crawl: {} }),
     mdx(),
-    sitemap(),
+    sitemap({
+      serialize: (item) => ({ ...item, lastmod: lastmods.get(new URL(item.url).pathname) }),
+    }),
   ],
 
   // basaltAstro() adds the site's three faces.

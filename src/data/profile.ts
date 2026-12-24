@@ -58,6 +58,7 @@ export const profileLinks: ProfileLink[] = [
   { label: 'Resume', href: '/resume' },
   { label: 'GitHub', href: SOCIAL.github, external: true },
   { label: 'LinkedIn', href: SOCIAL.linkedin, external: true },
+  { label: 'Photos', href: 'https://photos.jkrumm.com', external: true },
   { label: 'Email', href: `mailto:${identity.email}` },
 ]
 
