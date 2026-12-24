@@ -316,7 +316,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui-draw",
     "licence": "Apache-2.0",
-    "release": "0.4.1"
+    "release": "0.4.3"
   },
   {
     "id": "basalt-ui-obsidian",
@@ -356,7 +356,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui-obsidian",
     "licence": "Apache-2.0",
-    "release": "1.4.0"
+    "release": "1.4.1"
   },
   {
     "id": "basalt-server",
@@ -442,7 +442,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.50.0"
+    "release": "3.53.0"
   },
   {
     "id": "software-factory",
