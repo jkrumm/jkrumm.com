@@ -20,6 +20,13 @@ paths:
   - "src/utils"
   - "src/pages/blog"
   - "src/pages/guide"
+  - "src/pages/rss.xml.ts"
+  - "src/pages/llms.txt.ts"
+  - "src/pages/resume/index.astro"
+  - "src/components/sections/Writing.astro"
+  - "src/layouts"
+  - "astro.config.mjs"
+  - ".basalt/record.txt"
   - "src/styles/global.css"
   - "scripts/figures.ts"
   - "README.md"
@@ -32,20 +39,21 @@ facts:
   why: |-
     About 330 lines without a reader or written twice, each checked by a second search over the repository.
   what: |-
-    The files under paths; in src/data only career/, experience.ts, profile.ts, skills.ts and figures.json; in .claude/rules only content.md and layout.md; comments in src/layouts, src/pages/resume and astro.config.mjs.
+    The files under paths; in src/data only career/, experience.ts, profile.ts, skills.ts and figures.json; in .claude/rules only content.md and layout.md; comments in src/layouts and astro.config.mjs; data-section in src/pages/resume/index.astro.
   change: |-
-    - Figure, PullQuote and Steps serve the draft styleguide alone, and their overrides hide basalt-ui's own parts. Delete them, write the styleguide with basalt's Figure, Pull and Steps, and update content.md:31-35, README.md:59 and the waiver in .basalt/record.txt.
+    - Figure, PullQuote and Steps serve the draft styleguide alone, and their overrides hide basalt-ui's own parts. Delete them and write the styleguide with basalt's parts, whose props differ: `<Figure caption>` around an `<img>`, `<Pull cite>`, `<Steps>` with one `<Step title>` per step (no markdown list). Update content.md:31-35 and README.md:59 to match, then run `./node_modules/.bin/basalt-ui lint --stats` for .basalt/record.txt (never by hand; stale fails `make check`).
     - Dead: the foot slot of Sidebar.astro (113-119, 295-304); .bleed in global.css:314 and :353 with its mentions, .claude/skills/astro-motion-scroll/SKILL.md:68 among them; .big, pulse and keep in ProjectScene.astro; the class at ProjectRegistry.astro:50; the attribute data-section; the unread constants and fields of consts.ts:11, 47, 70, 72 and 73 (71, linkedin, is read), career/types.ts:53, 100, 107, 117 and experience.ts (Target.label also stands in the example of .claude/skills/career/SKILL.md:69); the option pinned in content.config.ts:16 and :29.
     - figures.ts:44 and :79-82: the yearly totals (one request per year) and the mean have no reader. Keep the merge that saves days older than 30: nothing else holds them.
-    - Once instead of often: the published filter and the neighbour and related lists of blog and guide (seven files), and FAMILY_ORDER, which Factory.astro:46 repeats.
+    - Once instead of often: the published filter and the neighbour and related lists of blog and guide (seven files), and FAMILY_ORDER, which Factory.astro:46 repeats. rss.xml.ts and llms.txt.ts drop drafts in dev too; Writing.astro, blog and guide show them there.
     - The direct pin of @astrojs/markdown-satteri, which nothing imports.
     - Correct the comments that are false: profile.ts:5, skills.ts:11, astro.config.mjs:20, the two layout headers, README.md:4 and :61.
   acceptance: |-
     - The built HTML of every published page is the same before and after, apart from removed attributes, classes and unused CSS; the resume PDF is untouched.
     - Drafts show in dev and never in rss.xml or llms.txt.
+    - `bun run figures` exits 0 (quoted), then `git restore src/data/figures.json`: a daily job runs it, `make check` does not.
     - `make check` passes; lines removed and added are quoted.
   evidence: |-
-    Read at commit 6dfbe5c on 2026-12-24 by one agent and judged by a second (verdict: confirmed); static reading, nothing was run. Re-check each line before acting; drop a step whose line no longer holds and say so.
+    Static reading at 6dfbe5c. Re-check each line before acting; drop a step whose line no longer holds and say so.
   decided: |-
     One commit per point, so each can be reverted: the sweep's.
   not: |-
