@@ -49,7 +49,10 @@ function initScrollDepth(): void {
   check() // covers a page short enough to already be past a milestone on load
 }
 
-// ---- Section views: homepage `section[id]`s, ≥50% visible, once each ------
+// ---- Section views: homepage `section[id]`s, once each ---------------------
+// Seen at half its height or half the viewport's, whichever comes first: a
+// section over two viewports tall never shows half of itself. The thresholds
+// step so such a section still gets a callback below 0.5.
 function initSectionViews(): void {
   const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')]
   if (!sections.length) return
@@ -58,13 +61,14 @@ function initSectionViews(): void {
     (entries) => {
       for (const entry of entries) {
         const id = entry.target.id
-        if (entry.intersectionRatio >= 0.5 && id && !seen.has(id)) {
+        const needed = Math.min(0.5, window.innerHeight / 2 / entry.boundingClientRect.height)
+        if (entry.isIntersecting && entry.intersectionRatio >= needed && id && !seen.has(id)) {
           seen.add(id)
           track('section-view', { id })
         }
       }
     },
-    { root: null, threshold: [0.5] },
+    { root: null, threshold: Array.from({ length: 51 }, (_, i) => i / 100) },
   )
   sections.forEach((section) => observer.observe(section))
 }

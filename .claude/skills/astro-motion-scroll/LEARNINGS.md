@@ -1889,3 +1889,8 @@ Entry format:
   `ProjectScene` plays without a pointer. `SiteDayBars draw` draws the bars in once.
 - A part hidden in a narrow column must not sit alone in a wrapper inside a flex column: the empty wrapper
   still takes a gap (`Experience.astro`).
+
+## 2026-12-25: `section-view` counts a section taller than two viewports
+
+- An `IntersectionObserver` ratio of 0.5 is unreachable for a section over two viewports tall. The need is
+  `min(0.5, viewport / 2 / height)`, and the thresholds step by 0.01 up to 0.5 so a callback arrives near it.

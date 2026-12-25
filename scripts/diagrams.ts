@@ -3,7 +3,7 @@
  * README, one per colour scheme:
  *
  *   bun run diagrams           → public/diagrams/<id>-<scene>.{light,dark}.svg
- *   bun run diagrams --check   → exit 1 when a file is not what the spec draws
+ *   bun run diagrams --check   → exit 1 when a file is not what the spec draws, or no spec draws it
  *
  * The files stand still: only the page's own diagrams move. Colours are the
  * site's own tokens: basalt's from tokens.css, their names here from global.css. In a README:
@@ -56,7 +56,7 @@ function colours(scheme: 'light' | 'dark'): string {
 const themes = { light: colours('light'), dark: colours('dark') }
 const checking = process.argv.includes('--check')
 const stale: string[] = []
-let count = 0
+const drawn = new Set<string>()
 
 for (const story of Object.values(stories)) {
   for (const [i, scene] of story.scenes.entries()) {
@@ -64,14 +64,23 @@ for (const story of Object.values(stories)) {
       const name = `${story.id}-${i + 1}.${theme}.svg`
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 ${WIDTH} ${story.height}" width="${WIDTH}" height="${story.height}" role="img" aria-label="${story.title}: ${scene.title}"><style>svg{${vars};--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}\n${look}</style><rect class="ground" width="${WIDTH}" height="${story.height}" rx="14" style="fill:var(--panel);stroke:none"/>${markup(story, i)}</svg>\n`
       const file = Bun.file(new URL(name, OUT))
-      count++
+      drawn.add(name)
       if (!checking) await Bun.write(file, svg)
       else if (!(await file.exists()) || (await file.text()) !== svg) stale.push(name)
     }
   }
 }
+// A renamed or removed story leaves its files behind, and a README would go on showing them.
+const orphans = checking
+  ? [...new Bun.Glob('*.svg').scanSync(OUT.pathname)].filter(
+      (name) => name !== 'example.svg' && !drawn.has(name),
+    )
+  : []
 if (stale.length > 0) {
   console.error(`diagrams: ${stale.join(', ')} differ from the spec; run bun run diagrams`)
-  process.exit(1)
 }
-console.log(`diagrams: ${count} files ${checking ? 'match' : 'written'}`)
+if (orphans.length > 0) {
+  console.error(`diagrams: no spec draws ${orphans.join(', ')}; delete the files`)
+}
+if (stale.length > 0 || orphans.length > 0) process.exit(1)
+console.log(`diagrams: ${drawn.size} files ${checking ? 'match' : 'written'}`)

@@ -30,13 +30,13 @@ const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric',
         <div class="column reveal">
           <h3 class="kind">{label}</h3>
           <ul>
-            {entries.map((entry) => (
+            {entries.map((entry) => ({ entry, date: entry.data.updatedDate ?? entry.data.publishedDate })).map(({ entry, date }) => (
               <li>
                 <a class="row" href={`/${base}/${entry.id}`}>
                   <span class="head">
                     <span class="title">{entry.data.title}</span>
-                    <time datetime={entry.data.publishedDate.toISOString().slice(0, 10)}>
-                      {when.format(entry.data.updatedDate ?? entry.data.publishedDate)}
+                    <time datetime={date.toISOString().slice(0, 10)}>
+                      {when.format(date)}
                     </time>
                   </span>
                   <span class="about">{entry.data.description}</span>

@@ -27,6 +27,10 @@ const BRIEF = [
   'iu-integration',
   'iu-mentoring',
 ];
+// A renamed id would otherwise drop its highlight from the home page without a word.
+const unknown = BRIEF.filter((id) => !roles.some((role) => role.highlights.some((h) => h.id === id)));
+if (unknown.length > 0) throw new Error(`Experience: BRIEF names no highlight: ${unknown.join(', ')}`);
+
 const shown = roles.map((role) =>
   brief
     ? {
@@ -97,7 +101,7 @@ const shown = roles.map((role) =>
           <li class="entry reveal">
             <div class="when">
               <span class="period mono">{item.period}</span>
-              <span class="place">Munich</span>
+              <span class="place">{item.location}</span>
             </div>
             <div class="body">
               <h3 class="company">{item.institution}</h3>

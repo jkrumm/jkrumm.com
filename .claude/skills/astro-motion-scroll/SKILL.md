@@ -50,8 +50,8 @@ patch it here, and check `animationName` on the built site after a bump.
 
 ## 4. Screenshots
 
-A full-page capture shows everything below the viewport unrevealed; `scripts/shots.ts` asks for reduced
-motion.
+A full-page capture shows everything below the viewport unrevealed; `bun run shots` (`basalt-ui shot` over
+`dist/`, so build first) asks for reduced motion.
 
 ## 5. Layout: one borderless `.shell` grid on document scroll
 

@@ -58,10 +58,6 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
       (function () {
         var d = document.documentElement;
         var dark = matchMedia('(prefers-color-scheme: dark)');
-        // `?__theme=light|dark` pins the scheme for this page load without
-        // touching localStorage, so a scripts/shots.ts run is deterministic.
-        var forced = /[?&]__theme=(light|dark)\b/.exec(location.search);
-        if (forced) d.setAttribute('data-theme', forced[1]);
         // Painted once the document is parsed, and on every scheme change.
         function paint() {
           var meta = document.querySelector('meta[name="theme-color"]');

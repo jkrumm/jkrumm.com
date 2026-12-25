@@ -12,7 +12,7 @@
  * refuses to start while any other Astro server — e.g. the dev server — is
  * running), then headless Chrome over CDP: navigate, wait for fonts, assert the
  * sheet fits ONE page, printToPDF. No PDF library, no Puppeteer — the same
- * raw-CDP approach as scripts/shots.ts.
+ * raw CDP, no wrapper.
  *
  * Outputs:
  *   default           → public/johannes-krumm-resume.pdf (committed, linked from /resume)

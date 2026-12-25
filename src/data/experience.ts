@@ -52,6 +52,7 @@ export interface Education {
   period: string
   degree: string
   institution: string
+  location: string
   note?: string
   href?: string
 }
@@ -60,6 +61,7 @@ export const education: Education[] = careerEducation.map((item) => ({
   period: formatSpan({ start: item.start, end: item.end }),
   degree: item.degree,
   institution: item.institution,
+  location: item.location,
   note: item.note ? pick(item.note, 'web') : undefined,
   href: item.href,
 }))

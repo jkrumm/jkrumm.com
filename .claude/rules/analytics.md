@@ -17,7 +17,7 @@ commit it.
 All events live in `src/scripts/analytics.ts`, guarded on `window.umami?.track`
 (no-op in dev / when blocked) and starting once per page, when it has loaded. Naming: kebab-case event
 names, small flat data objects. Events: `scroll-depth` {path, depth} at
-25/50/75/100% · `section-view` {id} for homepage `section[id]`s ≥50% visible ·
+25/50/75/100% · `section-view` {id} for a homepage `section[id]` once half its height or half the viewport's height is visible, whichever comes first ·
 `article-read` {path} at the bottom of a guide/blog `<article>` ·
 `outbound` {url, label} for any cross-origin link click · `email-click` for any
 `mailto:` link · `resume-download` for the résumé PDF link · `theme-change`
