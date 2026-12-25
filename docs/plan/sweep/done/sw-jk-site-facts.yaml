@@ -14,6 +14,8 @@ paths:
   - "src/layouts/BaseLayout.astro"
   - ".claude/skills/astro-motion-scroll/SKILL.md"
   - "scripts/diagrams.ts"
+issue: 10743
+outcome: done
 facts:
   why: |-
     Small wrong results nobody sees: a time element that carries another date than its text (Writing.astro:38, live on one article), a highlight that vanishes from the home page when its id is renamed (Experience.astro:22-36), a section event that cannot fire for a section taller than two screens (analytics.ts:54-67), and a screenshot script of 249 lines that asks port 4321 while the preview serves 7728 and ends with 0 on an error page (shots.ts:29), although basalt-ui, which is installed, ships the same round as basalt-ui shot.
