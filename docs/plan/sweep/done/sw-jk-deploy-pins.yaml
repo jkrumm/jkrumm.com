@@ -3,6 +3,8 @@ kind: chore
 prio: 20
 paths:
   - ".github/workflows/deploy.yml"
+issue: 10742
+outcome: done
 facts:
   why: |-
     deploy.yml:44, 49, 85 and 88 use actions/checkout and oven-sh/setup-bun by tag in the jobs that later hold the Cloudflare token.
