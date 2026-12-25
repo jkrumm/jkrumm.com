@@ -8,21 +8,27 @@ paths:
   - "src/scripts/analytics.ts"
   - ".claude/rules/analytics.md"
   - "scripts/shots.ts"
+  - "scripts/resume.ts"
+  - "package.json"
+  - "bun.lock"
+  - "src/layouts/BaseLayout.astro"
+  - ".claude/skills/astro-motion-scroll/SKILL.md"
   - "scripts/diagrams.ts"
 facts:
   why: |-
-    Small wrong results nobody sees: a time element that carries another date than its text (Writing.astro:38, live on one article), a highlight that vanishes from the home page when its id is renamed (Experience.astro:22-36), a section event that cannot fire for a section taller than two screens (analytics.ts:54-67), and a screenshot script that asks port 4321 while the preview serves 7728 and ends with 0 on an error page (shots.ts:29).
+    Small wrong results nobody sees: a time element that carries another date than its text (Writing.astro:38, live on one article), a highlight that vanishes from the home page when its id is renamed (Experience.astro:22-36), a section event that cannot fire for a section taller than two screens (analytics.ts:54-67), and a screenshot script of 249 lines that asks port 4321 while the preview serves 7728 and ends with 0 on an error page (shots.ts:29), although basalt-ui, which is installed, ships the same round as basalt-ui shot.
   what: |-
     The files under paths.
   change: |-
     1. Writing.astro: compute updatedDate ?? publishedDate once for datetime and text.
     2. Experience.astro: throw when an id of BRIEF matches no highlight across all roles, not per role. Read the city of the education entry from facts.ts through experience.ts instead of the literal at :100.
     3. analytics.ts: count a section at half its height or half the viewport's height, whichever comes first, with thresholds in steps up to 0.5. The last short section still fires. Correct .claude/rules/analytics.md.
-    4. shots.ts: default port 7728; a failed navigation or a CDP error ends with 1.
+    4. Delete shots.ts, and the ?__theme hook only it used (BaseLayout.astro:61-64). The package script shots becomes `JK_WIP=off basalt-ui shot --dist dist --local-storage jk-wip=@env:JK_WIP --states rest --out shots-$(date +%s)`, routes appended: without the stored jk-wip=off every picture is the work-in-progress card. When the command asks for playwright, add it as an exact dev dependency at least seven days old. Correct the two sentences that name shots.ts (resume.ts:15, SKILL.md:53).
     5. diagrams.ts --check: name a light or dark SVG no spec draws; example.svg is allowed.
   acceptance: |-
     - A renamed id and an extra SVG each fail `make check`, quoted, then removed.
     - The built HTML of / and /resume differs only in the one datetime.
+    - bun run build, then bun run shots /: the board shows the page and not the card, light and dark, at both widths.
     - The event name and its data are unchanged; `make check` passes.
   evidence: |-
     Read at commit 6dfbe5c on 2026-12-24 by one agent and judged by a second (verdict: confirmed); static reading, nothing was run. Re-check each line before acting; drop a step whose line no longer holds and say so.
