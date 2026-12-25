@@ -28,7 +28,7 @@ facts:
   acceptance: |-
     - A renamed id and an extra SVG each fail `make check`, quoted, then removed.
     - Built before and after, / differs only in the one datetime and /resume not at all, leaving aside what every change moves: the footer's commit and date, the script tags and hashed asset names, and data-astro-cid attributes.
-    - With nothing listening, `BASE=http://127.0.0.1:7999 bun run shots` ends with 1, quoted.
+    - After `bun run build`, `bun run shots /no-such-page` ends with 1 and names the route, quoted.
     - bun run build, then bun run shots /: the board shows the page and not the card, light and dark, at both widths.
     - The event name and its data are unchanged; `make check` passes.
   evidence: |-
