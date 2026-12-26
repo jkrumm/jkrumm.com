@@ -14,9 +14,8 @@ export interface Figures {
   passes: number
   /** Times I stepped in per 100 shipped changes. */
   acts: number
-  years: { year: number; commits: number }[]
   commits: { date: string; commits: number }[]
-  factory: { date: string; shipped: number; peak: number; mean: number }[]
+  factory: { date: string; shipped: number; peak: number }[]
 }
 
 export interface Day {
