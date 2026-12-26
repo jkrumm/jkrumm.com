@@ -8,9 +8,8 @@
  * Agent) falls back to a hand-drawn generic outline glyph in TechName.astro, so
  * nothing ever renders as a missing-icon gap.
  *
- * The PDF's text skill groups (src/data/career/facts.ts `skills`) must keep
- * naming the same tools as these groups — they're two renderings of one stack,
- * not two lists to keep in sync by hand.
+ * The PDF's text skill groups (src/data/career/facts.ts `skills`) are a second
+ * list of the same stack: a tool added or dropped here is changed there by hand.
  */
 import {
   siApachekafka,

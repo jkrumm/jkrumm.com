@@ -2,8 +2,8 @@
 
 Personal portfolio for Johannes Krumm: a two-column page that uses the browser's own
 scrolling. A sticky identity rail sits on the left and one content column on the
-right (Projects → Experience → Writing → Contact), plus guide and blog reading and
-listing pages on the same grid. Sections are separated by spacing, four shades of
+right (Factory → Projects → Writing → Experience → Skills → Contact), plus guide and
+blog reading and listing pages on the same grid. Sections are separated by spacing, four shades of
 text and right-aligned dates, with at most two thin rules on the whole site.
 
 ## Stack
@@ -58,7 +58,7 @@ src/
     chrome/                 # Sidebar · WipGate · SiteFooter
     content/                # MDX map: basalt's static parts + Story
     seo/                    # BaseHead · JsonLd
-    sections/               # Projects · Experience · Writing · Contact
+    sections/               # Factory · ProjectRegistry · Writing · Experience · Skills · Contact
   pages/                    # index · guide/* · blog/* · resume · photos
 ```
 

@@ -1,17 +1,11 @@
 ---
 /**
- * Reading surface for the guide + blog collections. Same `.shell` grid as every
- * other page: the SAME identity rail the homepage uses (`Sidebar`, bio hidden)
- * sits in the sticky `side` column, carrying the table of contents in place of
- * the homepage's section nav. The article runs down `main` widened to
- * --reading-w. No boxes, no rules — hierarchy is weight, ink and whitespace.
+ * Reading surface for the guide + blog collections: the `.shell` grid and identity rail of every
+ * page (`Sidebar`, bio hidden), with the table of contents in place of the section nav. The
+ * article runs down `main`, widened to --reading-w. No boxes: hierarchy is weight, ink and
+ * whitespace. The breadcrumb in the article head is the way back to the index.
  *
- * No `ReadingHeader` here — the back-link + top-bar chrome it used to render
- * is retired for every surface except `/resume`. The breadcrumb in the article
- * head is the way back to the index.
- *
- * The only scroll-linked effect on the site lives here: a CSS-only reading
- * progress line driven by `animation-timeline: scroll(root block)`, zero JS.
+ * The reading progress line is CSS only (`animation-timeline: scroll(root block)`).
  */
 import { Prose } from 'basalt-ui/static';
 import BaseLayout from '@/layouts/BaseLayout.astro';

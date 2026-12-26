@@ -1,10 +1,9 @@
 /**
  * The sidebar rail — identity, the link row, and the section nav.
  *
- * The nav ids double as the homepage section anchors and as the scroll-spy
- * targets (`[data-section]`), so this list is the single source of truth for
- * "what sections exist" — adding one here and adding the matching section to
- * `src/pages/index.astro` is the whole change.
+ * The nav ids are the homepage section anchors, which the scroll-spy follows
+ * through the rail's links: a new nav section takes an entry here and the
+ * section with that id on `src/pages/index.astro`.
  */
 import { SOCIAL } from '@/consts'
 import { identity } from '@/data/career/facts'

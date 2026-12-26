@@ -17,8 +17,8 @@ export default defineConfig({
   trailingSlash: 'never',
 
   server: {
-    // Hard-assigned dev port; `bunx kill-port 7728` in the dev script frees it
-    // first and strictPort makes Astro fail loudly instead of drifting to 7729.
+    // Hard-assigned dev port; scripts/dev.sh stops whatever listens on it first and
+    // strictPort makes Astro fail loudly instead of drifting to 7729.
     port: 7728,
   },
   vite: {
