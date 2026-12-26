@@ -30,9 +30,9 @@ The home page's own sentences are in `src/data/copy.ts`, the strip above Experie
 ## Images / CDN
 
 - **Content/article images** → CDN URLs (`blog/` prefix, readable names,
-  uploaded via the `/img` skill), passed straight into `Figure.astro`'s `src`
-  prop — it's a bare `<img src>`, no `astro:assets` pipeline. Don't add files
-  to `public/` for these.
+  uploaded via the `/img` skill), written as a bare `<img src>` inside basalt's
+  `<Figure caption>` — no `astro:assets` pipeline. Don't add files to `public/`
+  for these.
 - **Anything scrapers/unfurlers read** (OG images, RSS) must use an `f:jpg`
   rendition, never `@jpg` — Cloudflare ignores `Vary: Accept`, so a
   format-negotiated URL can get cache-poisoned to AVIF for old clients.

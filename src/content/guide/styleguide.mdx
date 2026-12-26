@@ -27,7 +27,7 @@ with **strong** text, so the prose styles get a normal workout.
 
 ### Blockquote
 
-> This is a standard Markdown blockquote, distinct from the `PullQuote` component below.
+> This is a standard Markdown blockquote, distinct from the `Pull` component below.
 
 ### Code block
 
@@ -61,28 +61,26 @@ Here's a claim that needs a source[^1].
 
 ## Figure
 
-<Figure
-  src="/diagrams/example.svg"
-  alt="Rollhook rolling-deploy flow: client through a health-gated proxy to app replicas"
-  caption="A build-time SVG diagram, hand-authored and committed under /public/diagrams — zero client JS."
-  credit="Example"
-/>
+<Figure caption="A build-time SVG diagram, hand-authored and committed under /public/diagrams — zero client JS. — Example">
+  <img
+    src="/diagrams/example.svg"
+    alt="Rollhook rolling-deploy flow: client through a health-gated proxy to app replicas"
+  />
+</Figure>
 
 ## Pull quote
 
-<PullQuote cite="Somebody, somewhere">
+<Pull cite="Somebody, somewhere">
   The guardrail isn't there to slow the agent down — it's there so a fast
   agent doesn't have to be a careless one.
-</PullQuote>
+</Pull>
 
 ## Steps
 
 <Steps>
-
-1. Read the brief end to end before touching any file
-2. Match existing naming, structure and error handling
-3. Run the repo's own validators and iterate until green
-
+  <Step title="Read the brief end to end before touching any file" />
+  <Step title="Match existing naming, structure and error handling" />
+  <Step title="Run the repo's own validators and iterate until green" />
 </Steps>
 
 ## Inline key

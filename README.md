@@ -56,7 +56,7 @@ src/
   components/
     primitives/             # Section · RowList · TechName
     chrome/                 # Sidebar · WipGate · SiteFooter
-    content/                # MDX map: basalt's static parts + Figure · PullQuote · Steps · Story
+    content/                # MDX map: basalt's static parts + Story
     seo/                    # BaseHead · JsonLd
     sections/               # Projects · Experience · Writing · Contact
   pages/                    # index · guide/* · blog/* · resume · photos
