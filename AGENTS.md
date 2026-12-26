@@ -44,6 +44,9 @@ live here.
   `bun run format` fixes formatting. `scripts/` is excluded from
   `tsconfig.json`, so `astro check` never sees `bun:test`. Bun is pinned via
   `packageManager`.
+- A factory lead runs the gate as `factory slot run --name "jkrumm.com check" -- make check`: under that step
+  (`project.yaml` `steps`) it can leave the mini. A tool `make check` starts needing goes into
+  `tools/step-image/Dockerfile` too.
 - Don't run `bun run dev` for the user — they validate running apps manually.
 - Local HTTPS dev host: `https://jkrumm.test` (Caddy → `localhost:7728`).
 

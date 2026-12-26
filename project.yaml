@@ -8,6 +8,15 @@ deploy:
   hold: 10m # the CI check and deploy take a few minutes
 ship:
   - { via: push }
+# A lead runs it as `factory slot run --name "jkrumm.com check" -- make check`; a step host takes it in the image below.
+# `network`: the frozen install inside `make check`; `git`: the sitemap's dates; `browser`: axe in Chrome.
+steps:
+  check:
+    make: check
+    remote: true
+    needs: [browser, network, git]
+    dockerfile: tools/step-image/Dockerfile
+    platforms: [linux/arm64, linux/amd64]
 signals:
   github:
     author: jkrumm
