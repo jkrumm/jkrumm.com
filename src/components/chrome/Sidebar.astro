@@ -110,14 +110,6 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
     }
   </nav>
 
-  {
-    Astro.slots.has('foot') && (
-      <div class="foot">
-        <slot name="foot" />
-      </div>
-    )
-  }
-
   <ThemeSwitch
     className="self-start noscript:hidden"
     label="Color theme"
@@ -290,17 +282,6 @@ const links = profileLinks.filter((link) => !sections.some((item) => item.href =
     font-size: var(--text-sm);
     color: var(--muted);
     transition: color var(--dur-hover) var(--basalt-ease);
-  }
-
-  /* Optional per-page action (e.g. /resume's "Download PDF") — a slot rather
-     than a fixed link, since only that surface has one. Styled like the
-     Elsewhere links above: quiet, no button, no accent. `:global()` is
-     required because a slotted child keeps the CALLER's scope, not this
-     component's — see Astro's scoped-CSS docs. */
-  .foot :global(a) {
-    display: inline-flex;
-    font-size: var(--text-sm);
-    color: var(--muted);
   }
 
   /* `.dim-group:hover a` in global.css would otherwise fight the active state. */

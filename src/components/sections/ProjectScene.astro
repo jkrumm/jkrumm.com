@@ -95,7 +95,7 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
       <g class="arrive">
         <rect class="face" x="204" y="90" width="112" height="40" rx="8" />
         <text class="name" x="218" y="114">v1.5</text>
-        <circle class="ok pulse" cx="298" cy="110" r="4" />
+        <circle class="ok" cx="298" cy="110" r="4" />
       </g>
     </svg>
   )
@@ -106,7 +106,7 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
       {Array.from({ length: 12 }, (_, i) => {
         const keep = [1, 4, 6, 11].includes(i);
         return (
-          <g class={keep ? 'keep' : 'cull'} style={`--i:${i}`}>
+          <g class={keep ? undefined : 'cull'} style={`--i:${i}`}>
             <rect class="face" x={46 + (i % 6) * 42} y={30 + Math.floor(i / 6) * 48} width="36" height="40" rx="5" />
             <path class="hill" d={`M${50 + (i % 6) * 42} ${63 + Math.floor(i / 6) * 48}l9 -${8 + (i % 4) * 3}l7 7l5 -5l7 9z`} />
             {keep && <circle class="accent" cx={76 + (i % 6) * 42} cy={36 + Math.floor(i / 6) * 48} r="3.5" />}
@@ -246,14 +246,6 @@ const checks = ['typecheck', 'lint', 'traces', 'tests'];
 
   .mono {
     font-family: var(--mono);
-  }
-
-  .big {
-    font-family: var(--display);
-    font-stretch: var(--basalt-font-head-stretch);
-    font-size: 20px;
-    font-weight: 600;
-    fill: var(--ink);
   }
 
   .name {

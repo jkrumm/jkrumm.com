@@ -11,7 +11,7 @@ document with its own pt-based type system. None of these invariants apply to it
 
 **One grid, every surface.** `.shell` in `global.css` is a named-column grid:
 `side` (the 212px sticky rail) · 64px gutter · `main` (680px column) · `full`
-(edge to edge). `.shell > *` defaults to `main`; `.bleed` opts out to `full`.
+(edge to edge). `.shell > *` defaults to `main`.
 Reading surfaces override `--content-w` to `--reading-w` (720px); the guide/blog
 indexes use the shell unchanged. The home page is `.shell.overview`: a 944px column on a
 tighter rhythm, with things side by side. Below 900px the grid

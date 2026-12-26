@@ -25,7 +25,6 @@ export interface Highlight {
 }
 
 export interface Role {
-  id: string
   period: string
   company: string
   location: string
@@ -34,15 +33,12 @@ export interface Role {
   /** Shown expanded, above the highlights. */
   context?: string
   highlights: Highlight[]
-  current?: boolean
 }
 
 export const roles: Role[] = careerRoles.map((role) => ({
-  id: role.id,
   period: formatSpan({ start: role.start, end: role.end }),
   company: role.company,
   location: role.location,
-  current: !role.end,
   positions: role.positions.map((p) => ({ title: p.title, since: p.since.slice(0, 4) })),
   context: role.context ? pick(role.context, 'web') : undefined,
   highlights: role.highlights.map((h) => ({ id: h.id, lead: h.lead, text: pick(h.text, 'web') })),

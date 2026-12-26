@@ -46,9 +46,8 @@ const view = (project: Project, child: boolean) => {
             .map(({ project, child, meta, links, tech, builtWith }) => (
               <SiteIndexRow href={`/projects/${project.id}`} title={project.title} line={project.line} child={child}>
                 <span slot="fact" class="meta">
-                  {meta.map((part, index) => (
-                    // A narrow list keeps the name on one line: the first number stays.
-                    <span class={index > 0 ? 'hidden @regular:inline' : undefined}>{part}</span>
+                  {meta.map((part) => (
+                    <span>{part}</span>
                   ))}
                 </span>
                 <div slot="media" class="picture">

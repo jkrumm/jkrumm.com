@@ -13,7 +13,6 @@ const guide = defineCollection({
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).optional(),
-    pinned: z.boolean().optional(),
   }),
 })
 
@@ -26,7 +25,6 @@ const blog = defineCollection({
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).optional(),
-    pinned: z.boolean().optional(),
   }),
 })
 

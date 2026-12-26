@@ -7,7 +7,6 @@ import type { Target } from './types'
 export const targets: Target[] = [
   {
     id: 'default',
-    label: 'Tech Lead — architecture, leadership, agentic engineering',
     headline: 'Tech Lead · Software Architecture · Agentic Engineering',
     summary: {
       cv: "Tech lead on the student ERP of Germany's largest university: owner of three domains and five services, from the ministry's rule to the domain model. Built the agent that triages production bugs and prepares the fix. On the side, alone: a fully autonomous software factory that ships about 200 changes a day.",
@@ -29,7 +28,6 @@ export const targets: Target[] = [
   },
   {
     id: 'architect',
-    label: 'Software Architect',
     headline: 'Software Architect · Domain-Driven Design · Event-Driven Systems',
     summary: {
       cv: 'Architect-minded tech lead: DDD, event-driven integration and the long maintenance tail that tests every design decision.',
@@ -50,7 +48,6 @@ export const targets: Target[] = [
   },
   {
     id: 'agentic',
-    label: 'Agentic engineering / AI platform',
     headline: 'Tech Lead · Agentic Engineering · Distributed Systems',
     summary: {
       cv: 'Builds and runs agentic engineering systems daily, on top of years of production distributed systems.',

@@ -8,7 +8,6 @@ export const SCHEME_KEY = 'jk-theme'
 export const SITE = {
   name: 'Johannes Krumm',
   title: 'Johannes Krumm, tech lead in Munich',
-  tagline: 'Tech Lead · Software Architecture · Agentic Engineering',
   description:
     "Tech lead in Munich, building a student ERP at Germany's largest university " +
     'and a software factory that ships about 200 changes a day.',
@@ -44,7 +43,6 @@ export const AUTHOR = {
 export const LOCATION = {
   city: 'Munich',
   countryCode: 'DE',
-  region: 'CET',
   timeZone: 'Europe/Berlin',
 } as const
 
@@ -67,8 +65,5 @@ export const CONTACT_ENDPOINT = 'https://email-gateway.jkrumm.com/jkrumm-contact
 
 export const SOCIAL = {
   github: 'https://github.com/jkrumm',
-  githubHandle: '@jkrumm',
   linkedin: 'https://www.linkedin.com/in/johannes-krumm/',
-  /** Intentional fill-in slot — see the Contact section. */
-  email: '',
 } as const

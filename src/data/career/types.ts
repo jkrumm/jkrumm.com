@@ -50,7 +50,6 @@ export interface Position {
 export interface Role {
   id: string
   company: string
-  href?: string
   location: string
   /** `YYYY-MM`. */
   start: string
@@ -97,14 +96,12 @@ export interface SkillGroup {
   id: string
   label: string
   items: string[]
-  tags: Tag[]
 }
 
 export interface Pillar {
   id: string
   label: string
   text: Copy
-  tags: Tag[]
 }
 
 /**
@@ -114,8 +111,6 @@ export interface Pillar {
  */
 export interface Target {
   id: string
-  /** Human label, shown only in tooling output. */
-  label: string
   /** The line under the name. */
   headline: string
   summary: Copy

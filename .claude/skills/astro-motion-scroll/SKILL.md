@@ -65,7 +65,7 @@ it: homepage, articles, and the guide/blog indexes.
 ```
 
 `.shell > *` defaults to `grid-column: main`; `.shell > .sidebar` takes `side` and
-is `position: sticky; top: var(--page-top)`; `.bleed` escapes to `full`. Reading
+is `position: sticky; top: var(--page-top)`. Reading
 surfaces widen by overriding `--content-w: var(--reading-w)` (720px) on their own
 shell — not by building a second frame. Below 900px the grid collapses to a
 single `full` column and the rail becomes the first static block.

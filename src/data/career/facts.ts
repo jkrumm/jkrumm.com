@@ -42,7 +42,6 @@ export const pillars: Pillar[] = [
       cv: 'Leads one of five ERP teams, owns three domains, mentored 10+ engineers.',
       web: 'One of five ERP teams, three domains. More than ten engineers mentored.',
     },
-    tags: ['leadership', 'domain'],
   },
   {
     id: 'architecture',
@@ -51,7 +50,6 @@ export const pillars: Pillar[] = [
       cv: 'Domain-driven Kafka services, still changeable after five years of new rules.',
       web: 'Event-driven, domain-driven services on Kafka, still changeable after five years of new ministry rules.',
     },
-    tags: ['architecture', 'backend'],
   },
   {
     id: 'agentic',
@@ -60,7 +58,6 @@ export const pillars: Pillar[] = [
       cv: 'A bug agent in production at work, a software factory of his own at home.',
       web: 'At work, an agent triages production bugs. At home, agents build, ship and verify about 200 changes a day.',
     },
-    tags: ['agentic'],
   },
 ]
 
@@ -115,7 +112,6 @@ export const roles: Role[] = [
   {
     id: 'iu',
     company: 'IU International University',
-    href: 'https://www.iu.org',
     location: 'Munich',
     start: '2021-04',
     positions: [
@@ -246,7 +242,6 @@ export const roles: Role[] = [
   {
     id: 'squaretrade',
     company: 'SquareTrade',
-    href: 'https://www.squaretrade.com',
     location: 'San Francisco',
     start: '2018-10',
     end: '2020-07',
@@ -392,7 +387,6 @@ export const skills: SkillGroup[] = [
       'Hexagonal',
       'CQRS',
     ],
-    tags: ['architecture'],
   },
   {
     id: 'backend',
@@ -412,7 +406,6 @@ export const skills: SkillGroup[] = [
       'Redis',
       'ClickHouse',
     ],
-    tags: ['backend'],
   },
   {
     id: 'agentic',
@@ -426,7 +419,6 @@ export const skills: SkillGroup[] = [
       'Agent orchestration',
       'Model routing',
     ],
-    tags: ['agentic'],
   },
   {
     id: 'platform',
@@ -441,13 +433,11 @@ export const skills: SkillGroup[] = [
       'Datadog',
       'OpenTelemetry',
     ],
-    tags: ['platform'],
   },
   {
     id: 'frontend',
     label: 'Frontend',
     items: ['React', 'Astro', 'Vue', 'TanStack', 'Tailwind', 'D3', 'Micro-frontends'],
-    tags: ['frontend'],
   },
 ]
 

@@ -264,8 +264,7 @@ time,
 
 /* ============================================================================
    The shell — one grid, every surface. The sidebar rail sits in its own named
-   column; everything else opts into `main`. `.bleed` escapes to full width for
-   media that should break the measure.
+   column; everything else opts into `main`.
 
    `align-self: start` on the rail is load-bearing: without it the grid
    stretches the sidebar to full row height and `position: sticky` silently
@@ -311,10 +310,6 @@ time,
   max-height: calc(100vh - var(--page-top));
 }
 
-.shell > .bleed {
-  grid-column: full;
-}
-
 /* Sections are spaced by the grid, so no child carries a vertical margin and
    nothing can double up or collapse.
 
@@ -349,8 +344,7 @@ time,
     grid-template-columns: [full-start] minmax(0, 1fr) [full-end];
   }
 
-  .shell > *,
-  .shell > .bleed {
+  .shell > * {
     grid-column: full;
   }
 

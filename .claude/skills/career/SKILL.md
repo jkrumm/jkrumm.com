@@ -66,7 +66,7 @@ enrolment domain" (it is three domains), naming SquareTrade's parent.
    ```ts
    import type { Target } from '../../src/data/career/types';
    export const target: Target = {
-     id: 'acme', label: 'Acme — Staff Engineer',
+     id: 'acme',
      headline: '…', summary: { cv: '…' },
      focus: [/* tags in the posting's priority order */],
      bullets: { iu: 8, squaretrade: 2 }, projects: 3,
