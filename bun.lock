@@ -5,7 +5,6 @@
     "": {
       "name": "jkrumm-com",
       "dependencies": {
-        "@astrojs/markdown-satteri": "0.4.7",
         "@astrojs/mdx": "8.1.3",
         "@astrojs/react": "7.1.10",
         "@astrojs/rss": "4.0.20",
