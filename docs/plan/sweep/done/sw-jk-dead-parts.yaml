@@ -35,6 +35,8 @@ paths:
   - "bun.lock"
   - ".claude/skills/astro-motion-scroll/SKILL.md"
   - ".claude/skills/career/SKILL.md"
+issue: 11037
+outcome: done
 facts:
   why: |-
     About 330 lines without a reader or written twice, each checked by a second search over the repository.
