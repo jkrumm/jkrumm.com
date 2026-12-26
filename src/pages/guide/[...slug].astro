@@ -2,14 +2,11 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '@/layouts/ArticleLayout.astro';
 import { components } from '@/components/content/mdx-components';
-import { getGitLastModified, getReadingTime } from '@/utils/content';
+import { around, getGitLastModified, getReadingTime, isListed } from '@/utils/content';
 
 export async function getStaticPaths() {
-  const isPublished = ({ data }: CollectionEntry<'guide'>) =>
-    import.meta.env.PROD ? data.status === 'published' : true;
-
   // Guide order — neighbours read as ← previous / next chapter →.
-  const entries = (await getCollection('guide', isPublished)).sort(
+  const entries = (await getCollection('guide', isListed)).sort(
     (a, b) => a.data.order - b.data.order,
   );
 
@@ -17,24 +14,10 @@ export async function getStaticPaths() {
     entry ? { href: `/guide/${entry.id}`, title: entry.data.title } : null;
 
   return entries.map((entry, index) => {
-    const currentTags = new Set(entry.data.tags ?? []);
-    const excluded = new Set(
-      [entry.id, entries[index - 1]?.id, entries[index + 1]?.id].filter(Boolean),
-    );
-    const related = entries
-      .filter((candidate) => !excluded.has(candidate.id))
-      .map((candidate) => ({
-        candidate,
-        shared: (candidate.data.tags ?? []).filter((tag) => currentTags.has(tag)).length,
-      }))
-      .filter((match) => match.shared > 0)
-      .sort((a, b) => b.shared - a.shared || a.candidate.data.order - b.candidate.data.order)
-      .slice(0, 3)
-      .map((match) => link(match.candidate));
-
+    const { prev, next, related } = around(entries, index);
     return {
       params: { slug: entry.id },
-      props: { entry, prev: link(entries[index - 1]), next: link(entries[index + 1]), related },
+      props: { entry, prev: link(prev), next: link(next), related: related.map(link) },
     };
   });
 }

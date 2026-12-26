@@ -5,9 +5,7 @@
  */
 import { getCollection } from 'astro:content';
 import Section from '@/components/primitives/Section.astro';
-
-const isPublished = (entry: { data: { status: string } }) =>
-  import.meta.env.PROD ? entry.data.status === 'published' : true;
+import { isListed } from '@/utils/content';
 
 const [blog, guide] = await Promise.all([getCollection('blog'), getCollection('guide')]);
 
@@ -16,8 +14,8 @@ const newest = <T extends { data: { publishedDate: Date; updatedDate?: Date } }>
   (a.data.updatedDate ?? a.data.publishedDate).valueOf();
 
 const columns = [
-  { label: 'Guides', base: 'guide', entries: guide.filter(isPublished).sort((a, b) => a.data.order - b.data.order).slice(0, 4) },
-  { label: 'Articles', base: 'blog', entries: blog.filter(isPublished).sort(newest).slice(0, 4) },
+  { label: 'Guides', base: 'guide', entries: guide.filter(isListed).sort((a, b) => a.data.order - b.data.order).slice(0, 4) },
+  { label: 'Articles', base: 'blog', entries: blog.filter(isListed).sort(newest).slice(0, 4) },
 ].filter((column) => column.entries.length > 0);
 
 const when = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });

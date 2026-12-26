@@ -5,6 +5,33 @@
  */
 import { execSync } from 'node:child_process'
 
+type Article = { id: string; data: { status: 'draft' | 'published'; tags?: string[] } }
+
+/** What the feeds carry: published only, in dev too. */
+export const isPublished = ({ data }: Article): boolean => data.status === 'published'
+
+/** What the pages list: drafts show in dev. */
+export const isListed = (entry: Article): boolean => !import.meta.env.PROD || isPublished(entry)
+
+/**
+ * An article's neighbours and up to three other entries sharing its tags, from a list in reading
+ * order. Equal counts of shared tags keep that order.
+ */
+export function around<T extends Article>(entries: T[], index: number) {
+  const tags = new Set(entries[index]?.data.tags)
+  const related = entries
+    .map((entry, at) => ({
+      entry,
+      at,
+      shared: (entry.data.tags ?? []).filter((tag) => tags.has(tag)).length,
+    }))
+    .filter(({ at, shared }) => shared > 0 && Math.abs(at - index) > 1)
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, 3)
+    .map(({ entry }) => entry)
+  return { prev: entries[index - 1], next: entries[index + 1], related }
+}
+
 /** Rough reading time in whole minutes, ~200 words/minute, minimum 1. */
 export function getReadingTime(body: string): number {
   const wordCount = body.trim().split(/\s+/).filter(Boolean).length

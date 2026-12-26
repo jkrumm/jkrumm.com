@@ -11,7 +11,7 @@ import figuresJson from '@/data/figures.json';
 import tokenJson from '@/data/token-activity.json';
 import { hero } from '@/data/copy';
 import { daily, full, short, type Figures } from '@/utils/figures';
-import { FAMILY_LABEL, type TokenActivityData, type TokenFamily } from '@/utils/token-activity';
+import { FAMILY_LABEL, FAMILY_ORDER, type TokenActivityData, type TokenFamily } from '@/utils/token-activity';
 
 const figures = figuresJson as Figures;
 const tokens = tokenJson as TokenActivityData;
@@ -42,9 +42,6 @@ const COLORS: Record<TokenFamily, string> = {
   openai: 'var(--ink-2)',
   other: 'var(--chart-2)',
 };
-/** Bottom first, and the legend's order. */
-const FAMILIES: TokenFamily[] = ['claude', 'deepseek', 'openai', 'other'];
-
 const dates = days.map((day) => day.date);
 const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
   new Date(dates[0] ?? tokens.since),
@@ -76,7 +73,7 @@ const since = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric',
       title="Tokens per day"
       locale="en-GB"
       dates={dates}
-      series={FAMILIES.map((family) => ({
+      series={FAMILY_ORDER.map((family) => ({
         label: FAMILY_LABEL[family],
         series: ref(COLORS[family]),
         values: days.map((day) => day.families[family]),

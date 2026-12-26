@@ -16,6 +16,7 @@ export const FAMILY_LABEL: Record<TokenFamily, string> = {
   other: 'Other',
 }
 
+/** Bottom of the stacked bars first, and the legend's order. */
 export const FAMILY_ORDER: TokenFamily[] = ['claude', 'deepseek', 'openai', 'other']
 
 export function familyForModel(modelKey: string): TokenFamily {

@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content'
 import { SITE } from '@/consts'
 import { groups, type ProjectNode } from '@/data/registry/read'
+import { isPublished } from '@/utils/content'
 
 const url = (path: string) => new URL(path, SITE.url).href
 
@@ -8,11 +9,9 @@ const url = (path: string) => new URL(path, SITE.url).href
 export async function GET() {
   const [guide, blog] = await Promise.all([getCollection('guide'), getCollection('blog')])
 
-  const chapters = guide
-    .filter(({ data }) => data.status === 'published')
-    .sort((a, b) => a.data.order - b.data.order)
+  const chapters = guide.filter(isPublished).sort((a, b) => a.data.order - b.data.order)
   const posts = blog
-    .filter(({ data }) => data.status === 'published')
+    .filter(isPublished)
     .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
 
   const pages = [

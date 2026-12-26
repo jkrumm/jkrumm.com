@@ -3,12 +3,9 @@ import IndexLayout from '@/layouts/IndexLayout.astro';
 import RowList from '@/components/primitives/RowList.astro';
 import type { RowGroup } from '@/components/primitives/rows';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { getReadingTime } from '@/utils/content';
+import { getReadingTime, isListed } from '@/utils/content';
 
-const isPublished = ({ data }: CollectionEntry<'guide'>) =>
-  import.meta.env.PROD ? data.status === 'published' : true;
-
-const entries = (await getCollection('guide', isPublished)).sort(
+const entries = (await getCollection('guide', isListed)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
