@@ -40,7 +40,7 @@ live here.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
   (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), basalt-ui's lint, sync check and doctor (`bun run lint:basalt`), the infra
   typecheck (`bun run typecheck:infra`), `bun run test` (the registry's and
-  the diagrams' tests, and `bun run diagrams --check`), then `bun run build`.
+  the diagrams' tests, and `bun run diagrams --check`), then `bun run build` and `bun run a11y` (axe-core over the built home, resume, one project and one article, both colour schemes; a violation fails it).
   `bun run format` fixes formatting. `scripts/` is excluded from
   `tsconfig.json`, so `astro check` never sees `bun:test`. Bun is pinned via
   `packageManager`.

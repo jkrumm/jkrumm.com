@@ -25,6 +25,7 @@
     "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
     "format": "bun fmt --no-script .",
     "test": "bun test scripts && bun scripts/diagrams.ts --check",
+    "a11y": "bun scripts/axe.ts",
     "format:check": "bun fmt --no-script --check ."
   },
   "dependencies": {
@@ -42,6 +43,7 @@
     "@astrojs/check": "0.9.12",
     "@shadcn/lint": "0.2.5",
     "@tailwindcss/vite": "4.3.5",
+    "axe-core": "4.14.1",
     "basalt-config": "2.0.0",
     "playwright": "1.66.1",
     "postcss-html": "2.0.1",
