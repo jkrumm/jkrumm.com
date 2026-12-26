@@ -142,7 +142,7 @@ Read the matching rule before changing files under its paths:
 - `.claude/rules/analytics.md`: Umami events and tracking rules.
 - `.claude/rules/content.md`: career data, activity snapshots, article images and the CDN (`src/data/**`, `src/content/**`, `public/**`).
 
-<!-- basalt:begin 3.59.0 -->
+<!-- basalt:begin 3.60.0 -->
 
 ## basalt-ui (managed — do not hand-edit)
 
