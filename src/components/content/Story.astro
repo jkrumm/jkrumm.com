@@ -54,7 +54,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
 
   .stage {
     position: sticky;
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- centres the 540px sticky picture in the window */
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- centres the 540px sticky picture in the window; no basalt-ui gap */
     top: max(24px, calc(50vh - 270px));
     align-self: start;
   }
@@ -65,7 +65,7 @@ if (!story) throw new Error(`Story: no diagram ${Astro.props.id} in src/diagrams
     height: auto;
     border-radius: var(--basalt-radius-inset);
     background: var(--panel);
-    /* stylelint-disable-next-line declaration-property-value-allowed-list -- the site's own ring: inset in dark, outset in light */
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- the site's own ring: inset in dark, outset in light; upstream:issue_12401 */
     box-shadow: var(--shadow-ring);
   }
 
