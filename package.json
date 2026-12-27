@@ -21,7 +21,7 @@
     "linkedin": "bun scripts/linkedin.ts",
     "lint": "bun lint --no-script --type-aware -c .oxlintrc.base.json .",
     "lint:basalt": "basalt-ui lint && basalt-ui sync --check && basalt-ui doctor",
-    "typecheck:infra": "bun check --no-script -p infra/tsconfig.json",
+    "infra:typecheck": "bun check --no-script -p infra/tsconfig.json",
     "alchemy": "bun --bun infra/node_modules/.bin/alchemy",
     "format": "bun fmt --no-script .",
     "test": "bun test scripts && bun scripts/diagrams.ts --check",

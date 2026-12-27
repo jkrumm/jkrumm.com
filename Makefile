@@ -17,7 +17,7 @@ check: ## Frozen install, bun fmt --check, bun lint --type-aware, basalt-ui lint
 	bun run format:check
 	bun run lint
 	bun run lint:basalt
-	bun run typecheck:infra
+	bun run infra:typecheck
 	bun run test
 	bun run build
 	bun run a11y

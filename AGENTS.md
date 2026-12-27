@@ -39,11 +39,15 @@ live here.
   errors/warnings) on any source change.
 - `make check` = what CI runs: frozen install, `bun fmt --check`
   (`bun run format:check`), `bun lint --type-aware` (`bun run lint`), basalt-ui's lint, sync check and doctor (`bun run lint:basalt`), the infra
-  typecheck (`bun run typecheck:infra`), `bun run test` (the registry's and
+  typecheck (`bun run infra:typecheck`), `bun run test` (the registry's and
   the diagrams' tests, and `bun run diagrams --check`), then `bun run build` and `bun run a11y` (axe-core over the built home, resume, one project and one article, both colour schemes; a violation fails it).
   `bun run format` fixes formatting. `scripts/` is excluded from
   `tsconfig.json`, so `astro check` never sees `bun:test`. Bun is pinned via
   `packageManager`.
+- Installs and static checks take no test slot: type `bun install --frozen-lockfile` and the package scripts
+  (`bun run format:check`, `lint`, `lint:basalt`, `infra:typecheck`) as they stand, with no `factory slot run` in front.
+  The test-slot hook queues a typed `bun lint`, `bun check` or `tsc`, and any script named `typecheck*` whose body
+  names a path.
 - A factory lead runs the gate as `factory slot run --name "jkrumm.com check" -- make check`: under that step
   (`project.yaml` `steps`) it can leave the mini. A tool `make check` starts needing goes into
   `tools/step-image/Dockerfile` too.
