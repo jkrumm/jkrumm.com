@@ -166,7 +166,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/rollhook",
     "licence": "GPL-3.0",
-    "release": "1.35.0"
+    "release": "1.35.1"
   },
   {
     "id": "shutterflow",
@@ -442,7 +442,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.63.0"
+    "release": "3.67.1"
   },
   {
     "id": "software-factory",
