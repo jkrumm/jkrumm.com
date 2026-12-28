@@ -12,7 +12,6 @@ waiver declaration-property-value-disallowed-list src/components/content/Story.a
 waiver declaration-property-value-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/components/sections/Contact.astro -- the honeypot field sits off screen; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/components/sections/ProjectScene.astro -- a drawing: sizes in viewBox units, fixed colors of cards and table, motion timed step by step; no basalt-ui gap
-waiver declaration-property-value-disallowed-list src/layouts/ArticleLayout.astro -- a scroll-driven progress line follows the scroll one to one; upstream:issue_12402
 waiver declaration-property-value-disallowed-list src/styles/diagram.css -- a drawing: sizes in viewBox units, and its export reads these names; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/styles/global.css -- the arrow scales with the link it follows; no basalt-ui gap
 waiver function-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap

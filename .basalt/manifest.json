@@ -1,7 +1,7 @@
 {
   "format": 1,
   "profile": "site",
-  "version": "3.61.0",
+  "version": "3.68.0",
   "roots": {
     ".": "site"
   },
@@ -14,7 +14,7 @@
     ".claude/skills/basalt-site/references/article.md": "a806e29e1b704ea40756394609b1ea56ac496962df9224d81e9066db2b0d798c",
     ".claude/skills/basalt-site/references/content.md": "b81282338cf026c35acbc9a81ae89d0d8346a9ea088c396db7eabf59dc101b98",
     ".claude/skills/basalt-site/references/docs.md": "89d71b818d1049446995a558d027f377b81e32873612a4d9a8cc2516c72641fa",
-    ".claude/skills/basalt-site/SKILL.md": "c336039a609bea6fc961d41dbd2247c583982a8e02573f29ab7f50f91b26c04d"
+    ".claude/skills/basalt-site/SKILL.md": "c4108a46baa24ccf0db77defa7f4d921102bc13bbd6351d050adc92ba00d7daa"
   },
   "deepRender": [],
   "authoredContent": [],

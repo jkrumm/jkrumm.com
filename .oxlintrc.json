@@ -154,7 +154,8 @@
         "Tree": "div",
         "VirtualList": "div",
         "DateTimePicker": "div",
-        "Photo": "div"
+        "Photo": "div",
+        "SwatchButton": "button"
       }
     }
   }

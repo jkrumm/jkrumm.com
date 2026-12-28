@@ -196,8 +196,7 @@ const neighbours = [
     transform: scaleX(0);
     transform-origin: left;
     animation-name: reading-progress-grow;
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- a scroll-driven progress line follows the scroll one to one; upstream:issue_12402 */
-    animation-timing-function: linear;
+    animation-timing-function: var(--basalt-ease-linear);
     animation-fill-mode: forwards;
     animation-timeline: scroll(root block);
   }
