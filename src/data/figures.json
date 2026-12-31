@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-30T04:50:14.054Z",
+  "generatedAt": "2026-12-31T04:50:18.483Z",
   "window": {
     "days": 30,
-    "from": "2026-11-30"
+    "from": "2026-12-01"
   },
-  "merged": 4896,
-  "passes": 0.951,
+  "merged": 5049,
+  "passes": 0.956,
   "acts": 1.6,
   "commits": [
     {
@@ -1474,11 +1474,15 @@
     },
     {
       "date": "2026-12-29",
-      "commits": 730
+      "commits": 731
     },
     {
       "date": "2026-12-30",
-      "commits": 149
+      "commits": 843
+    },
+    {
+      "date": "2026-12-31",
+      "commits": 251
     }
   ],
   "factory": [
@@ -1669,8 +1673,13 @@
     },
     {
       "date": "2026-12-30",
-      "shipped": 42,
-      "peak": 18
+      "shipped": 342,
+      "peak": 36
+    },
+    {
+      "date": "2026-12-31",
+      "shipped": 100,
+      "peak": 41
     }
   ]
 }
