@@ -155,7 +155,10 @@
         "VirtualList": "div",
         "DateTimePicker": "div",
         "Photo": "div",
-        "SwatchButton": "button"
+        "SwatchButton": "button",
+        "Belt": "div",
+        "ChangeMark": "button",
+        "SuggestInput": "div"
       }
     }
   }
