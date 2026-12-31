@@ -25,7 +25,8 @@
         "path": "data.users",
         "floor": 1000,
         "value": 10000,
-        "text": "10k"
+        "text": "10k",
+        "why": null
       },
       {
         "label": "estimates",
@@ -33,12 +34,14 @@
         "path": "data.estimates",
         "floor": 1000,
         "value": 170000,
-        "text": "170k"
+        "text": "170k",
+        "why": null
       }
     ],
     "repo": "https://github.com/jkrumm/free-planning-poker",
     "licence": "MIT",
-    "release": null
+    "release": null,
+    "releaseWhy": null
   },
   {
     "id": "rollhook",
@@ -67,6 +70,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/rollhook",
     "licence": "MIT",
-    "release": null
+    "release": null,
+    "releaseWhy": null
   }
 ]

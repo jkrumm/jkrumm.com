@@ -20,6 +20,7 @@ const Figure = z.strictObject({
   floor: z.int().min(1),
   value: z.int().nullable(),
   text: nullableString,
+  why: nullableString,
 })
 
 export const Project = z.strictObject({
@@ -41,6 +42,7 @@ export const Project = z.strictObject({
   repo: nullableString,
   licence: z.enum(['MIT', 'GPL-3.0', 'AGPL-3.0', 'Apache-2.0']).nullable(),
   release: nullableString,
+  releaseWhy: nullableString,
 })
 export type Project = z.infer<typeof Project>
 
