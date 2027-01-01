@@ -124,7 +124,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/ntfy-mac",
     "licence": "MIT",
-    "release": "2.4.1",
+    "release": "2.5.0",
     "releaseWhy": null
   },
   {
@@ -170,7 +170,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/rollhook",
     "licence": "GPL-3.0",
-    "release": "1.36.0",
+    "release": "1.37.0",
     "releaseWhy": null
   },
   {
@@ -200,7 +200,7 @@
     ],
     "usedBy": [],
     "facts": [
-      "A Tauri v2 desktop app on a Rust core.",
+      "A Tauri 3 desktop app on a Rust core.",
       "A Bun share server holds albums and share links.",
       "A copy is written, hash-verified, then renamed atomically into place.",
       "Deliberately not a RAW developer or editor."
@@ -404,7 +404,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-server",
     "licence": "Apache-2.0",
-    "release": "4.6.0",
+    "release": "4.7.0",
     "releaseWhy": null
   },
   {
@@ -453,7 +453,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.88.0",
+    "release": "3.93.0",
     "releaseWhy": null
   },
   {
