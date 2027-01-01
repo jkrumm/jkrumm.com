@@ -2,12 +2,12 @@
 # Written by `basalt-ui lint --stats`: commit it, never edit it by hand.
 waiver color-no-hex src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap
 waiver color-no-hex src/components/sections/ProjectScene.astro -- a drawing: sizes in viewBox units, fixed colors of cards and table, motion timed step by step; no basalt-ui gap
-waiver declaration-property-value-allowed-list src/components/chrome/Sidebar.astro -- the site's own ring: inset in dark, outset in light; upstream:issue_12401
-waiver declaration-property-value-allowed-list src/components/content/Story.astro -- the site's own ring: inset in dark, outset in light; upstream:issue_12401
+waiver declaration-property-value-allowed-list src/components/chrome/Sidebar.astro -- the site's own ring: inset in dark, outset in light; no basalt-ui gap
+waiver declaration-property-value-allowed-list src/components/content/Story.astro -- the site's own ring: inset in dark, outset in light; no basalt-ui gap
 waiver declaration-property-value-allowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap
 waiver declaration-property-value-allowed-list src/components/sections/Contact.astro -- a form field's underline, drawn without a border; no basalt-ui gap
 waiver declaration-property-value-allowed-list src/components/sections/Contact.astro -- a form field's underline, drawn without a border; no basalt-ui gap
-waiver declaration-property-value-allowed-list src/pages/projects/[id].astro -- the site's own ring: inset in dark, outset in light; upstream:issue_12401
+waiver declaration-property-value-allowed-list src/pages/projects/[id].astro -- the site's own ring: inset in dark, outset in light; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/components/content/Story.astro -- centres the 540px sticky picture in the window; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/components/sections/Contact.astro -- the honeypot field sits off screen; no basalt-ui gap
@@ -15,6 +15,6 @@ waiver declaration-property-value-disallowed-list src/components/sections/Projec
 waiver declaration-property-value-disallowed-list src/styles/diagram.css -- a drawing: sizes in viewBox units, and its export reads these names; no basalt-ui gap
 waiver declaration-property-value-disallowed-list src/styles/global.css -- the arrow scales with the link it follows; no basalt-ui gap
 waiver function-disallowed-list src/components/resume/ResumeSheet.astro -- paper, set in pt; no basalt-ui gap
-waiver media-feature-name-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme; upstream:issue_12401
-waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, differs per scheme; upstream:issue_12401
-waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme; upstream:issue_12401
+waiver media-feature-name-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme; no basalt-ui gap
+waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, differs per scheme; no basalt-ui gap
+waiver selector-disallowed-list src/styles/global.css -- a shape, not a color, follows the system scheme; no basalt-ui gap

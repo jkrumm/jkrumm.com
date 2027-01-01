@@ -143,14 +143,14 @@
 
 /* Dark: basalt's tokens switch by themselves. The ring is the one construction
    that differs, an inset edge instead of an outer hairline. */
-/* stylelint-disable-next-line selector-disallowed-list -- a shape, not a color, differs per scheme; upstream:issue_12401 */
+/* stylelint-disable-next-line selector-disallowed-list -- a shape, not a color, differs per scheme; no basalt-ui gap */
 [data-theme='dark'] {
   --shadow-ring: inset 0 0 0 1px var(--ring);
 }
 
 /* No attribute means the system decides (`ThemeSwitch` stamps none then). The
    ring's shape differs per scheme, not its color, and no token holds a shape. */
-/* stylelint-disable media-feature-name-disallowed-list, selector-disallowed-list -- a shape, not a color, follows the system scheme; upstream:issue_12401 */
+/* stylelint-disable media-feature-name-disallowed-list, selector-disallowed-list -- a shape, not a color, follows the system scheme; no basalt-ui gap */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --shadow-ring: inset 0 0 0 1px var(--ring);
