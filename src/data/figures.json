@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2027-01-02T04:50:07.903Z",
+  "generatedAt": "2027-01-02T08:35:00.635Z",
   "window": {
     "days": 30,
     "from": "2026-12-03"
   },
-  "merged": 5217,
+  "merged": 5231,
   "passes": 0.96,
   "acts": 1.5,
   "commits": [
@@ -1486,11 +1486,11 @@
     },
     {
       "date": "2027-01-01",
-      "commits": 1001
+      "commits": 1004
     },
     {
       "date": "2027-01-02",
-      "commits": 72
+      "commits": 163
     }
   ],
   "factory": [
@@ -1696,8 +1696,8 @@
     },
     {
       "date": "2027-01-02",
-      "shipped": 46,
-      "peak": 14
+      "shipped": 102,
+      "peak": 26
     }
   ]
 }
