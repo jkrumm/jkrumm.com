@@ -1894,3 +1894,8 @@ Entry format:
 
 - An `IntersectionObserver` ratio of 0.5 is unreachable for a section over two viewports tall. The need is
   `min(0.5, viewport / 2 / height)`, and the thresholds step by 0.01 up to 0.5 so a callback arrives near it.
+
+## 2027-01-02 · Basalt Startpage scene
+
+"All there at once" reads as one shared `--i` on a single `rise` group, with only the figures inside
+moving afterwards (`bar-grow`; plain `grow` is a Tailwind utility: `scaleX` from `transform-origin: left`, `transform-box: fill-box`).

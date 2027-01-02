@@ -62,6 +62,7 @@ const stacks: Record<string, Tech[]> = {
   'basalt-ui': [t.react, { name: 'Base UI' }, t.tailwind, t.tanstack],
   'basalt-ui-draw': [{ name: 'Excalidraw' }, t.react, t.elysia, t.postgres, t.workers],
   'basalt-ui-obsidian': [{ name: 'remark' }, t.react, { name: 'MiniSearch' }, t.workers],
+  'basalt-ui-startpage': [t.bun, t.elysia, t.react, t.sqlite, t.workers],
   'basalt-server': [t.bun, t.elysia, t.effect, t.postgres, t.otel],
 }
 
