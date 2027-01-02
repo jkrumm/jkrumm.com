@@ -65,10 +65,10 @@ export const pillars: Pillar[] = [
 export const principles: Principle[] = [
   {
     id: 'simple',
-    lead: 'Simple, never a shortcut',
+    lead: 'Simple and built to last',
     text: {
       cv: 'The stable, simple solution that still holds at scale; a shortcut costs later.',
-      web: 'The stable, simple solution that still holds at scale. A shortcut costs later.',
+      web: 'The stable, simple solution that still holds at scale, so it saves time later.',
     },
   },
   {
@@ -452,7 +452,7 @@ export const linkedin = {
     '• Architect for the long tail: domain-driven design, event-driven NestJS services on Kafka with a transactional outbox, and the continuous improvement that keeps them healthy — runtime upgrades, monitoring, lint rules that encode the domain, hundreds of tests.',
     '• Grow engineers: I have onboarded more than ten, taught them DDD, NestJS and Kafka, and I push them to their best work.',
     "• Build with agents, seriously: I follow agentic engineering closely and build on it daily — Claude Code, Codex, OpenCode and Pi, Hermes Agent, MCP servers, model routing across providers, speech-to-text and text-to-speech pipelines. At work I built the team's agentic setup and an agent that triages production bugs and prepares fixes for human sign-off; at home a lights-out loop where agents triage, fix, review, deploy and verify.",
-    'How I work: the stable, simple solution that still holds at scale — never a shortcut. Strong opinions, open to the better argument. Fast because of safety nets, not skipped steps.',
+    'How I work: the stable, simple solution that still holds at scale. Strong opinions, open to the better argument. Fast because of safety nets and no skipped steps.',
     'I build in public: Software Factory (agents build, ship and verify), Basalt UI (a UI framework for agents), RollHook (zero-downtime Docker Compose deploys), Free Planning Poker, WeatherOrb and the guides on jkrumm.com.',
     'Outside work: powerlifting, hiking, skiing, surfing — and long walks with my dog.',
   ].join('\n\n'),
