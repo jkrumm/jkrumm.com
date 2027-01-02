@@ -96,7 +96,7 @@
     "state": "live",
     "group": "product",
     "parent": null,
-    "site": null,
+    "site": "https://ntfy-mac.jkrumm.com",
     "docs": null,
     "packages": [
       {
@@ -124,7 +124,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/ntfy-mac",
     "licence": "MIT",
-    "release": "2.5.0",
+    "release": "2.7.0",
     "releaseWhy": null
   },
   {
@@ -453,7 +453,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.93.0",
+    "release": "3.96.0",
     "releaseWhy": null
   },
   {
