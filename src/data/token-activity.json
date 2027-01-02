@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:50:16.775Z",
+  "generatedAt": "2027-01-02T04:50:15.723Z",
   "since": "2026-06-15",
   "days": [
     {
@@ -1941,12 +1941,20 @@
     },
     {
       "date": "2027-01-01",
-      "tokens": 766739007,
+      "tokens": 2870062738,
       "families": {
-        "claude": 766695409,
-        "deepseek": 1066,
-        "openai": 7959,
-        "other": 34573
+        "claude": 2869861172,
+        "deepseek": 1573,
+        "openai": 34495,
+        "other": 165498
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "tokens": 290611726,
+      "families": {
+        "claude": 290596791,
+        "other": 14935
       }
     }
   ]
