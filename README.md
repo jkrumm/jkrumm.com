@@ -55,7 +55,7 @@ src/
     StubLayout.astro        # placeholder pages
   components/
     primitives/             # Section · RowList · TechName
-    chrome/                 # Sidebar · WipGate · SiteFooter
+    chrome/                 # Sidebar · SiteFooter
     content/                # MDX map: basalt's static parts + Story
     seo/                    # BaseHead · JsonLd
     sections/               # Factory · ProjectRegistry · Writing · Experience · Skills · Contact

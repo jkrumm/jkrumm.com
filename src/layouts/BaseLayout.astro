@@ -1,6 +1,5 @@
 ---
 import BasaltFonts from 'basalt-ui/astro/BasaltFonts.astro';
-import WipGate from '@/components/chrome/WipGate.astro';
 import BaseHead from '@/components/seo/BaseHead.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import { SCHEME_KEY, SITE } from '@/consts';
@@ -26,16 +25,6 @@ interface Props {
 const { title = SITE.title, description = SITE.description, ogType = 'website', jsonLd, project } =
   Astro.props;
 
-// WIP gate bypass (see WipGate.astro): `?preview` stores the flag, `?preview=off`
-// clears it. Applied pre-paint.
-const wipBypass = `(function () {
-  var KEY = 'jk-wip';
-  var m = /[?&]preview(?:=([^&]*))?/.exec(location.search);
-  try {
-    if (m) m[1] === 'off' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, 'off');
-    if (localStorage.getItem(KEY) === 'off') document.documentElement.setAttribute('data-wip', 'off');
-  } catch (e) {}
-})();`;
 const sourceMirror = import.meta.env.DEV ? `
 for (const e of document.querySelectorAll('[data-astro-source-file]')) {
   const f = e.getAttribute('data-astro-source-file'), i = f.indexOf('/src/')
@@ -79,15 +68,12 @@ for (const e of document.querySelectorAll('[data-astro-source-file]')) {
       })();
     </script>
 
-    {import.meta.env.PROD && <script is:inline set:html={wipBypass} />}
-
     <BasaltFonts />
 
     {jsonLd && <JsonLd type={jsonLd} project={project} />}
   </head>
   <body>
     <slot />
-    {import.meta.env.PROD && <WipGate />}
 
     <script>
       import '../scripts/portfolio.ts';

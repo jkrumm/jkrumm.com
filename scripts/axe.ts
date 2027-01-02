@@ -1,7 +1,7 @@
 /**
  * Runs axe-core over the built pages in both colour schemes, the way a reader
- * gets them: a local server on dist/, every request that leaves it aborted, the
- * work-in-progress card off and reduced motion on. Exits 1 on any violation.
+ * gets them: a local server on dist/, every request that leaves it aborted and
+ * reduced motion on. Exits 1 on any violation.
  * Run after `bun run build`: `bun run a11y`.
  */
 import { existsSync, readdirSync, statSync } from 'node:fs'
@@ -60,7 +60,6 @@ try {
       reducedMotion: 'reduce',
       viewport: { width: 1440, height: 900 },
     })
-    await context.addInitScript("localStorage.setItem('jk-wip', 'off')")
     await context.route('**/*', (route) =>
       route.request().url().startsWith(origin) ? route.continue() : route.abort(),
     )

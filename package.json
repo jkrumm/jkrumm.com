@@ -13,7 +13,7 @@
     "preview": "bun --bun node_modules/.bin/astro preview",
     "check": "bun --bun node_modules/.bin/astro check",
     "astro": "bun --bun node_modules/.bin/astro",
-    "shots": "JK_WIP=off basalt-ui shot --dist dist --local-storage jk-wip=@env:JK_WIP --states rest --out shots-$(date +%s)",
+    "shots": "basalt-ui shot --dist dist --states rest --out shots-$(date +%s)",
     "activity": "bun scripts/activity.ts",
     "figures": "bun scripts/figures.ts",
     "diagrams": "bun scripts/diagrams.ts",

@@ -25,8 +25,11 @@ check: ## Frozen install, bun fmt --check, bun lint --type-aware, basalt-ui lint
 deploy: ## Deploy is CI-only; push to master triggers it
 	@echo "deployed by CI on push"
 
-verify: ## Probe production — exits 0 when jkrumm.com is live and healthy
-	curl -fsS https://jkrumm.com/ >/dev/null
+verify: ## Probe production — exits 0 when jkrumm.com is live, healthy and not behind the work-in-progress card
+	@html=$$(curl -fsS https://jkrumm.com/) || exit 1; \
+	if printf '%s' "$$html" | grep -qE 'wip-title|is being rebuilt'; then \
+		echo "https://jkrumm.com/ still shows the work-in-progress card" >&2; exit 1; \
+	fi
 
 version: ## Print the deployed commit sha (read from the live footer's build-commit link)
 	@sha=$$(curl -fsS https://jkrumm.com/ | grep -oE 'github\.com/jkrumm/jkrumm\.com/commit/[0-9a-f]{7,40}' | head -1 | grep -oE '[0-9a-f]+$$'); \

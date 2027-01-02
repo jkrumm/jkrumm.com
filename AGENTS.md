@@ -68,7 +68,7 @@ live here.
 ## Verify & Monitor
 
 - Health URL: `https://jkrumm.com/` — `make verify` curls it and exits non-zero
-  when the site is not live and healthy.
+  when the site is not live and healthy, or its HTML still holds the work-in-progress card.
 - `project.yaml` (factory manifest): `deploy.mode make`, one target
   (`cloudflare`, `verify: make verify`), 10m hold. `make version` prints the
   deployed commit sha, read from the live footer's build-commit link (the site has
