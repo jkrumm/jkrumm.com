@@ -24,3 +24,16 @@ signals:
 hygiene:
   pages:
     - { glob: 'src/data/career/facts.ts' } # product facts: claims about this repo's code, judged by the weekly pass
+  holds:
+    - {
+        name: ubuntu,
+        ecosystem: docker,
+        version: '27.04',
+        reason: 'pre-release: 27.04 is interim and releases 2027-04-22; ubuntu:27.04 on Docker Hub is a development image. Stays on the 24.04 LTS base (tools/step-image/Dockerfile).',
+      }
+    - {
+        name: typescript,
+        ecosystem: npm,
+        version: '7',
+        reason: '@astrojs/check 0.9.12 peers typescript ^5 || ^6, and the TypeScript team advises Astro projects stay on 6.0 until Astro supports 7 (7.0 ships no programmatic API). Stays on 6.0.3.',
+      }
