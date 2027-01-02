@@ -395,7 +395,9 @@
       "typescript"
     ],
     "uses": [],
-    "usedBy": [],
+    "usedBy": [
+      "basalt-ui-startpage"
+    ],
     "facts": [
       "Two packages: basalt-config holds lint, format, tsconfig and tool pins; basalt-server holds the rest.",
       "A reference server in apps/reference uses every part and runs on every merge.",
@@ -405,6 +407,52 @@
     "repo": "https://github.com/jkrumm/basalt-server",
     "licence": "Apache-2.0",
     "release": "4.7.0",
+    "releaseWhy": null
+  },
+  {
+    "id": "basalt-ui-startpage",
+    "title": "Basalt Startpage",
+    "line": "Start page for your machines, limits and apps, in the Basalt look.",
+    "text": "A YAML or TypeScript file describes the page. Agents check, change, render and undo it with a CLI, and a new tab paints at once.",
+    "state": "beta",
+    "group": "stack",
+    "parent": "basalt-ui",
+    "site": "https://start.basalt-ui.com",
+    "docs": null,
+    "packages": [
+      {
+        "registry": "npm",
+        "name": "basalt-ui-startpage"
+      },
+      {
+        "registry": "ghcr",
+        "name": "ghcr.io/jkrumm/basalt-ui-startpage"
+      }
+    ],
+    "topics": [
+      "ai-agents",
+      "basalt-ui",
+      "dashboard",
+      "homelab",
+      "new-tab",
+      "react",
+      "self-hosted",
+      "startpage"
+    ],
+    "uses": [
+      "basalt-ui",
+      "basalt-server"
+    ],
+    "usedBy": [],
+    "facts": [
+      "A YAML or TypeScript file describes the page; a checker reads it before anyone sees it.",
+      "Secrets are references and only reach the origin they belong to.",
+      "Paints the last page from the browser at once, then live data follows."
+    ],
+    "figures": [],
+    "repo": "https://github.com/jkrumm/basalt-ui-startpage",
+    "licence": "Apache-2.0",
+    "release": "0.1.1",
     "releaseWhy": null
   },
   {
@@ -442,6 +490,7 @@
       "weatherorb",
       "basalt-ui-draw",
       "basalt-ui-obsidian",
+      "basalt-ui-startpage",
       "software-factory"
     ],
     "facts": [
@@ -453,7 +502,7 @@
     "figures": [],
     "repo": "https://github.com/jkrumm/basalt-ui",
     "licence": "Apache-2.0",
-    "release": "3.96.0",
+    "release": "3.96.1",
     "releaseWhy": null
   },
   {
